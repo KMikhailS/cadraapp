@@ -2,11 +2,10 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router';
 import { AuthProvider } from './contexts/AuthContext';
 import { ProtectedRoute } from './components/ProtectedRoute';
-import { Login } from './pages/Login';
-import { Dashboard } from './pages/Dashboard';
 import { useTokenExpiration } from './hooks/useTokenExpiration';
 import { OAuthCallback } from './components/OAuthCallback';
-import {MacbookPro} from "./screens/MacbookPro/MacbookPro.tsx";
+import {Dashboard} from "./components/Dashboard.tsx";
+import {Landing} from "./components/Landing.tsx";
 
 // Wrapper component для использования хуков
 const AppContent: React.FC = () => {
@@ -14,7 +13,7 @@ const AppContent: React.FC = () => {
 
     return (
         <Routes>
-            <Route path="/login" element={<Login />} />
+            {/*<Route path="/login" element={<Login />} />*/}
             <Route
                 path="/dashboard"
                 element={
@@ -25,7 +24,7 @@ const AppContent: React.FC = () => {
             />
             <Route path="/oauth-callback" element={<OAuthCallback />} />
             {/*<Route path="/" element={<Navigate to="/dashboard" replace />} />*/}
-            <Route path="/" element={<MacbookPro />} />
+            <Route path="/" element={<Landing />} />
             <Route
                 path="*"
                 element={

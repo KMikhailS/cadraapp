@@ -1,7 +1,10 @@
-import { Button } from "../components/ui/button";
+import { Button } from "./ui/button";
 import type {JSX} from "react";
+import { Link } from "react-router";
+import { useAuth } from "../contexts/AuthContext";
 
 export const HeaderSection = (): JSX.Element => {
+    const { isAuthenticated, login } = useAuth();
     const navigationItems = [
         { text: "Главная", isActive: true, action: () => window.scrollTo({ top: 0, behavior: 'smooth' }) },
         { text: "Как это работает", isActive: false, action: () => {
@@ -46,11 +49,22 @@ export const HeaderSection = (): JSX.Element => {
                     </div>
                 </nav>
 
-                {/* Login Button */}
+                {/* Login/Dashboard Button */}
                 <div className="translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:400ms] absolute right-70">
-                    <Button className="h-[60px] w-[147px] bg-[#111111] rounded-lg border border-solid text-white text-2xl [font-family:'Poppins',Helvetica] font-normal hover:bg-[#333333] transition-colors">
-                        Вход
-                    </Button>
+                    {isAuthenticated ? (
+                        <Link to="/dashboard">
+                            <Button className="h-[60px] w-[147px] bg-[#111111] rounded-lg border border-solid text-white text-2xl [font-family:'Poppins',Helvetica] font-normal hover:bg-[#333333] transition-colors">
+                                Dashboard
+                            </Button>
+                        </Link>
+                    ) : (
+                        <Button 
+                            onClick={login}
+                            className="h-[60px] w-[147px] bg-[#111111] rounded-lg border border-solid text-white text-2xl [font-family:'Poppins',Helvetica] font-normal hover:bg-[#333333] transition-colors"
+                        >
+                            Вход
+                        </Button>
+                    )}
                 </div>
             </div>
         </header>

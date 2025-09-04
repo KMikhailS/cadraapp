@@ -10,52 +10,10 @@ export class AuthService {
 
     // OAuth2 login - редирект на backend
     static loginWithHH(): void {
-        // Сохраняем текущий URL для возврата после логина
-        // const returnUrl = window.location.pathname;
-        // sessionStorage.setItem('oauth_return_url', returnUrl);
-
-        // Редирект на Spring Boot OAuth2 endpoint
-        // window.location.href = `${import.meta.env.VITE_APP_API_URL}/oauth2/authorization/hh`;
         const hhRedirectUrl = `${API_URL}/oauth2/authorization/hh`;
         console.log("HH_REDIRECT_URL " + hhRedirectUrl)
         window.location.href = hhRedirectUrl;
     }
-
-    // // Обработка OAuth2 callback с JWT токенами
-    // static handleOAuth2Callback(): boolean {
-    //     // Добавим детальное логирование для отладки
-    //     console.log("Current URL:", window.location.href);
-    //     console.log("Search string:", window.location.search);
-    //
-    //     const urlParams = new URLSearchParams(window.location.search);
-    //     console.log("URL params entries:", Array.from(urlParams.entries()));
-    //     const accessToken = urlParams.get('token');
-    //     const refreshToken = urlParams.get('refreshToken');
-    //     const error = urlParams.get('error');
-    //
-    //     if (error) {
-    //         console.error('OAuth2 error:', error);
-    //         return false;
-    //     }
-    //
-    //     if (accessToken) {
-    //         // Сохраняем токены
-    //         this.setTokens({
-    //             accessToken,
-    //             refreshToken: refreshToken || undefined
-    //         });
-    //
-    //         // Очищаем URL от параметров
-    //         const returnUrl = sessionStorage.getItem('oauth_return_url') || '/dashboard';
-    //         sessionStorage.removeItem('oauth_return_url');
-    //
-    //         window.history.replaceState({}, document.title, returnUrl);
-    //
-    //         return true;
-    //     }
-    //
-    //     return false;
-    // }
 
     static setTokens(tokens: AuthTokens): void {
         localStorage.setItem(TOKEN_KEY, tokens.accessToken);
@@ -96,6 +54,7 @@ export class AuthService {
             const user = {
                 id: decoded.sub,
                 email: decoded.email,
+                phone: decoded.phone,
                 firstName: decoded.firstName,
                 lastName: decoded.lastName,
                 roles: decoded.authorities || []
@@ -146,7 +105,7 @@ export class AuthService {
             throw new Error('No refresh token available');
         }
 
-        const response = await api.post<AuthTokens>('/api/auth/refresh', {
+        const response = await api.post<AuthTokens>('/auth/refresh', {
             refreshToken
         });
 
@@ -157,19 +116,18 @@ export class AuthService {
     // Получение актуальной информации о пользователе с сервера
     static async fetchCurrentUser(): Promise<User> {
         console.log("FETCH CURRENT USER")
-        const response = await api.get('/api/user/profile');
+        const response = await api.get('/user/profile');
         const serverUser = response.data;
         console.log("Server user:", JSON.stringify(serverUser));
 
         // Transform server response to match User interface
         const user: User = {
-            id: serverUser.attributes?.internalUserId || serverUser.name,
+            id: serverUser.attributes?.id,
             email: serverUser.attributes?.email || '',
+            phone: serverUser.attributes?.phone || '',
             firstName: serverUser.attributes?.first_name || '',
             lastName: serverUser.attributes?.last_name || '',
             roles: serverUser.authorities?.map((auth: any) => auth.authority) || [],
-            hhUserId: serverUser.attributes?.id,
-            internalUserId: serverUser.attributes?.internalUserId
         };
 
         console.log("Transformed user:", JSON.stringify(user));
@@ -180,7 +138,7 @@ export class AuthService {
     static logout(): void {
         this.removeTokens();
         // Опционально: вызов logout на сервере
-        api.post('/api/auth/logout').catch(console.error);
-        window.location.href = '/login';
+        // api.post('/api/auth/logout').catch(console.error);
+        window.location.href = '/';
     }
 }

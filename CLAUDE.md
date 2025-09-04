@@ -31,7 +31,7 @@ src/
 │   ├── Dashboard.tsx
 │   └── Login.tsx
 ├── screens/            # Landing page sections
-│   ├── MacbookPro/     # Main landing page component
+│   ├── Landing/     # Main landing page component
 │   ├── HeroSection.tsx
 │   ├── HowItWorksSection.tsx
 │   ├── HeaderSection.tsx

@@ -1,15 +1,14 @@
 import {type JSX} from "react";
 import React from "react";
-import {useLocation, useSearchParams, Navigate} from "react-router";
-import { Button } from "../../components/ui/button.tsx";
-import { Card, CardContent } from "../../components/ui/card.tsx";
-import { HeaderSection } from "../HeaderSection";
-import { HeroSection } from "../HeroSection";
-import { HowItWorksSection } from "../HowItWorksSection";
-import {FooterSection} from "../FooterSection.tsx";
-import {useAuth} from "../../contexts/AuthContext.tsx";
+import {useSearchParams, Link} from "react-router";
+import { Button } from "./ui/button.tsx";
+import { Card, CardContent } from "./ui/card.tsx";
 import { useEffect } from 'react';
-// import { AlertCircle } from 'lucide-react';
+import {HeaderSection} from "./HeaderSection.tsx";
+import {HeroSection} from "./HeroSection.tsx";
+import {HowItWorksSection} from "./HowItWorksSection.tsx";
+import {FooterSection} from "./FooterSection.tsx";
+import {useAuth} from "../contexts/AuthContext.tsx";
 
 const pricingPlans = [
     {
@@ -59,12 +58,12 @@ const pricingPlans = [
     },
 ];
 
-export const MacbookPro = (): JSX.Element => {
+export const Landing = (): JSX.Element => {
     const { login, isAuthenticated, isLoading, error } = useAuth();
-    const location = useLocation();
+    // const location = useLocation();
     const [searchParams] = useSearchParams();
 
-    const from = location.state?.from?.pathname || '/dashboard';
+    // const from = location.state?.from?.pathname || '/dashboard';
     const oauthError = searchParams.get('error');
     const errorMessage = oauthError || error;
 
@@ -86,9 +85,8 @@ export const MacbookPro = (): JSX.Element => {
         );
     }
 
-    if (isAuthenticated) {
-        return <Navigate to={from} replace />;
-    }
+    // Allow authenticated users to view the landing page
+    // No automatic redirect - users can navigate freely
 
     // const navigate = useNavigate();
     //
@@ -113,12 +111,20 @@ export const MacbookPro = (): JSX.Element => {
                         <HeroSection />
                         {/* CTA Button moved under hero text */}
                         <div className="mt-8">
-                            <Button 
-                                onClick={login}
-                                className="w-[652px] h-44 bg-[#8e7aff] hover:bg-[#8e7aff]/90 rounded-lg text-white text-[64px] font-normal [font-family:'Space_Grotesk',Helvetica] leading-7"
-                            >
-                                Найти работу&nbsp;&nbsp;&gt;
-                            </Button>
+                            {isAuthenticated ? (
+                                <Link to="/dashboard">
+                                    <Button className="w-[652px] h-44 bg-[#8e7aff] hover:bg-[#8e7aff]/90 rounded-lg text-white text-[64px] font-normal [font-family:'Space_Grotesk',Helvetica] leading-7">
+                                        Dashboard&nbsp;&nbsp;&gt;
+                                    </Button>
+                                </Link>
+                            ) : (
+                                <Button
+                                    onClick={login}
+                                    className="w-[652px] h-44 bg-[#8e7aff] hover:bg-[#8e7aff]/90 rounded-lg text-white text-[64px] font-normal [font-family:'Space_Grotesk',Helvetica] leading-7"
+                                >
+                                    Найти работу&nbsp;&nbsp;&gt;
+                                </Button>
+                            )}
                         </div>
                     </div>
                     <div className="flex-1 flex justify-end">

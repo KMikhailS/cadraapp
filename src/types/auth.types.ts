@@ -1,12 +1,11 @@
 export interface User {
     id: string;
     email: string;
+    phone: string;
     firstName: string;
     lastName: string;
     middleName?: string;
     roles?: string[];
-    hhUserId?: string;
-    internalUserId?: number;
 }
 
 export interface AuthTokens {
@@ -18,6 +17,7 @@ export interface AuthTokens {
 export interface DecodedToken {
     sub: string;
     email: string;
+    phone: string;
     firstName: string;
     lastName: string;
     registrationId: string;

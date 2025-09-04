@@ -1,5 +1,5 @@
 import React, {type JSX} from "react";
-import { Badge } from "../components/ui/badge";
+import {Badge} from "./ui/badge.tsx";
 
 export const FooterSection = (): JSX.Element => {
     const navigationItems = [
