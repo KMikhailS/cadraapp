@@ -1,12 +1,13 @@
 import {Card, CardContent} from "./ui/card.tsx";
 import {Button} from "./ui/button.tsx";
 import {type JSX} from "react";
+import type {Resume} from "../types/auth.types.ts";
 
-export const ResumeCard = (): JSX.Element => {
-    const jobData = {
-        position: "Менеджер по персоналу",
-        status: "Откликнулись ✓"
-    };
+interface ResumeCardProps {
+    resume: Resume;
+}
+
+export const ResumeCard = ({ resume }: ResumeCardProps): JSX.Element => {
 
     return (
         <section className="w-full">
@@ -21,7 +22,7 @@ export const ResumeCard = (): JSX.Element => {
 
                         <div className="flex-1 ml-[32px]">
                             <h3 className="[font-family:'Roboto',Helvetica] font-normal text-black text-4xl tracking-[-0.25px] leading-[64px] whitespace-nowrap">
-                                {jobData.position}
+                                {resume.title}
                             </h3>
                         </div>
 

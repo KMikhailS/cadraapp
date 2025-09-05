@@ -38,3 +38,19 @@ export interface ApiError {
     status?: number;
     code?: string;
 }
+
+export interface UserInfo {
+    id: string;
+    phone: string;
+    email: string;
+    firstName: string;
+    lastName: string;
+    middleName: string;
+    selectedTariffName: string;
+    resumes: Resume[];
+}
+
+export interface Resume {
+    id: string;
+    title: string;
+}

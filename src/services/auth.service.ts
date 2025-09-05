@@ -5,6 +5,7 @@ const TOKEN_KEY = 'access_token';
 const REFRESH_TOKEN_KEY = 'refresh_token';
 const USER_KEY = 'user';
 const API_URL = import.meta.env.VITE_APP_API_URL || 'http://localhost:8080';
+// const OAUTH_URL = import.meta.env.VITE_APP_OAUTH_URL|| 'http://localhost:8080';
 
 export class AuthService {
 

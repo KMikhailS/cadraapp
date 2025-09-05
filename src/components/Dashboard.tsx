@@ -12,10 +12,13 @@ import {type JSX} from "react";
 import {Progress} from "./ui/progress.tsx";
 import { Button } from "./ui/button.tsx";
 import {Avatar,
-    // AvatarFallback,
-    // AvatarImage
+    AvatarFallback,
+    AvatarImage
 } from "./ui/avatar.tsx";
 import {ResumeCard} from "./ResumeCard.tsx";
+import {useApi} from "../hooks/useApi.ts";
+import type {UserInfo} from "../types/auth.types.ts";
+import {LoadingSpinner} from "./LoadingSpinner.tsx";
 
 const navigationItems = [
     { icon: SearchIcon, label: "Создать поиск", active: true },
@@ -32,6 +35,34 @@ const bottomNavigationItems = [
 ];
 
 export const Dashboard = (): JSX.Element => {
+    const { data: userInfo, loading, error } = useApi<UserInfo>('/me');
+
+    // Show loading spinner while fetching user data
+    if (loading) {
+        return (
+            <div className="min-h-screen flex items-center justify-center bg-gray-50">
+                <div className="text-center">
+                    <LoadingSpinner size="lg" />
+                    <p className="mt-4 text-gray-600">Загрузка профиля...</p>
+                </div>
+            </div>
+        );
+    }
+
+    // Show error message if API call failed
+    if (error) {
+        return (
+            <div className="min-h-screen flex items-center justify-center bg-gray-50">
+                <div className="text-center">
+                    <p className="text-red-600 mb-4">Ошибка загрузки профиля: {error}</p>
+                    <Button onClick={() => window.location.reload()}>
+                        Повторить попытку
+                    </Button>
+                </div>
+            </div>
+        );
+    }
+
     return (
         <div
             className="bg-white min-h-screen w-full"
@@ -82,7 +113,7 @@ export const Dashboard = (): JSX.Element => {
 
                         <div className="text-center mb-2">
                             <div className="[font-family:'Nunito_Sans',Helvetica] font-bold text-[#53b7a9] text-sm tracking-[0.30px] leading-[normal]">
-                                Подписка стандарт
+                                {userInfo?.selectedTariffName || 'Подписка стандарт'}
                             </div>
                         </div>
 
@@ -131,15 +162,17 @@ export const Dashboard = (): JSX.Element => {
                     <header className="h-[86px] bg-[#e1eff9] flex items-center justify-end px-6">
                         <div className="flex items-center gap-4">
                             <Avatar className="w-[54px] h-[54px]">
-                                {/*<AvatarImage*/}
-                                {/*    src="https://c.animaapp.com/mf5ijdp3WEfwsy/img/man-438081-960-720.png"*/}
-                                {/*    alt="Man"*/}
-                                {/*/>*/}
-                                {/*<AvatarFallback>РА</AvatarFallback>*/}
+                                <AvatarImage
+                                    src="https://c.animaapp.com/mf5ijdp3WEfwsy/img/man-438081-960-720.png"
+                                    alt="User avatar"
+                                />
+                                <AvatarFallback>
+                                    {userInfo ? `${userInfo.firstName[0]}${userInfo.lastName[0]}` : 'РА'}
+                                </AvatarFallback>
                             </Avatar>
                             <span className="[font-family:'Nunito_Sans',Helvetica] font-bold text-neutral-700 text-sm tracking-[0] leading-[normal]">
-                Риттер Александр
-              </span>
+                                {userInfo ? `${userInfo.firstName} ${userInfo.lastName}` : 'Loading...'}
+                            </span>
                         </div>
                     </header>
 
@@ -158,9 +191,11 @@ export const Dashboard = (): JSX.Element => {
                 {/*            </Button>*/}
                         </div>
 
-                        {/* Job Application Status Section */}
-                        <div className="w-full mb-6">
-                            <ResumeCard />
+                        {/* Resume Cards Section */}
+                        <div className="w-full mb-6 space-y-4">
+                            {userInfo?.resumes?.map((resume) => (
+                                <ResumeCard key={resume.id} resume={resume} />
+                            ))}
                         </div>
                     </div>
                 </main>
