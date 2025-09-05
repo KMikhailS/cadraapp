@@ -1,4 +1,4 @@
-import React, {type JSX} from "react";
+import {type JSX} from "react";
 import {Badge} from "./ui/badge.tsx";
 
 export const FooterSection = (): JSX.Element => {
@@ -24,7 +24,7 @@ export const FooterSection = (): JSX.Element => {
     ];
 
     return (
-        <footer className="w-full px-4 md:px-[121px] py-0 translate-y-[-1rem] animate-fade-in opacity-0">
+        <footer className="w-full px-4 md:px-[121px] py-0">
             <div className="flex flex-col items-start gap-2.5 w-full">
                 <div className="flex flex-col items-start gap-[50px] pt-[55px] pb-[50px] px-4 md:px-[60px] w-full rounded-[45px_45px_0px_0px] bg-white">
                     <div className="flex flex-col items-start gap-[66px] w-full">
@@ -33,12 +33,7 @@ export const FooterSection = (): JSX.Element => {
                                 {navigationItems.map((item, index) => (
                                     <button
                                         key={index}
-                                        className={`${item.fontFamily} font-normal text-black text-2xl md:text-[32px] tracking-[0] leading-[normal] hover:text-gray-600 transition-colors cursor-pointer translate-y-[-1rem] animate-fade-in opacity-0`}
-                                        style={
-                                            {
-                                                "--animation-delay": `${index * 100}ms`,
-                                            } as React.CSSProperties
-                                        }
+                                        className={`${item.fontFamily} font-normal text-black text-2xl md:text-[32px] tracking-[0] leading-[normal] hover:text-gray-600 cursor-pointer`}
                                     >
                                         {item.text}
                                     </button>
@@ -50,10 +45,7 @@ export const FooterSection = (): JSX.Element => {
                             <div className="flex flex-col items-start gap-[27px]">
                                 <div className="flex flex-col items-start">
                                     <Badge
-                                        className="bg-[#7b5cdc] hover:bg-[#6b4cc9] text-white px-[7px] py-2.5 rounded-[7px] font-h-4 font-[number:var(--h-4-font-weight)] text-[length:var(--h-4-font-size)] tracking-[var(--h-4-letter-spacing)] leading-[var(--h-4-line-height)] [font-style:var(--h-4-font-style)] translate-y-[-1rem] animate-fade-in opacity-0"
-                                        style={
-                                            { "--animation-delay": "400ms" } as React.CSSProperties
-                                        }
+                                        className="bg-[#7b5cdc] hover:bg-[#6b4cc9] text-white px-[7px] py-2.5 rounded-[7px] font-h-4 font-[number:var(--h-4-font-weight)] text-[length:var(--h-4-font-size)] tracking-[var(--h-4-letter-spacing)] leading-[var(--h-4-line-height)] [font-style:var(--h-4-font-style)]"
                                     >
                                         Контакты
                                     </Badge>
@@ -63,12 +55,7 @@ export const FooterSection = (): JSX.Element => {
                                     {contactInfo.map((contact, index) => (
                                         <div
                                             key={index}
-                                            className="font-p font-[number:var(--p-font-weight)] text-black text-[length:var(--p-font-size)] tracking-[var(--p-letter-spacing)] leading-[var(--p-line-height)] [font-style:var(--p-font-style)] translate-y-[-1rem] animate-fade-in opacity-0"
-                                            style={
-                                                {
-                                                    "--animation-delay": `${500 + index * 100}ms`,
-                                                } as React.CSSProperties
-                                            }
+                                            className="font-p font-[number:var(--p-font-weight)] text-black text-[length:var(--p-font-size)] tracking-[var(--p-letter-spacing)] leading-[var(--p-line-height)] [font-style:var(--p-font-style)]"
                                         >
                                             {contact.text}
                                         </div>
@@ -79,10 +66,7 @@ export const FooterSection = (): JSX.Element => {
                             <div className="flex flex-col items-start gap-[27px]">
                                 <div className="flex flex-col items-start">
                                     <Badge
-                                        className="bg-[#7b5cdc] hover:bg-[#6b4cc9] text-white px-[7px] py-2.5 rounded-[7px] font-h-4 font-[number:var(--h-4-font-weight)] text-[length:var(--h-4-font-size)] tracking-[var(--h-4-letter-spacing)] leading-[var(--h-4-line-height)] [font-style:var(--h-4-font-style)] translate-y-[-1rem] animate-fade-in opacity-0"
-                                        style={
-                                            { "--animation-delay": "700ms" } as React.CSSProperties
-                                        }
+                                        className="bg-[#7b5cdc] hover:bg-[#6b4cc9] text-white px-[7px] py-2.5 rounded-[7px] font-h-4 font-[number:var(--h-4-font-weight)] text-[length:var(--h-4-font-size)] tracking-[var(--h-4-letter-spacing)] leading-[var(--h-4-line-height)] [font-style:var(--h-4-font-style)]"
                                     >
                                         Организация
                                     </Badge>
@@ -92,12 +76,7 @@ export const FooterSection = (): JSX.Element => {
                                     {organizationInfo.map((info, index) => (
                                         <div
                                             key={index}
-                                            className="font-p font-[number:var(--p-font-weight)] text-black text-[length:var(--p-font-size)] tracking-[var(--p-letter-spacing)] leading-[var(--p-line-height)] [font-style:var(--p-font-style)] translate-y-[-1rem] animate-fade-in opacity-0"
-                                            style={
-                                                {
-                                                    "--animation-delay": `${800 + index * 100}ms`,
-                                                } as React.CSSProperties
-                                            }
+                                            className="font-p font-[number:var(--p-font-weight)] text-black text-[length:var(--p-font-size)] tracking-[var(--p-letter-spacing)] leading-[var(--p-line-height)] [font-style:var(--p-font-style)]"
                                         >
                                             {info.text}
                                         </div>

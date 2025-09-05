@@ -39,7 +39,7 @@ export const HowItWorksSection = (): JSX.Element => {
                 {steps.map((step, index) => (
                     <Card
                         key={index}
-                        className={`w-full bg-white rounded-[20px] shadow-[0px_4px_4px_#00000040] border-0 translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:${step.delay}]`}
+                        className="w-full bg-white rounded-[20px] shadow-[0px_4px_4px_#00000040] border-0"
                     >
                         <CardContent className="p-0">
                             <div className="px-[99px] py-[35px] md:py-[46px] lg:py-[66px]">

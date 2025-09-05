@@ -78,7 +78,7 @@ export const Landing = (): JSX.Element => {
         return (
             <div className="min-h-screen flex items-center justify-center bg-gray-50">
                 <div className="text-center">
-                    <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
+                    <div className="rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto"></div>
                     <p className="mt-4 text-gray-600">Проверка аутентификации...</p>
                 </div>
             </div>
@@ -101,12 +101,12 @@ export const Landing = (): JSX.Element => {
         >
             <div className="overflow-hidden bg-[linear-gradient(110deg,rgba(212,234,254,1)_0%,rgba(235,243,245,1)_100%)] w-full min-h-screen flex flex-col">
                 {/* Header Section */}
-                <div className="translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:0ms]">
+                <div>
                     <HeaderSection />
                 </div>
 
                 {/* Hero Section */}
-                <section className="relative w-full flex items-start justify-between px-30 py-26 translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:200ms]">
+                <section className="relative w-full flex items-start justify-between px-30 py-26">
                     <div className="flex-1 flex flex-col">
                         <HeroSection />
                         {/* CTA Button moved under hero text */}
@@ -132,14 +132,14 @@ export const Landing = (): JSX.Element => {
                             <img
                                 className="w-full h-full object-cover"
                                 alt="Main image"
-                                src="images/main.png"
+                                src="/images/main.png"
                             />
                         </div>
                     </div>
                 </section>
 
                 {/* Company Logos Section */}
-                <section className="w-full px-20 py-16 translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:600ms]">
+                <section className="w-full px-20 py-16">
                     <div className="text-center mb-12">
                         <h2 className="[font-family:'Nunito_Sans',Helvetica] font-normal text-black text-[40px] tracking-[0] leading-[normal]">
                             КЛИЕНТЫ СADRA УЖЕ ПОЛУЧИЛИ ОФФЕРЫ В ЭТИ КОМПАНИИ
@@ -149,13 +149,13 @@ export const Landing = (): JSX.Element => {
                         <img
                             className="w-[1467px] h-[306px] object-cover"
                             alt="Picture logo company"
-                            src="images/company-logo.png"
+                            src="/images/company-logo.png"
                         />
                     </div>
                 </section>
 
                 {/* How It Works Section */}
-                <section id="how-it-works" className="w-full px-50 py-16 translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:800ms]">
+                <section id="how-it-works" className="w-full px-50 py-16">
                     <div className="flex flex-col items-center gap-12 mb-16 w-full">
                         <div className="inline-flex flex-col items-center justify-center gap-[18px] relative flex-[0_0_auto]">
                             <h2 className="relative mt-[-1.00px] [font-family:'Nunito_Sans',Helvetica] font-bold text-[#202224] text-[64px] tracking-[0] leading-[normal] text-center">
@@ -167,7 +167,7 @@ export const Landing = (): JSX.Element => {
                 </section>
 
                 {/* Pricing Section */}
-                <section id="pricing" className="w-full px-20 py-16 translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:1000ms]">
+                <section id="pricing" className="w-full px-20 py-16">
                     <div className="flex flex-col items-center gap-12 mb-16 w-full">
                         <div className="inline-flex flex-col items-center justify-center gap-[18px] relative flex-[0_0_auto]">
                             <h2 className="relative mt-[-1.00px] [font-family:'Nunito_Sans',Helvetica] font-bold text-[#202224] text-[64px] tracking-[0] leading-[normal] text-center">
@@ -180,8 +180,7 @@ export const Landing = (): JSX.Element => {
                         {pricingPlans.map((plan) => (
                             <Card
                                 key={plan.name}
-                                className={`w-[426px] h-[721px] ${plan.bgColor} rounded-[30px] border-0 translate-y-[-1rem] animate-fade-in opacity-0`}
-                                // style={{ "--animation-delay": `${1200 + index * 200}ms` }}
+                                className={`w-[426px] h-[721px] ${plan.bgColor} rounded-[30px] border-0`}
                             >
                                 <CardContent className="p-0 h-full relative">
                                     <div className="absolute top-[41px] left-1/2 transform -translate-x-1/2 [font-family:'Inter',Helvetica] font-bold text-white text-[32px] tracking-[0] leading-6 whitespace-nowrap text-center">
@@ -237,7 +236,7 @@ export const Landing = (): JSX.Element => {
                 </section>
 
                 {/* Footer Section */}
-                <section className="w-full mt-auto translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:1800ms]">
+                <section className="w-full mt-auto">
                     <div className="w-full px-20 py-8">
                         <img
                             className="w-[1493px] h-0.5 mx-auto mb-8"

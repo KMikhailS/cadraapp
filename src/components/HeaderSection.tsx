@@ -26,18 +26,18 @@ export const HeaderSection = (): JSX.Element => {
         <header className="w-full h-[100px] relative">
             <div className="flex items-center w-full px-[117px] pt-[75px] pb-[23px] relative">
                 {/* Logo */}
-                <div className="translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:0ms] [font-family:'Nunito_Sans',Helvetica] font-extrabold text-black text-5xl tracking-[0] leading-[normal]">
+                <div className="[font-family:'Nunito_Sans',Helvetica] font-extrabold text-black text-5xl tracking-[0] leading-[normal]">
                     Cadra.Online
                 </div>
 
                 {/* Navigation Menu */}
-                <nav className="translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:200ms] absolute left-1/2 transform -translate-x-1/2">
+                <nav className="absolute left-1/2 transform -translate-x-1/2">
                     <div className="flex items-end gap-10">
                         {navigationItems.map((item, index) => (
                             <div
                                 key={index}
                                 onClick={item.action}
-                                className={`font-normal relative w-fit mt-[-1.00px] [font-family:'Poppins',Helvetica] text-2xl tracking-[0] leading-[normal] cursor-pointer transition-colors hover:text-[#7b5cdc] ${
+                                className={`font-normal relative w-fit mt-[-1.00px] [font-family:'Poppins',Helvetica] text-2xl tracking-[0] leading-[normal] cursor-pointer hover:text-[#7b5cdc] ${
                                     item.isActive
                                         ? "font-bold text-[#7b5cdc] underline"
                                         : "text-black"
@@ -50,17 +50,17 @@ export const HeaderSection = (): JSX.Element => {
                 </nav>
 
                 {/* Login/Dashboard Button */}
-                <div className="translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:400ms] absolute right-70">
+                <div className="absolute right-70">
                     {isAuthenticated ? (
                         <Link to="/dashboard">
-                            <Button className="h-[60px] w-[147px] bg-[#111111] rounded-lg border border-solid text-white text-2xl [font-family:'Poppins',Helvetica] font-normal hover:bg-[#333333] transition-colors">
+                            <Button className="h-[60px] w-[147px] bg-[#111111] rounded-lg border border-solid text-white text-2xl [font-family:'Poppins',Helvetica] font-normal hover:bg-[#333333]">
                                 Dashboard
                             </Button>
                         </Link>
                     ) : (
                         <Button 
                             onClick={login}
-                            className="h-[60px] w-[147px] bg-[#111111] rounded-lg border border-solid text-white text-2xl [font-family:'Poppins',Helvetica] font-normal hover:bg-[#333333] transition-colors"
+                            className="h-[60px] w-[147px] bg-[#111111] rounded-lg border border-solid text-white text-2xl [font-family:'Poppins',Helvetica] font-normal hover:bg-[#333333]"
                         >
                             Вход
                         </Button>
