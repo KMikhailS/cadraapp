@@ -113,7 +113,8 @@ export const Dashboard = (): JSX.Element => {
 
                         <div className="text-center mb-2">
                             <div className="[font-family:'Nunito_Sans',Helvetica] font-bold text-[#53b7a9] text-sm tracking-[0.30px] leading-[normal]">
-                                {userInfo?.selectedTariffName || 'Подписка стандарт'}
+                                {/*{userInfo?.selectedTariff?.title || 'Подписка стандарт'}*/}
+                                Подписка стандарт
                             </div>
                         </div>
 

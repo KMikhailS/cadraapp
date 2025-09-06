@@ -26,10 +26,13 @@ export const ResumeCard = ({ resume }: ResumeCardProps): JSX.Element => {
                             </h3>
                         </div>
 
-                        <div className="flex-shrink-0 ml-auto">
-                            <Button className="bg-[#8e7aff] hover:bg-[#8e7aff]/90 text-white px-18 py-8 rounded-lg text-xl font-medium">
+                        <div className="flex-shrink-0 ml-auto flex flex-col items-center gap-2">
+                        <Button className="bg-[#8e7aff] hover:bg-[#8e7aff]/90 text-white px-18 py-8 rounded-lg text-xl font-medium">
                                 Откликнуться
                             </Button>
+                            <span className="[font-family:'Roboto',Helvetica] font-normal text-black text-sm">
+                                Количество вакансий для отклика: {resume.vacanciesToApply}
+                            </span>
                         </div>
                     </div>
                 </CardContent>

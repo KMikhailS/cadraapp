@@ -46,11 +46,19 @@ export interface UserInfo {
     firstName: string;
     lastName: string;
     middleName: string;
-    selectedTariffName: string;
+    selectedTariff: SelectedTariff;
     resumes: Resume[];
 }
 
 export interface Resume {
     id: string;
     title: string;
+    vacanciesToApply: number;
+}
+
+export interface SelectedTariff {
+    isActive: boolean;
+    title: string;
+    maxResponses: number;
+    spentResponses: number;
 }
