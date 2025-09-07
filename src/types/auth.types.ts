@@ -62,3 +62,20 @@ export interface SelectedTariff {
     maxResponses: number;
     spentResponses: number;
 }
+
+export interface Tariff {
+    id: string;
+    name: string;
+    price: string;
+    color: string;
+    maxResponses: string;
+    description: string;
+    features: string[];
+}
+
+export interface NegotiationsStats {
+    total: number;
+    notResponded: number;
+    discards: number;
+    invites: number;
+}

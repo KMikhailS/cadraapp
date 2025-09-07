@@ -1,5 +1,6 @@
 import { api } from './api';
-import type {User, AuthTokens, DecodedToken} from '../types/auth.types';
+import axios from 'axios';
+import type {User, AuthTokens, DecodedToken, Tariff} from '../types/auth.types';
 
 const TOKEN_KEY = 'access_token';
 const REFRESH_TOKEN_KEY = 'refresh_token';
@@ -44,12 +45,10 @@ export class AuthService {
     // Декодируем JWT для получения данных пользователя
     static getUserFromToken(): User | null {
         const token = this.getAccessToken();
-        console.log("TOKEN exists:", !!token);
         if (!token) return null;
 
         try {
             const decoded = this.decodeToken(token);
-            console.log("DECODED:", JSON.stringify(decoded));
             if (!decoded) return null;
 
             const user = {
@@ -61,7 +60,6 @@ export class AuthService {
                 roles: decoded.authorities || []
             };
             
-            console.log("USER from token:", JSON.stringify(user));
             return user;
         } catch (error) {
             console.error('Failed to decode token:', error);
@@ -114,12 +112,30 @@ export class AuthService {
         return response.data.accessToken;
     }
 
+    static async fetchActiveTariffs(): Promise<Tariff[]> {
+        // Use plain axios to avoid auth interceptors
+        const response = await axios.get(`${API_URL}/tariffs/active`, {
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        });
+        const tariffs = response.data;
+
+        return tariffs.map((tariff: Tariff) => ({
+            id: tariff.id.toString(),
+            name: tariff.name,
+            price: tariff.price.toString(),
+            color: tariff.color,
+            maxResponses: tariff.maxResponses.toString(),
+            description: tariff.description,
+            features: tariff.features || []
+        }));
+    }
+
     // Получение актуальной информации о пользователе с сервера
     static async fetchCurrentUser(): Promise<User> {
-        console.log("FETCH CURRENT USER")
         const response = await api.get('/user/profile');
         const serverUser = response.data;
-        console.log("Server user:", JSON.stringify(serverUser));
 
         // Transform server response to match User interface
         const user: User = {
@@ -131,7 +147,6 @@ export class AuthService {
             roles: serverUser.authorities?.map((auth: any) => auth.authority) || [],
         };
 
-        console.log("Transformed user:", JSON.stringify(user));
         localStorage.setItem(USER_KEY, JSON.stringify(user));
         return user;
     }

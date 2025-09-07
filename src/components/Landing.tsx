@@ -1,6 +1,6 @@
 import {type JSX} from "react";
 import React from "react";
-import {useSearchParams, Link} from "react-router";
+import {useSearchParams} from "react-router";
 import { Button } from "./ui/button.tsx";
 import { Card, CardContent } from "./ui/card.tsx";
 import { useEffect } from 'react';
@@ -9,57 +9,62 @@ import {HeroSection} from "./HeroSection.tsx";
 import {HowItWorksSection} from "./HowItWorksSection.tsx";
 import {FooterSection} from "./FooterSection.tsx";
 import {useAuth} from "../contexts/AuthContext.tsx";
+import {AuthService} from "../services/auth.service.ts";
+import type {Tariff} from "../types/auth.types.ts";
+import {useState} from "react";
 
-const pricingPlans = [
-    {
-        name: "Старт",
-        price: "1 999 ₽ за весь период",
-        dailyPrice: "199 ₽ / день",
-        responses: "500 откликов за период",
-        bgColor: "bg-[#288942]",
-        description:
-            "Тариф для тех, кому важно иметь постоянную поддержку и возможности тонкой настройки поиска",
-        features: [
-            "Все преимущества «Стандарт» тарифа",
-            "50 откликов в сутки",
-            "Возможность добавления трёх сопроводительных писем",
-        ],
-        savings: "Экономия до 40 часов в неделю",
-    },
-    {
-        name: "Продвинутый",
-        price: "2 999 ₽ за весь период",
-        dailyPrice: "299 ₽ / день",
-        responses: "1200 откликов за период",
-        bgColor: "bg-[#004cff]",
-        description:
-            "Тариф для тех, кому важно иметь постоянную поддержку и возможности тонкой настройки поиска",
-        features: [
-            "Все преимущества «Стандарт» тарифа",
-            "100 откликов в сутки",
-            "Возможность добавления трёх сопроводительных писем",
-        ],
-        savings: "Экономия до 40 часов в неделю",
-    },
-    {
-        name: "Премиум",
-        price: "5 999 ₽ за весь период",
-        dailyPrice: "429 ₽ / день",
-        responses: "2800 откликов за период",
-        bgColor: "bg-black",
-        description:
-            "Тариф для тех, кому важно иметь постоянную поддержку и возможности тонкой настройки поиска",
-        features: [
-            "Все преимущества «Стандарт» тарифа",
-            "200 откликов в сутки",
-            "Возможность добавления трёх сопроводительных писем",
-        ],
-        savings: "Экономия до 40 часов в неделю",
-    },
-];
+// const pricingPlans = [
+//     {
+//         name: "Старт",
+//         price: "1 999 ₽ за весь период",
+//         dailyPrice: "199 ₽ / день",
+//         responses: "500 откликов за период",
+//         bgColor: "bg-[#288942]",
+//         description:
+//             "Тариф для тех, кому важно иметь постоянную поддержку и возможности тонкой настройки поиска",
+//         features: [
+//             "Все преимущества «Стандарт» тарифа",
+//             "50 откликов в сутки",
+//             "Возможность добавления трёх сопроводительных писем",
+//         ],
+//         savings: "Экономия до 40 часов в неделю",
+//     },
+//     {
+//         name: "Продвинутый",
+//         price: "2 999 ₽ за весь период",
+//         dailyPrice: "299 ₽ / день",
+//         responses: "1200 откликов за период",
+//         bgColor: "bg-[#004cff]",
+//         description:
+//             "Тариф для тех, кому важно иметь постоянную поддержку и возможности тонкой настройки поиска",
+//         features: [
+//             "Все преимущества «Стандарт» тарифа",
+//             "100 откликов в сутки",
+//             "Возможность добавления трёх сопроводительных писем",
+//         ],
+//         savings: "Экономия до 40 часов в неделю",
+//     },
+//     {
+//         name: "Премиум",
+//         price: "5 999 ₽ за весь период",
+//         dailyPrice: "429 ₽ / день",
+//         responses: "2800 откликов за период",
+//         bgColor: "bg-black",
+//         description:
+//             "Тариф для тех, кому важно иметь постоянную поддержку и возможности тонкой настройки поиска",
+//         features: [
+//             "Все преимущества «Стандарт» тарифа",
+//             "200 откликов в сутки",
+//             "Возможность добавления трёх сопроводительных писем",
+//         ],
+//         savings: "Экономия до 40 часов в неделю",
+//     },
+// ];
 
 export const Landing = (): JSX.Element => {
-    const { login, isAuthenticated, isLoading, error } = useAuth();
+    const { login, isLoading, error } = useAuth();
+    const [tariffs, setTariffs] = useState<Tariff[]>([]);
+    const [tariffsLoading, setTariffsLoading] = useState(false);
     // const location = useLocation();
     const [searchParams] = useSearchParams();
 
@@ -72,6 +77,21 @@ export const Landing = (): JSX.Element => {
         if (oauthError) {
             console.error('OAuth2 error:', errorMessage);
         }
+
+        // Загружаем тарифы
+        const loadTariffs = async () => {
+            setTariffsLoading(true);
+            try {
+                const activeTariffs = await AuthService.fetchActiveTariffs();
+                setTariffs(activeTariffs);
+            } catch (error) {
+                console.error('Failed to fetch tariffs:', error);
+            } finally {
+                setTariffsLoading(false);
+            }
+        };
+
+        loadTariffs();
     }, [oauthError]);
 
     if (isLoading) {
@@ -84,15 +104,6 @@ export const Landing = (): JSX.Element => {
             </div>
         );
     }
-
-    // Allow authenticated users to view the landing page
-    // No automatic redirect - users can navigate freely
-
-    // const navigate = useNavigate();
-    //
-    // const handleFindJobClick = () => {
-    //     navigate('/login');
-    // };
 
     return (
         <div
@@ -111,20 +122,12 @@ export const Landing = (): JSX.Element => {
                         <HeroSection />
                         {/* CTA Button moved under hero text */}
                         <div className="mt-8">
-                            {isAuthenticated ? (
-                                <Link to="/dashboard">
-                                    <Button className="w-[652px] h-44 bg-[#8e7aff] hover:bg-[#8e7aff]/90 rounded-lg text-white text-[64px] font-normal [font-family:'Space_Grotesk',Helvetica] leading-7">
-                                        Dashboard&nbsp;&nbsp;&gt;
-                                    </Button>
-                                </Link>
-                            ) : (
-                                <Button
-                                    onClick={login}
-                                    className="w-[652px] h-44 bg-[#8e7aff] hover:bg-[#8e7aff]/90 rounded-lg text-white text-[64px] font-normal [font-family:'Space_Grotesk',Helvetica] leading-7"
-                                >
-                                    Найти работу&nbsp;&nbsp;&gt;
-                                </Button>
-                            )}
+                            <Button
+                                onClick={login}
+                                className="w-[652px] h-44 bg-[#8e7aff] hover:bg-[#8e7aff]/90 rounded-lg text-white text-[64px] font-normal [font-family:'Space_Grotesk',Helvetica] leading-7"
+                            >
+                                Найти работу&nbsp;&nbsp;&gt;
+                            </Button>
                         </div>
                     </div>
                     <div className="flex-1 flex justify-end">
@@ -177,18 +180,21 @@ export const Landing = (): JSX.Element => {
                     </div>
 
                     <div className="flex justify-center gap-8">
-                        {pricingPlans.map((plan) => (
+                        {tariffsLoading ? (
+                            <div className="text-center text-gray-600">Загрузка тарифов...</div>
+                        ) : (
+                            tariffs.map((tariff) => (
                             <Card
-                                key={plan.name}
-                                className={`w-[426px] h-[721px] ${plan.bgColor} rounded-[30px] border-0`}
+                                key={tariff.id}
+                                className={`w-[426px] h-[721px] ${tariff.color} rounded-[30px] border-0`}
                             >
                                 <CardContent className="p-0 h-full relative">
                                     <div className="absolute top-[41px] left-1/2 transform -translate-x-1/2 [font-family:'Inter',Helvetica] font-bold text-white text-[32px] tracking-[0] leading-6 whitespace-nowrap text-center">
-                                        {plan.name}
+                                        {tariff.name}
                                     </div>
 
                                     <div className="absolute w-[343px] top-[90px] left-[42px] font-body-text-inter-16-medium font-[number:var(--body-text-inter-16-medium-font-weight)] text-white text-[length:var(--body-text-inter-16-medium-font-size)] tracking-[var(--body-text-inter-16-medium-letter-spacing)] leading-[var(--body-text-inter-16-medium-line-height)] [font-style:var(--body-text-inter-16-medium-font-style)]">
-                                        {plan.description}
+                                        {tariff.description}
                                     </div>
 
                                     <div className="absolute w-[343px] top-[187px] left-[42px] [font-family:'Inter',Helvetica] font-normal text-transparent text-base tracking-[0] leading-4">
@@ -197,7 +203,7 @@ export const Landing = (): JSX.Element => {
                       <br />
                     </span>
                                         <span className="font-medium text-white leading-[0.1px]">
-                      {plan.features.map((feature, idx) => (
+                      {tariff.features.map((feature, idx) => (
                           <React.Fragment key={idx}>
                               {feature}
                               <br />
@@ -207,20 +213,12 @@ export const Landing = (): JSX.Element => {
                                     </div>
 
                                     <div className="absolute top-[336px] left-[74px] [font-family:'Inter',Helvetica] font-medium text-white text-2xl tracking-[0] leading-6">
-                                        {plan.price}
-                                    </div>
-
-                                    <div className="absolute top-[403px] left-[65px] [font-family:'Inter',Helvetica] font-medium text-white text-5xl tracking-[0] leading-6 whitespace-nowrap">
-                                        {plan.dailyPrice}
-                                    </div>
-
-                                    <div className="absolute top-[469px] left-[99px] [font-family:'Inter',Helvetica] font-bold text-white text-sm tracking-[0] leading-6 whitespace-nowrap">
-                                        {plan.savings}
+                                        {tariff.price}
                                     </div>
 
                                     <Button className="absolute top-[532px] left-[25px] w-[375px] bg-white hover:bg-gray-100 text-[#141414] rounded-[10px] h-auto px-4 py-2">
                                         <div className="font-body-text-inter-16-medium font-[number:var(--body-text-inter-16-medium-font-weight)] text-[length:var(--body-text-inter-16-medium-font-size)] text-center tracking-[var(--body-text-inter-16-medium-letter-spacing)] leading-[var(--body-text-inter-16-medium-line-height)] whitespace-nowrap [font-style:var(--body-text-inter-16-medium-font-style)]">
-                                            {plan.responses}
+                                            {tariff.maxResponses}
                                         </div>
                                     </Button>
 
@@ -231,7 +229,7 @@ export const Landing = (): JSX.Element => {
                                     </Button>
                                 </CardContent>
                             </Card>
-                        ))}
+                        )))}
                     </div>
                 </section>
 

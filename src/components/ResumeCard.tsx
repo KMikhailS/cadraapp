@@ -14,12 +14,6 @@ export const ResumeCard = ({ resume }: ResumeCardProps): JSX.Element => {
             <Card className="bg-[#eff8ff] border-none rounded-[10px] h-[147px]">
                 <CardContent className="p-0 h-full relative">
                     <div className="flex items-center h-full px-5 py-[25px]">
-                        {/*<img*/}
-                        {/*    className="w-[97px] h-[97px] object-cover flex-shrink-0"*/}
-                        {/*    alt="Icon sber"*/}
-                        {/*    src={jobData.logo}*/}
-                        {/*/>*/}
-
                         <div className="flex-1 ml-[32px]">
                             <h3 className="[font-family:'Roboto',Helvetica] font-normal text-black text-4xl tracking-[-0.25px] leading-[64px] whitespace-nowrap">
                                 {resume.title}
@@ -27,7 +21,14 @@ export const ResumeCard = ({ resume }: ResumeCardProps): JSX.Element => {
                         </div>
 
                         <div className="flex-shrink-0 ml-auto flex flex-col items-center gap-2">
-                        <Button className="bg-[#8e7aff] hover:bg-[#8e7aff]/90 text-white px-18 py-8 rounded-lg text-xl font-medium">
+                        <Button 
+                                disabled={resume.vacanciesToApply === 0}
+                                className={`px-18 py-8 rounded-lg text-xl font-medium ${
+                                    resume.vacanciesToApply === 0 
+                                        ? "bg-gray-400 cursor-not-allowed text-gray-600" 
+                                        : "bg-[#8e7aff] hover:bg-[#8e7aff]/90 text-white"
+                                }`}
+                            >
                                 Откликнуться
                             </Button>
                             <span className="[font-family:'Roboto',Helvetica] font-normal text-black text-sm">

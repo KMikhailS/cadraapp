@@ -28,8 +28,8 @@ class ApiService {
             (config: InternalAxiosRequestConfig) => {
                 const token = localStorage.getItem('access_token');
 
-                // Не добавляем токен для OAuth2 endpoints
-                if (token && !config.url?.includes('/oauth2/') && !config.url?.includes('/login/')) {
+                // Не добавляем токен для публичных endpoints
+                if (token && !config.url?.includes('/oauth2/') && !config.url?.includes('/login/') && !config.url?.includes('/tariffs/active')) {
                     config.headers.Authorization = `Bearer ${token}`;
                 }
 

@@ -35,11 +35,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }, []);
 
     const initializeAuth = async () => {
-        console.log('Starting auth initialization...');
         setState(prev => ({ ...prev, isLoading: true }));
 
         try {
-            console.log('Checking if authenticated...');
             if (AuthService.isAuthenticated()) {
                 console.log('User is authenticated, setting up tokens...');
                 // Устанавливаем токен для API запросов при инициализации
@@ -49,12 +47,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
                 }
                 
                 // Сначала берем данные из токена (быстро)
-                console.log('Getting user from token...');
                 const tokenUser = AuthService.getUserFromToken();
-                console.log('Token user:', JSON.stringify(tokenUser));
 
                 if (tokenUser) {
-                    console.log('Setting user from token...');
                     setState({
                         user: tokenUser,
                         isAuthenticated: true,
@@ -64,15 +59,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
                     // Затем обновляем с сервера (асинхронно)
                     try {
-                        console.log('Fetching user from server...');
                         const serverUser = await AuthService.fetchCurrentUser();
-                        console.log("Server user:", JSON.stringify(serverUser))
                         setState(prev => ({ ...prev, user: serverUser }));
                     } catch (error) {
-                        console.error('Failed to fetch user from server:', error);
                         // Используем данные из токена, но все равно считаем аутентифицированным
-                        console.log('Using token user as fallback...');
-                        setState(prev => ({ 
+                        setState(prev => ({
                             ...prev, 
                             user: tokenUser,
                             isAuthenticated: true,
@@ -82,7 +73,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
                     }
                 } else {
                     // Токен есть, но не можем получить пользователя - токен невалиден
-                    console.log('Token exists but user data invalid, removing tokens...');
                     AuthService.removeTokens();
                     setState({
                         user: null,
@@ -93,7 +83,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
                 }
             } else {
                 // Не аутентифицирован
-                console.log('User not authenticated');
                 setState({
                     user: null,
                     isAuthenticated: false,
