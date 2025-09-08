@@ -49,7 +49,7 @@ export const Layout = ({ children }: LayoutProps): JSX.Element => {
     }
 
     const navigationItems = [
-        { icon: SearchIcon, label: "Создать поиск", path: "/dashboard" },
+        { icon: SearchIcon, label: "Создать поиск", path: "/search" },
         { icon: BarChart3Icon, label: "Статистика", path: "/statistics" },
         { icon: UserIcon, label: "Профиль", path: "/profile" },
         { icon: HelpCircleIcon, label: "FAQ", path: "/faq" },

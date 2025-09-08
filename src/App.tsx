@@ -4,11 +4,9 @@ import { AuthProvider } from './contexts/AuthContext';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { useTokenExpiration } from './hooks/useTokenExpiration';
 import { OAuthCallback } from './components/OAuthCallback';
-// import {Dashboard} from "./components/Dashboard.tsx";
 import {Landing} from "./components/Landing.tsx";
-// import {Statistic} from "./components/Statistic.tsx";
-import {DashboardContent} from "./components/DashboardContent.tsx";
-import {StatisticsContent} from "./components/StatisticsContent.tsx";
+import {Search} from "./components/Search.tsx";
+import {Statistics} from "./components/Statistics.tsx";
 import {Layout} from "./components/Layout.tsx";
 import {Profile} from "./components/Profile.tsx";
 
@@ -18,23 +16,12 @@ const AppContent: React.FC = () => {
 
     return (
         <Routes>
-            {/*<Route path="/login" element={<Login />} />*/}
-            {/*<Route*/}
-            {/*    path="/dashboard"*/}
-            {/*    element={*/}
-            {/*        <ProtectedRoute>*/}
-            {/*            <Dashboard />*/}
-            {/*            <Statistic />*/}
-            {/*        </ProtectedRoute>*/}
-            {/*    }*/}
-            {/*/>*/}
-            {/* Protected routes with shared layout */}
             <Route
-                path="/dashboard"
+                path="/search"
                 element={
                     <ProtectedRoute>
                         <Layout>
-                            <DashboardContent />
+                            <Search />
                         </Layout>
                     </ProtectedRoute>
                 }
@@ -44,7 +31,7 @@ const AppContent: React.FC = () => {
                 element={
                     <ProtectedRoute>
                         <Layout>
-                            <StatisticsContent />
+                            <Statistics />
                         </Layout>
                     </ProtectedRoute>
                 }
@@ -86,7 +73,6 @@ const AppContent: React.FC = () => {
                 }
             />
             <Route path="/oauth-callback" element={<OAuthCallback />} />
-            {/*<Route path="/" element={<Navigate to="/dashboard" replace />} />*/}
             <Route path="/" element={<Landing />} />
             <Route
                 path="*"

@@ -27,7 +27,7 @@ export const OAuthCallback: React.FC = () => {
                     refreshToken: refreshToken || undefined
                 });
 
-                const returnUrl = '/dashboard';
+                const returnUrl = '/search';
                 // sessionStorage.removeItem('oauth_return_url');
 
                 // Обновляем состояние в контексте

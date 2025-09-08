@@ -1,5 +1,5 @@
 import { Button } from "./ui/button";
-import type {JSX} from "react";
+import {type JSX} from "react";
 
 export const HeaderSection = (): JSX.Element => {
     const navigationItems = [

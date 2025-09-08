@@ -1,9 +1,8 @@
 import {type JSX} from "react";
 import React from "react";
-import {useSearchParams} from "react-router";
-import { Button } from "./ui/button.tsx";
-import { Card, CardContent } from "./ui/card.tsx";
-import { useEffect } from 'react';
+import {Button} from "./ui/button.tsx";
+import {Card, CardContent} from "./ui/card.tsx";
+import {useEffect} from 'react';
 import {HeaderSection} from "./HeaderSection.tsx";
 import {HeroSection} from "./HeroSection.tsx";
 import {HowItWorksSection} from "./HowItWorksSection.tsx";
@@ -13,72 +12,12 @@ import {AuthService} from "../services/auth.service.ts";
 import type {Tariff} from "../types/auth.types.ts";
 import {useState} from "react";
 
-// const pricingPlans = [
-//     {
-//         name: "Старт",
-//         price: "1 999 ₽ за весь период",
-//         dailyPrice: "199 ₽ / день",
-//         responses: "500 откликов за период",
-//         bgColor: "bg-[#288942]",
-//         description:
-//             "Тариф для тех, кому важно иметь постоянную поддержку и возможности тонкой настройки поиска",
-//         features: [
-//             "Все преимущества «Стандарт» тарифа",
-//             "50 откликов в сутки",
-//             "Возможность добавления трёх сопроводительных писем",
-//         ],
-//         savings: "Экономия до 40 часов в неделю",
-//     },
-//     {
-//         name: "Продвинутый",
-//         price: "2 999 ₽ за весь период",
-//         dailyPrice: "299 ₽ / день",
-//         responses: "1200 откликов за период",
-//         bgColor: "bg-[#004cff]",
-//         description:
-//             "Тариф для тех, кому важно иметь постоянную поддержку и возможности тонкой настройки поиска",
-//         features: [
-//             "Все преимущества «Стандарт» тарифа",
-//             "100 откликов в сутки",
-//             "Возможность добавления трёх сопроводительных писем",
-//         ],
-//         savings: "Экономия до 40 часов в неделю",
-//     },
-//     {
-//         name: "Премиум",
-//         price: "5 999 ₽ за весь период",
-//         dailyPrice: "429 ₽ / день",
-//         responses: "2800 откликов за период",
-//         bgColor: "bg-black",
-//         description:
-//             "Тариф для тех, кому важно иметь постоянную поддержку и возможности тонкой настройки поиска",
-//         features: [
-//             "Все преимущества «Стандарт» тарифа",
-//             "200 откликов в сутки",
-//             "Возможность добавления трёх сопроводительных писем",
-//         ],
-//         savings: "Экономия до 40 часов в неделю",
-//     },
-// ];
-
 export const Landing = (): JSX.Element => {
-    const { login, isLoading, error } = useAuth();
+    const {login, isLoading} = useAuth();
     const [tariffs, setTariffs] = useState<Tariff[]>([]);
     const [tariffsLoading, setTariffsLoading] = useState(false);
-    // const location = useLocation();
-    const [searchParams] = useSearchParams();
-
-    // const from = location.state?.from?.pathname || '/dashboard';
-    const oauthError = searchParams.get('error');
-    const errorMessage = oauthError || error;
 
     useEffect(() => {
-        // Проверяем, не вернулись ли мы с ошибкой OAuth2
-        if (oauthError) {
-            console.error('OAuth2 error:', errorMessage);
-        }
-
-        // Загружаем тарифы
         const loadTariffs = async () => {
             setTariffsLoading(true);
             try {
@@ -92,7 +31,7 @@ export const Landing = (): JSX.Element => {
         };
 
         loadTariffs();
-    }, [oauthError]);
+    }, []);
 
     if (isLoading) {
         return (
@@ -110,16 +49,17 @@ export const Landing = (): JSX.Element => {
             className="bg-transparent grid justify-items-center [align-items:start] w-screen"
             data-model-id="226:640"
         >
-            <div className="overflow-hidden bg-[linear-gradient(110deg,rgba(212,234,254,1)_0%,rgba(235,243,245,1)_100%)] w-full min-h-screen flex flex-col">
+            <div
+                className="overflow-hidden bg-[linear-gradient(110deg,rgba(212,234,254,1)_0%,rgba(235,243,245,1)_100%)] w-full min-h-screen flex flex-col">
                 {/* Header Section */}
                 <div>
-                    <HeaderSection />
+                    <HeaderSection/>
                 </div>
 
                 {/* Hero Section */}
                 <section className="relative w-full flex items-start justify-between px-30 py-26">
                     <div className="flex-1 flex flex-col">
-                        <HeroSection />
+                        <HeroSection/>
                         {/* CTA Button moved under hero text */}
                         <div className="mt-8">
                             <Button
@@ -160,19 +100,21 @@ export const Landing = (): JSX.Element => {
                 {/* How It Works Section */}
                 <section id="how-it-works" className="w-full px-50 py-16">
                     <div className="flex flex-col items-center gap-12 mb-16 w-full">
-                        <div className="inline-flex flex-col items-center justify-center gap-[18px] relative flex-[0_0_auto]">
+                        <div
+                            className="inline-flex flex-col items-center justify-center gap-[18px] relative flex-[0_0_auto]">
                             <h2 className="relative mt-[-1.00px] [font-family:'Nunito_Sans',Helvetica] font-bold text-[#202224] text-[64px] tracking-[0] leading-[normal] text-center">
                                 Как работает сервис
                             </h2>
                         </div>
                     </div>
-                    <HowItWorksSection />
+                    <HowItWorksSection/>
                 </section>
 
                 {/* Pricing Section */}
                 <section id="pricing" className="w-full px-20 py-16">
                     <div className="flex flex-col items-center gap-12 mb-16 w-full">
-                        <div className="inline-flex flex-col items-center justify-center gap-[18px] relative flex-[0_0_auto]">
+                        <div
+                            className="inline-flex flex-col items-center justify-center gap-[18px] relative flex-[0_0_auto]">
                             <h2 className="relative mt-[-1.00px] [font-family:'Nunito_Sans',Helvetica] font-bold text-[#202224] text-[64px] tracking-[0] leading-[normal] text-center">
                                 Тарифы
                             </h2>
@@ -184,52 +126,61 @@ export const Landing = (): JSX.Element => {
                             <div className="text-center text-gray-600">Загрузка тарифов...</div>
                         ) : (
                             tariffs.map((tariff) => (
-                            <Card
-                                key={tariff.id}
-                                className={`w-[426px] h-[721px] ${tariff.color} rounded-[30px] border-0`}
-                            >
-                                <CardContent className="p-0 h-full relative">
-                                    <div className="absolute top-[41px] left-1/2 transform -translate-x-1/2 [font-family:'Inter',Helvetica] font-bold text-white text-[32px] tracking-[0] leading-6 whitespace-nowrap text-center">
-                                        {tariff.name}
-                                    </div>
+                                <Card
+                                    key={tariff.id}
+                                    className={`w-[426px] h-[721px] ${tariff.color} rounded-[30px] border-0`}
+                                >
+                                    <CardContent className="p-0 h-full relative">
+                                        <div
+                                            className="absolute top-[41px] left-1/2 transform -translate-x-1/2 [font-family:'Inter',Helvetica] font-bold text-white text-[32px] tracking-[0] leading-6 whitespace-nowrap text-center">
+                                            {tariff.name}
+                                        </div>
 
-                                    <div className="absolute w-[343px] top-[90px] left-[42px] font-body-text-inter-16-medium font-[number:var(--body-text-inter-16-medium-font-weight)] text-white text-[length:var(--body-text-inter-16-medium-font-size)] tracking-[var(--body-text-inter-16-medium-letter-spacing)] leading-[var(--body-text-inter-16-medium-line-height)] [font-style:var(--body-text-inter-16-medium-font-style)]">
-                                        {tariff.description}
-                                    </div>
+                                        <div
+                                            className="absolute w-[343px] top-[90px] left-[42px] font-body-text-inter-16-medium font-[number:var(--body-text-inter-16-medium-font-weight)] text-white text-[length:var(--body-text-inter-16-medium-font-size)] tracking-[var(--body-text-inter-16-medium-letter-spacing)] leading-[var(--body-text-inter-16-medium-line-height)] [font-style:var(--body-text-inter-16-medium-font-style)]">
+                                            {tariff.description}
+                                        </div>
 
-                                    <div className="absolute w-[343px] top-[187px] left-[42px] [font-family:'Inter',Helvetica] font-normal text-transparent text-base tracking-[0] leading-4">
-                    <span className="font-[number:var(--body-text-inter-16-medium-font-weight)] text-white leading-[var(--body-text-inter-16-medium-line-height)] font-body-text-inter-16-medium [font-style:var(--body-text-inter-16-medium-font-style)] tracking-[var(--body-text-inter-16-medium-letter-spacing)] text-[length:var(--body-text-inter-16-medium-font-size)]">
+                                        <div
+                                            className="absolute w-[343px] top-[187px] left-[42px] [font-family:'Inter',Helvetica] font-normal text-transparent text-base tracking-[0] leading-4">
+                    <span
+                        className="font-[number:var(--body-text-inter-16-medium-font-weight)] text-white leading-[var(--body-text-inter-16-medium-line-height)] font-body-text-inter-16-medium [font-style:var(--body-text-inter-16-medium-font-style)] tracking-[var(--body-text-inter-16-medium-letter-spacing)] text-[length:var(--body-text-inter-16-medium-font-size)]">
                       Что входит в тариф:
-                      <br />
+                      <br/>
                     </span>
-                                        <span className="font-medium text-white leading-[0.1px]">
+                                            <span className="font-medium text-white leading-[0.1px]">
                       {tariff.features.map((feature, idx) => (
                           <React.Fragment key={idx}>
                               {feature}
-                              <br />
+                              <br/>
                           </React.Fragment>
                       ))}
                     </span>
-                                    </div>
-
-                                    <div className="absolute top-[336px] left-[74px] [font-family:'Inter',Helvetica] font-medium text-white text-2xl tracking-[0] leading-6">
-                                        {tariff.price}
-                                    </div>
-
-                                    <Button className="absolute top-[532px] left-[25px] w-[375px] bg-white hover:bg-gray-100 text-[#141414] rounded-[10px] h-auto px-4 py-2">
-                                        <div className="font-body-text-inter-16-medium font-[number:var(--body-text-inter-16-medium-font-weight)] text-[length:var(--body-text-inter-16-medium-font-size)] text-center tracking-[var(--body-text-inter-16-medium-letter-spacing)] leading-[var(--body-text-inter-16-medium-line-height)] whitespace-nowrap [font-style:var(--body-text-inter-16-medium-font-style)]">
-                                            {tariff.maxResponses}
                                         </div>
-                                    </Button>
 
-                                    <Button className="absolute top-[591px] left-[25px] w-[375px] bg-[#fcc979] hover:bg-[#fcc979]/90 text-neutral-700 rounded-[10px] h-auto px-4 py-2">
-                                        <div className="font-body-text-inter-16-medium font-[number:var(--body-text-inter-16-medium-font-weight)] text-[length:var(--body-text-inter-16-medium-font-size)] text-center tracking-[var(--body-text-inter-16-medium-letter-spacing)] leading-[var(--body-text-inter-16-medium-line-height)] whitespace-nowrap [font-style:var(--body-text-inter-16-medium-font-style)]">
-                                            Продлить тариф
+                                        <div
+                                            className="absolute top-[336px] left-[74px] [font-family:'Inter',Helvetica] font-medium text-white text-2xl tracking-[0] leading-6">
+                                            {tariff.price}
                                         </div>
-                                    </Button>
-                                </CardContent>
-                            </Card>
-                        )))}
+
+                                        <Button
+                                            className="absolute top-[532px] left-[25px] w-[375px] bg-white hover:bg-gray-100 text-[#141414] rounded-[10px] h-auto px-4 py-2">
+                                            <div
+                                                className="font-body-text-inter-16-medium font-[number:var(--body-text-inter-16-medium-font-weight)] text-[length:var(--body-text-inter-16-medium-font-size)] text-center tracking-[var(--body-text-inter-16-medium-letter-spacing)] leading-[var(--body-text-inter-16-medium-line-height)] whitespace-nowrap [font-style:var(--body-text-inter-16-medium-font-style)]">
+                                                {tariff.maxResponses}
+                                            </div>
+                                        </Button>
+
+                                        <Button
+                                            className="absolute top-[591px] left-[25px] w-[375px] bg-[#fcc979] hover:bg-[#fcc979]/90 text-neutral-700 rounded-[10px] h-auto px-4 py-2">
+                                            <div
+                                                className="font-body-text-inter-16-medium font-[number:var(--body-text-inter-16-medium-font-weight)] text-[length:var(--body-text-inter-16-medium-font-size)] text-center tracking-[var(--body-text-inter-16-medium-letter-spacing)] leading-[var(--body-text-inter-16-medium-line-height)] whitespace-nowrap [font-style:var(--body-text-inter-16-medium-font-style)]">
+                                                Продлить тариф
+                                            </div>
+                                        </Button>
+                                    </CardContent>
+                                </Card>
+                            )))}
                     </div>
                 </section>
 
@@ -258,7 +209,7 @@ export const Landing = (): JSX.Element => {
                         </div>
                     </div>
 
-                    <FooterSection />
+                    <FooterSection/>
                 </section>
             </div>
         </div>

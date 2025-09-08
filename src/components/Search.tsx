@@ -2,11 +2,11 @@ import { ResumeCard } from "./ResumeCard.tsx";
 import type {JSX} from "react";
 import type {UserInfo} from "../types/auth.types.ts";
 
-interface DashboardContentProps {
+interface SearchProps {
     userInfo?: UserInfo;
 }
 
-export const DashboardContent = ({ userInfo }: DashboardContentProps): JSX.Element => {
+export const Search = ({ userInfo }: SearchProps): JSX.Element => {
 
     return (
         <div className="p-6">
