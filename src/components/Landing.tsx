@@ -128,7 +128,7 @@ export const Landing = (): JSX.Element => {
                             tariffs.map((tariff) => (
                                 <Card
                                     key={tariff.id}
-                                    className={`w-[426px] h-[721px] ${tariff.color} rounded-[30px] border-0`}
+                                    className={`w-[426px] h-[721px] bg-${tariff.color} rounded-[30px] border-0`}
                                 >
                                     <CardContent className="p-0 h-full relative">
                                         <div

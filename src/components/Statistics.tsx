@@ -31,25 +31,25 @@ export const Statistics = (): JSX.Element => {
                 label: "Всего отправлено",
                 value: stats.total,
                 color: "#5e47d2",
-                width: "w-full"
+                widthPercentage: 100
             },
             {
                 label: "Не ответили",
                 value: stats.notResponded,
                 color: "#979797",
-                width: `w-[${Math.round((stats.notResponded / maxValue) * 100)}%]`
+                widthPercentage: Math.round((stats.notResponded / maxValue) * 100)
             },
             {
                 label: "Отказали",
                 value: stats.discards,
                 color: "#ff4757",
-                width: `w-[${Math.round((stats.discards / maxValue) * 100)}%]`
+                widthPercentage: Math.round((stats.discards / maxValue) * 100)
             },
             {
                 label: "Пригласили на собеседование",
                 value: stats.invites,
                 color: "#009580",
-                width: `w-[${Math.round((stats.invites / maxValue) * 100)}%]`,
+                widthPercentage: Math.round((stats.invites / maxValue) * 100)
             },
         ];
     };
@@ -64,28 +64,30 @@ export const Statistics = (): JSX.Element => {
                         </h1>
                     </div>
 
-                    {/* Statistics Bars */}
-                    <div className="space-y-8">
+                    {/* Statistics Bars - Inverted Pyramid */}
+                    <div className="space-y-6">
                         {loading ? (
                             <div className="text-center text-gray-600">Загрузка статистики...</div>
                         ) : stats ? (
                             getStatisticsData(stats).map((stat) => (
-                                <div key={stat.label} className="flex items-center gap-8">
-                                    <div className="w-[337px]">
-                                    <span
-                                        className="[font-family:'Inter',Helvetica] font-medium text-black text-xl tracking-[0] leading-5">
-                                        {stat.label}
-                                    </span>
-                                    </div>
-                                    <div className="flex-1 relative">
-                                        <div
-                                            className={`h-8 rounded-[300px] flex items-center justify-center ${stat.width}`}
-                                            style={{backgroundColor: stat.color}}
-                                        >
-                                        <span
-                                            className="[font-family:'Inter',Helvetica] font-extrabold text-white text-xl tracking-[0] leading-5">
-                                            {stat.value}
+                                <div key={stat.label} className="flex flex-col items-center gap-3">
+                                    <div className="text-center">
+                                        <span className="[font-family:'Inter',Helvetica] font-medium text-black text-xl tracking-[0] leading-5">
+                                            {stat.label}
                                         </span>
+                                    </div>
+                                    <div className="flex justify-center w-full">
+                                        <div
+                                            className="h-12 rounded-[300px] flex items-center justify-center"
+                                            style={{
+                                                backgroundColor: stat.color,
+                                                width: `${stat.widthPercentage}%`,
+                                                minWidth: '120px'
+                                            }}
+                                        >
+                                            <span className="[font-family:'Inter',Helvetica] font-extrabold text-white text-xl tracking-[0] leading-5">
+                                                {stat.value}
+                                            </span>
                                         </div>
                                     </div>
                                 </div>
