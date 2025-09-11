@@ -2,7 +2,6 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router';
 import { AuthProvider } from './contexts/AuthContext';
 import { ProtectedRoute } from './components/ProtectedRoute';
-import { useTokenExpiration } from './hooks/useTokenExpiration';
 import { OAuthCallback } from './components/OAuthCallback';
 import {Landing} from "./components/Landing.tsx";
 import {Search} from "./components/Search.tsx";
@@ -12,8 +11,6 @@ import {Profile} from "./components/Profile.tsx";
 
 // Wrapper component для использования хуков
 const AppContent: React.FC = () => {
-    useTokenExpiration(); // Проверка истечения токена
-
     return (
         <Routes>
             <Route

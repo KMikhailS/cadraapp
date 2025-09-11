@@ -1,12 +1,10 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import type {AuthState} from '../types/auth.types';
 import { AuthService } from '../services/auth.service';
-// import { useLocation } from 'react-router';
 
 interface AuthContextType extends AuthState {
-    login: () => void;
+    // login: () => void;
     logout: () => void;
-    refreshUser: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -20,10 +18,7 @@ export const useAuth = (): AuthContextType => {
 };
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-    // const navigate = useNavigate();
-    // const location = useLocation();
     const [state, setState] = useState<AuthState>({
-        user: null,
         isAuthenticated: false,
         isLoading: true,
         error: null,
@@ -51,31 +46,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
                 if (tokenUser) {
                     setState({
-                        user: tokenUser,
+                        // user: tokenUser,
                         isAuthenticated: true,
                         isLoading: false,
                         error: null,
                     });
-
-                    // Затем обновляем с сервера (асинхронно)
-                    try {
-                        const serverUser = await AuthService.fetchCurrentUser();
-                        setState(prev => ({ ...prev, user: serverUser }));
-                    } catch (error) {
-                        // Используем данные из токена, но все равно считаем аутентифицированным
-                        setState(prev => ({
-                            ...prev, 
-                            user: tokenUser,
-                            isAuthenticated: true,
-                            isLoading: false,
-                            error: null
-                        }));
-                    }
                 } else {
                     // Токен есть, но не можем получить пользователя - токен невалиден
                     AuthService.removeTokens();
                     setState({
-                        user: null,
                         isAuthenticated: false,
                         isLoading: false,
                         error: null,
@@ -84,7 +63,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
             } else {
                 // Не аутентифицирован
                 setState({
-                    user: null,
                     isAuthenticated: false,
                     isLoading: false,
                     error: null,
@@ -93,7 +71,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         } catch (error) {
             console.error('Auth initialization error:', error);
             setState({
-                user: null,
                 isAuthenticated: false,
                 isLoading: false,
                 error: 'Failed to initialize authentication',
@@ -101,57 +78,23 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
     };
 
-    const login = useCallback(() => {
-        AuthService.loginWithHH();
-    }, []);
+    // const login = useCallback(() => {
+    //     AuthService.loginWithHH();
+    // }, []);
 
     const logout = useCallback(() => {
         AuthService.logout();
         setState({
-            user: null,
             isAuthenticated: false,
             isLoading: false,
             error: null,
         });
     }, []);
 
-    const refreshUser = useCallback(async () => {
-        try {
-            const user = await AuthService.fetchCurrentUser();
-            setState(prev => ({ 
-                ...prev, 
-                user, 
-                isAuthenticated: true,
-                isLoading: false,
-                error: null
-            }));
-        } catch (error) {
-            console.error('Failed to refresh user:', error);
-            // If fetch fails, try to get user from token
-            const tokenUser = AuthService.getUserFromToken();
-            if (tokenUser) {
-                setState(prev => ({ 
-                    ...prev, 
-                    user: tokenUser, 
-                    isAuthenticated: true,
-                    isLoading: false,
-                    error: null
-                }));
-            } else {
-                setState(prev => ({ 
-                    ...prev, 
-                    isLoading: false,
-                    error: 'Failed to refresh user data'
-                }));
-            }
-        }
-    }, []);
-
     const value: AuthContextType = {
         ...state,
-        login,
+        // login,
         logout,
-        refreshUser,
     };
 
     return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

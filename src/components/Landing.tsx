@@ -8,12 +8,15 @@ import {HeroSection} from "./HeroSection.tsx";
 import {HowItWorksSection} from "./HowItWorksSection.tsx";
 import {FooterSection} from "./FooterSection.tsx";
 import {useAuth} from "../contexts/AuthContext.tsx";
-import {AuthService} from "../services/auth.service.ts";
 import type {Tariff} from "../types/auth.types.ts";
 import {useState} from "react";
+import {UnauthService} from "../services/unauth.service.ts";
+import {useNavigate} from "react-router";
+import {AuthService} from "../services/auth.service.ts";
 
 export const Landing = (): JSX.Element => {
-    const {login, isLoading} = useAuth();
+    const {isLoading} = useAuth();
+    const navigate = useNavigate();
     const [tariffs, setTariffs] = useState<Tariff[]>([]);
     const [tariffsLoading, setTariffsLoading] = useState(false);
 
@@ -21,7 +24,7 @@ export const Landing = (): JSX.Element => {
         const loadTariffs = async () => {
             setTariffsLoading(true);
             try {
-                const activeTariffs = await AuthService.fetchActiveTariffs();
+                const activeTariffs = await UnauthService.fetchActiveTariffs();
                 setTariffs(activeTariffs);
             } catch (error) {
                 console.error('Failed to fetch tariffs:', error);
@@ -32,6 +35,15 @@ export const Landing = (): JSX.Element => {
 
         loadTariffs();
     }, []);
+
+    const handleFindJobClick = () => {
+        const hhRedirectUrl = AuthService.loginWithHH()
+        if (hhRedirectUrl === "") {
+            navigate('/search');
+        } else {
+            window.location.href = hhRedirectUrl;
+        }
+    };
 
     if (isLoading) {
         return (
@@ -63,7 +75,7 @@ export const Landing = (): JSX.Element => {
                         {/* CTA Button moved under hero text */}
                         <div className="mt-8">
                             <Button
-                                onClick={login}
+                                onClick={handleFindJobClick}
                                 className="w-[652px] h-44 bg-[#8e7aff] hover:bg-[#8e7aff]/90 rounded-lg text-white text-[64px] font-normal [font-family:'Space_Grotesk',Helvetica] leading-7"
                             >
                                 Найти работу&nbsp;&nbsp;&gt;

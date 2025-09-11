@@ -1,7 +1,20 @@
 import { Button } from "./ui/button";
 import {type JSX} from "react";
+import {AuthService} from "../services/auth.service.ts";
+import {useNavigate} from "react-router";
 
 export const HeaderSection = (): JSX.Element => {
+    // const {isAuthenticated } = useAuth();
+    const navigate = useNavigate();
+
+    const handleFindJobClick = () => {
+        const hhRedirectUrl = AuthService.loginWithHH()
+        if (hhRedirectUrl === "") {
+            navigate('/search');
+        } else {
+            window.location.href = hhRedirectUrl;
+        }
+    };
     const navigationItems = [
         { text: "Главная", isActive: true, action: () => window.scrollTo({ top: 0, behavior: 'smooth' }) },
         { text: "Как это работает", isActive: false, action: () => {
@@ -50,7 +63,10 @@ export const HeaderSection = (): JSX.Element => {
 
                 {/* Login Button */}
                 <div className="translate-y-[-1rem] animate-fade-in opacity-0">
-                    <Button className="h-[60px] w-[147px] bg-[#111111] rounded-lg border border-solid text-white text-2xl [font-family:'Poppins',Helvetica] font-normal hover:bg-[#333333]">
+                    <Button 
+                        onClick={handleFindJobClick}
+                        className="h-[60px] w-[147px] bg-[#111111] rounded-lg border border-solid text-white text-2xl [font-family:'Poppins',Helvetica] font-normal hover:bg-[#333333]"
+                    >
                         Вход
                     </Button>
                 </div>

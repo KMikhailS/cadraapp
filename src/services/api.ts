@@ -75,7 +75,7 @@ class ApiService {
                     }
 
                     try {
-                        const response = await this.axiosInstance.post('/api/auth/refresh', {
+                        const response = await this.axiosInstance.post('/auth/refresh', {
                             refreshToken
                         });
 

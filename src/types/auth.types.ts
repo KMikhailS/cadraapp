@@ -1,10 +1,5 @@
 export interface User {
     id: string;
-    email: string;
-    phone: string;
-    firstName: string;
-    lastName: string;
-    middleName?: string;
     roles?: string[];
 }
 
@@ -27,7 +22,7 @@ export interface DecodedToken {
 }
 
 export interface AuthState {
-    user: User | null;
+    // user: User | null;
     isAuthenticated: boolean;
     isLoading: boolean;
     error: string | null;

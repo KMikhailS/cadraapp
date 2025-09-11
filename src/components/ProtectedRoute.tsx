@@ -7,8 +7,8 @@ interface ProtectedRouteProps {
     roles?: string[];
 }
 
-export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children, roles }) => {
-    const { isAuthenticated, isLoading, user } = useAuth();
+export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
+    const { isAuthenticated, isLoading} = useAuth();
     const location = useLocation();
 
     if (isLoading) {
@@ -23,9 +23,9 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children, roles 
         return <Navigate to="/" state={{ from: location }} replace />;
     }
 
-    if (roles && user && !roles.some(role => user.roles?.includes(role))) {
-        return <Navigate to="/unauthorized" replace />;
-    }
+    // if (roles && user && !roles.some(role => user.roles?.includes(role))) {
+    //     return <Navigate to="/unauthorized" replace />;
+    // }
 
     return <>{children}</>;
 };

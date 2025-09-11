@@ -114,15 +114,9 @@ export const Layout = ({ children }: LayoutProps): JSX.Element => {
 
                     {/* Subscription Status */}
                     <div className="px-4 py-4">
-                        <img
-                            className="w-full h-[125px] mb-4"
-                            alt="Hide bg hide bg copy"
-                            src="https://c.animaapp.com/mf5ijdp3WEfwsy/img/hide-bg---hide-bg-copy-mask.png"
-                        />
-
                         <div className="text-center mb-2">
                             <div className="[font-family:'Nunito_Sans',Helvetica] font-bold text-[#53b7a9] text-sm tracking-[0.30px] leading-[normal]">
-                                Подписка стандарт
+                                {userInfo?.selectedTariff?.title ? `${userInfo.selectedTariff.title}` : 'Нет активной подписки'}
                             </div>
                         </div>
 
@@ -142,12 +136,12 @@ export const Layout = ({ children }: LayoutProps): JSX.Element => {
                         </Button>
                     </div>
 
-                    {/* Divider */}
-                    <img
-                        className="w-full h-px"
-                        alt="Divider"
-                        src="https://c.animaapp.com/mf5ijdp3WEfwsy/img/divider.svg"
-                    />
+                    {/*/!* Divider *!/*/}
+                    {/*<img*/}
+                    {/*    className="w-full h-px"*/}
+                    {/*    alt="Divider"*/}
+                    {/*    src="https://c.animaapp.com/mf5ijdp3WEfwsy/img/divider.svg"*/}
+                    {/*/>*/}
 
                     {/* Bottom Navigation */}
                     <div>

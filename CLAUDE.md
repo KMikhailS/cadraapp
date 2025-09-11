@@ -18,13 +18,16 @@ This is a React TypeScript application built with Vite, featuring OAuth2 authent
 ```
 src/
 ├── components/          # Reusable UI components and page components
-│   ├── ui/             # Shadcn/ui-style base components (Button, Card, Badge, Avatar, Progress, Select)
+│   ├── ui/             # Shadcn/ui-style base components (Button, Card, Badge, Avatar, Progress, Select, Separator)
 │   ├── ProtectedRoute.tsx
 │   ├── LoadingSpinner.tsx
 │   ├── OAuthCallback.tsx
-│   ├── Dashboard.tsx    # Main dashboard page component
+│   ├── Layout.tsx       # Main application layout with sidebar navigation
 │   ├── Landing.tsx      # Landing page with integrated sections
 │   ├── ResumeCard.tsx   # Job application card component
+│   ├── Search.tsx       # Job search page component
+│   ├── Statistics.tsx   # Statistics page component
+│   ├── Profile.tsx      # User profile page component
 │   ├── HeroSection.tsx
 │   ├── HowItWorksSection.tsx
 │   ├── HeaderSection.tsx
@@ -36,7 +39,8 @@ src/
 │   └── useTokenExpiration.ts # Token lifecycle management
 ├── services/           # Business logic layer
 │   ├── api.ts          # Axios instance with interceptors
-│   └── auth.service.ts # Authentication operations
+│   ├── auth.service.ts # Authentication operations
+│   └── unauth.service.ts # Unauthenticated API operations
 ├── types/              # TypeScript type definitions
 │   └── auth.types.ts   # Auth-related interfaces
 └── lib/                # Utility functions
@@ -59,10 +63,11 @@ src/
   - `useApi` hook for declarative data fetching with loading/error states
 
 - **Routing**: React Router v7 with authentication flow
-  - Routes: `/dashboard` (protected), `/oauth-callback`, `/` (landing page)
+  - Routes: `/search`, `/statistics`, `/profile`, `/faq`, `/subscription` (all protected), `/oauth-callback`, `/` (landing page)
   - `ProtectedRoute` wrapper for authenticated routes (currently allows unauthenticated access)
   - 404 error handling with Russian text
   - No dedicated login page - authentication handled via OAuth2 redirect
+  - All protected routes use shared `Layout` component with sidebar navigation
 
 ### Architecture Patterns
 
@@ -94,19 +99,21 @@ src/
 
 - Application supports Russian language UI text throughout
 - OAuth2 integration with HeadHunter (hh.ru) job platform
-- JWT tokens contain user data (id, email, firstName, lastName, roles)
+- JWT tokens contain user data (id, email, firstName, lastName, roles, phone, registrationId)
 - Automatic token refresh prevents session expiration during usage
-- Landing page uses section-based architecture for marketing content
+- Landing page uses section-based architecture for marketing content with tariff pricing
 - Environment variables required: `VITE_APP_API_URL` for backend API URL
 - Component library follows shadcn/ui patterns with class-variance-authority
 - Static assets (images) should be placed in `public/` folder and referenced with absolute paths (`/filename.ext`)
-- Dashboard includes job application management functionality with subscription status tracking
+- Application includes subscription management with usage tracking and tariff selection
+- User profile management with resume tracking and statistics display
 
 ### Current Implementation Status
 - **ProtectedRoute**: Currently allows unauthenticated access (navigation redirects are commented out)
-- **Dashboard Layout**: Single layout with sidebar navigation, subscription tracking, and job application cards
+- **Application Layout**: Multi-page application with sidebar navigation in Layout component, subscription tracking, and job application management
 - **Authentication**: Full OAuth2 flow implemented but route protection is disabled
 - **UI Components**: Complete Radix UI component library with zero animations
+- **Routing**: React Router v7 with multiple protected routes (/search, /statistics, /profile, /faq, /subscription)
 
 ## Deployment & Environment
 

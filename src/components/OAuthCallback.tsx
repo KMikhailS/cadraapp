@@ -1,13 +1,10 @@
-// OAuthCallback.tsx
 import { useEffect } from 'react';
 import { useSearchParams, useNavigate } from 'react-router';
 import { AuthService } from '../services/auth.service';
-import { useAuth } from '../contexts/AuthContext';
 
 export const OAuthCallback: React.FC = () => {
     const [searchParams] = useSearchParams();
     const navigate = useNavigate();
-    const { refreshUser } = useAuth();
 
     useEffect(() => {
         const handleCallback = async () => {
@@ -26,12 +23,7 @@ export const OAuthCallback: React.FC = () => {
                     accessToken,
                     refreshToken: refreshToken || undefined
                 });
-
                 const returnUrl = '/search';
-                // sessionStorage.removeItem('oauth_return_url');
-
-                // Обновляем состояние в контексте
-                await refreshUser();
                 navigate(returnUrl, { replace: true });
             } else {
                 navigate('/', { replace: true });
@@ -39,7 +31,7 @@ export const OAuthCallback: React.FC = () => {
         };
 
         handleCallback();
-    }, [searchParams, navigate, refreshUser]);
+    }, [searchParams, navigate]);
 
     return <div>Завершение авторизации...</div>;
 };
