@@ -3,11 +3,13 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router';
 import { AuthProvider } from './contexts/AuthContext';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { OAuthCallback } from './components/OAuthCallback';
-import {Landing} from "./components/Landing.tsx";
+// import {Landing} from "./components/Landing.tsx";
 import {Search} from "./components/Search.tsx";
 import {Statistics} from "./components/Statistics.tsx";
 import {Layout} from "./components/Layout.tsx";
 import {Profile} from "./components/Profile.tsx";
+// import Navigator1 from "./components/Navigator1.tsx";
+import CadraGeneralPage from "./components/CadraGeneralPage.tsx";
 
 // Wrapper component для использования хуков
 const AppContent: React.FC = () => {
@@ -70,7 +72,7 @@ const AppContent: React.FC = () => {
                 }
             />
             <Route path="/oauth-callback" element={<OAuthCallback />} />
-            <Route path="/" element={<Landing />} />
+            <Route path="/" element={<CadraGeneralPage />} />
             <Route
                 path="*"
                 element={
