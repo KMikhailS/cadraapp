@@ -1,20 +1,20 @@
 import type {FunctionComponent} from "react";
 import { Box } from "@mui/material";
-import Navigator1 from "../components/Navigator1";
-import FrameComponent11 from "../components/FrameComponent11";
-import FrameComponent111 from "../components/FrameComponent111";
-import FrameComponent1111 from "../components/FrameComponent1111";
-import FrameComponent11111 from "../components/FrameComponent11111";
+import Header from "./Header.tsx";
+import Hero from "./Hero.tsx";
+import OffersExaplmes from "./OffersExaplmes.tsx";
+import About from "./About.tsx";
+import Tariffs from "./Tariffs.tsx";
 import Podval from "../components/Podval";
 
 const CadraGeneralPage: FunctionComponent = () => {
     return (
         <Box className="w-full relative bg-[#eaf1fe] overflow-hidden flex flex-col items-end leading-[normal] tracking-[normal]">
-            <Navigator1 />
-            <FrameComponent11 />
-            <FrameComponent111 />
-            <FrameComponent1111 />
-            <FrameComponent11111 />
+            <Header />
+            <Hero />
+            <OffersExaplmes />
+            <About />
+            <Tariffs />
             <Podval />
         </Box>
     );

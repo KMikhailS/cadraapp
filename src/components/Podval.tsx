@@ -28,30 +28,33 @@ const Podval: FunctionComponent<PodvalType> = ({ className = "" }) => {
                         </Typography>
                         <Box className="flex flex-col items-start !pt-[27px] !pb-0 !pl-0 !pr-5">
                             <Typography
-                                className="!m-0 relative z-[1] mq450:text-base"
+                                className="!m-0 relative z-[1] cursor-pointer mq450:text-base"
                                 variant="inherit"
                                 variantMapping={{ inherit: "h3" }}
                                 sx={{ fontWeight: "400" }}
+                                onClick={() => document.getElementById('home')?.scrollIntoView({ behavior: 'smooth' })}
                             >
                                 Главная
                             </Typography>
                         </Box>
                         <Box className="flex flex-col items-start !pt-[27px] !pb-0 !pl-0 !pr-5">
                             <Typography
-                                className="!m-0 relative z-[1] mq450:text-base"
+                                className="!m-0 relative z-[1] cursor-pointer mq450:text-base"
                                 variant="inherit"
                                 variantMapping={{ inherit: "h3" }}
                                 sx={{ fontWeight: "400" }}
+                                onClick={() => document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' })}
                             >
                                 Как это работает
                             </Typography>
                         </Box>
                         <Box className="flex flex-col items-start !pt-[27px] !pb-0 !pl-0 !pr-0">
                             <Typography
-                                className="!m-0 relative z-[1] mq450:text-base"
+                                className="!m-0 relative z-[1] cursor-pointer mq450:text-base"
                                 variant="inherit"
                                 variantMapping={{ inherit: "h3" }}
                                 sx={{ fontWeight: "400" }}
+                                onClick={() => document.getElementById('tariffs')?.scrollIntoView({ behavior: 'smooth' })}
                             >
                                 Тарифы
                             </Typography>

@@ -5,14 +5,15 @@ export type FrameComponent11111Type = {
     className?: string;
 };
 
-const FrameComponent11111: FunctionComponent<FrameComponent11111Type> = ({
+const Tariffs: FunctionComponent<FrameComponent11111Type> = ({
                                                                              className = "",
                                                                          }) => {
     return (
         <main
-            className={`self-stretch h-[1164px] flex items-start justify-end !pt-0 !pb-[234px] !pl-0 !pr-[11px] box-border max-w-full mq750:!pb-[99px] mq750:box-border mq1225:!pb-[152px] mq1225:box-border ${className}`}
+            id="tariffs"
+            className={`self-stretch h-[1164px] flex items-start justify-center !pt-0 !pb-[234px] !pl-0 !pr-0 box-border max-w-full mq750:!pb-[99px] mq750:box-border mq1225:!pb-[152px] mq1225:box-border ${className}`}
         >
-            <Box className="self-stretch w-[1440px] bg-[#fff] overflow-x-auto shrink-0 flex items-start justify-between !pt-[79px] !pb-[82px] !pl-24 !pr-[71px] box-border gap-5 max-w-[101%] mq750:!pl-12 mq750:!pr-[35px] mq750:box-border mq450:!pl-5 mq450:!pt-[33px] mq450:!pb-[34px] mq450:box-border mq1050:!pt-[51px] mq1050:!pb-[53px] mq1050:box-border">
+            <Box className="w-[1440px] bg-[#fff] flex items-start justify-between !pt-[79px] !pb-[82px] !pl-24 !pr-[71px] box-border gap-5 max-w-full mq750:!pl-12 mq750:!pr-[35px] mq750:box-border mq450:!pl-5 mq450:!pt-[33px] mq450:!pb-[34px] mq450:box-border mq1050:!pt-[51px] mq1050:!pb-[53px] mq1050:box-border">
                 <Box className="h-[930px] w-[1440px] relative bg-[#fff] shrink-0 hidden" />
                 <section className="self-stretch w-[350px] shrink-0 flex flex-col items-start !pt-[168px] !pb-0 !pl-0 !pr-0 box-border max-w-full text-left text-2xl text-[#000] font-[Raleway] mq750:!pt-[109px] mq750:box-border mq450:!pt-[71px] mq450:box-border">
                     <Box className="self-stretch flex-1 flex flex-col items-start gap-[23px] max-w-full">
@@ -42,10 +43,10 @@ const FrameComponent11111: FunctionComponent<FrameComponent11111Type> = ({
                         </Box>
                     </Box>
                 </section>
-                <section className="self-stretch w-[375px] shrink-0 flex flex-col items-start !pt-0 !pb-0 !pl-0 !pr-[25px] box-border gap-[93px] max-w-full text-left text-[64px] text-[#000] font-[Raleway] mq450:gap-[46px]">
-                    <Box className="flex items-start !pt-0 !pb-0 !pl-[46px] !pr-[29px] mq450:!pl-5 mq450:box-border">
+                <section className="self-stretch w-[375px] shrink-0 flex flex-col items-center !pt-0 !pb-0 !pl-0 !pr-0 box-border gap-[93px] max-w-full text-left text-[64px] text-[#000] font-[Raleway] mq450:gap-[46px]">
+                    <Box className="flex items-start justify-center !pt-0 !pb-0 !pl-0 !pr-0">
                         <Typography
-                            className="!m-0 w-[275px] relative flex items-center shrink-0 z-[1] mq750:text-[51px] mq450:text-[38px]"
+                            className="!m-0 relative flex items-center justify-center text-center z-[1] mq750:text-[51px] mq450:text-[38px]"
                             variant="inherit"
                             variantMapping={{ inherit: "h2" }}
                             sx={{ fontWeight: "700" }}
@@ -120,4 +121,4 @@ const FrameComponent11111: FunctionComponent<FrameComponent11111Type> = ({
     );
 };
 
-export default FrameComponent11111;
+export default Tariffs;
