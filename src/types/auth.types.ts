@@ -74,3 +74,14 @@ export interface NegotiationsStats {
     discards: number;
     invites: number;
 }
+
+export interface PaymentResponse {
+    id: string;
+    status: string;
+    description: string;
+    confirmation: Confirmation;
+}
+
+export interface Confirmation {
+    confirmation_url: string;
+}

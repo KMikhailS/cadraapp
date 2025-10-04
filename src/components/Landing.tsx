@@ -8,17 +8,19 @@ import {HeroSection} from "./HeroSection.tsx";
 import {HowItWorksSection} from "./HowItWorksSection.tsx";
 import {FooterSection} from "./FooterSection.tsx";
 import {useAuth} from "../contexts/AuthContext.tsx";
-import type {Tariff} from "../types/auth.types.ts";
+import type {Tariff, PaymentResponse} from "../types/auth.types.ts";
 import {useState} from "react";
 import {UnauthService} from "../services/unauth.service.ts";
 import {useNavigate} from "react-router";
 import {AuthService} from "../services/auth.service.ts";
+import api from "../services/api.ts";
 
 export const Landing = (): JSX.Element => {
     const {isLoading} = useAuth();
     const navigate = useNavigate();
     const [tariffs, setTariffs] = useState<Tariff[]>([]);
     const [tariffsLoading, setTariffsLoading] = useState(false);
+    const [paymentLoading, setPaymentLoading] = useState(false);
 
     useEffect(() => {
         const loadTariffs = async () => {
@@ -42,6 +44,26 @@ export const Landing = (): JSX.Element => {
             navigate('/search');
         } else {
             window.location.href = hhRedirectUrl;
+        }
+    };
+
+    const handleExtendTariff = async (tariffId: string) => {
+        try {
+            setPaymentLoading(true);
+            const response = await api.post<PaymentResponse>('/payments/create', {
+                tariffId: tariffId
+            });
+
+            console.log("payment data " + response.data)
+            console.log("payment data " + response.data.confirmation)
+            if (response.data.confirmation?.confirmation_url) {
+                console.log("payment url " + response.data.confirmation?.confirmation_url)
+                window.open(response.data.confirmation.confirmation_url, '_blank');
+            }
+        } catch (error) {
+            console.error('Failed to create payment:', error);
+        } finally {
+            setPaymentLoading(false);
         }
     };
 
@@ -184,12 +206,27 @@ export const Landing = (): JSX.Element => {
                                         </Button>
 
                                         <Button
+                                            onClick={() => handleExtendTariff(tariff.id)}
                                             className="absolute top-[591px] left-[25px] w-[375px] bg-[#fcc979] hover:bg-[#fcc979]/90 text-neutral-700 rounded-[10px] h-auto px-4 py-2">
                                             <div
                                                 className="font-body-text-inter-16-medium font-[number:var(--body-text-inter-16-medium-font-weight)] text-[length:var(--body-text-inter-16-medium-font-size)] text-center tracking-[var(--body-text-inter-16-medium-letter-spacing)] leading-[var(--body-text-inter-16-medium-line-height)] whitespace-nowrap [font-style:var(--body-text-inter-16-medium-font-style)]">
                                                 Продлить тариф
                                             </div>
                                         </Button>
+                                        {paymentLoading && (
+                                            <div
+                                                className="fixed inset-0 z- flex items-center justify-center bg-black/40 backdrop-blur-[1px]"
+                                                role="dialog"
+                                                aria-modal="true"
+                                            >
+                                                <div className="flex flex-col items-center gap-4 rounded-xl bg-white p-6 shadow-xl">
+                                                    <div className="h-10 w-10 rounded-full border-4 border-neutral-200 border-t-neutral-600 animate-spin" />
+                                                    <div className="text-base font-medium text-neutral-800">
+                                                        Создание платежа
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        )}
                                     </CardContent>
                                 </Card>
                             )))}

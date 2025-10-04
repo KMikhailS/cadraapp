@@ -14,6 +14,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar.tsx";
 import {useApi} from "../hooks/useApi.ts";
 import type {UserInfo} from "../types/auth.types.ts";
 import {LoadingSpinner} from "./LoadingSpinner.tsx";
+import {AuthService} from "../services/auth.service.ts";
 
 interface LayoutProps {
     children: ReactNode;
@@ -66,8 +67,7 @@ export const Layout = ({ children }: LayoutProps): JSX.Element => {
 
     const handleBottomAction = (action: string) => {
         if (action === "logout") {
-            // Handle logout logic
-            console.log("Logout clicked");
+            AuthService.logout();
         }
     };
 
