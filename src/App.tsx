@@ -10,9 +10,13 @@ import {Layout} from "./components/Layout.tsx";
 import {Profile} from "./components/Profile.tsx";
 // import Navigator1 from "./components/Navigator1.tsx";
 import CadraGeneralPage from "./components/CadraGeneralPage.tsx";
+import MobileGeneralPage from "./components/mobile/MobileGeneralPage.tsx";
+import { useMediaQuery } from 'react-responsive';
 
 // Wrapper component для использования хуков
 const AppContent: React.FC = () => {
+    const isMobile = useMediaQuery({ maxWidth: 768 });
+
     return (
         <Routes>
             <Route
@@ -72,7 +76,11 @@ const AppContent: React.FC = () => {
                 }
             />
             <Route path="/oauth-callback" element={<OAuthCallback />} />
-            <Route path="/" element={<CadraGeneralPage />} />
+            {/*<Route path="/" element={<CadraGeneralPage />} />*/}
+            {/*<Route path="/" element={<MobileGeneralPage />} />*/}
+            <Route path="/" element={    <div>
+                {isMobile ? <MobileGeneralPage /> : <CadraGeneralPage />}
+            </div>} />
             <Route
                 path="*"
                 element={
