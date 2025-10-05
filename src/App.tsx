@@ -12,6 +12,10 @@ import {Profile} from "./components/Profile.tsx";
 import CadraGeneralPage from "./components/CadraGeneralPage.tsx";
 import MobileGeneralPage from "./components/mobile/MobileGeneralPage.tsx";
 import {useMediaQuery} from 'react-responsive';
+import SearchMobile from "./components/mobile/SearchMobile.tsx";
+import StatisticMobile from "./components/mobile/StatisticMobile.tsx";
+import TarifsDashboardMobile from "./components/mobile/TarifsDashboardMobile.tsx";
+import ProfileMobile from "./components/mobile/ProfileMobile.tsx";
 
 // Wrapper component для использования хуков
 const AppContent: React.FC = () => {
@@ -24,7 +28,9 @@ const AppContent: React.FC = () => {
                 element={
                     <ProtectedRoute>
                         <Layout>
-                            <Search/>
+                            <div>
+                                {isMobile ? <SearchMobile/> : <Search/>}
+                            </div>
                         </Layout>
                     </ProtectedRoute>
                 }
@@ -34,7 +40,9 @@ const AppContent: React.FC = () => {
                 element={
                     <ProtectedRoute>
                         <Layout>
-                            <Statistics/>
+                            <div>
+                                {isMobile ? <StatisticMobile/> : <Statistics/>}
+                            </div>
                         </Layout>
                     </ProtectedRoute>
                 }
@@ -44,7 +52,9 @@ const AppContent: React.FC = () => {
                 element={
                     <ProtectedRoute>
                         <Layout>
-                            <Profile/>
+                            <div>
+                                {isMobile ? <ProfileMobile/> : <Profile/>}
+                            </div>
                         </Layout>
                     </ProtectedRoute>
                 }
@@ -67,10 +77,7 @@ const AppContent: React.FC = () => {
                 element={
                     <ProtectedRoute>
                         <Layout>
-                            <div className="p-6">
-                                <h1 className="text-2xl font-bold">Подписка</h1>
-                                {/* Subscription content */}
-                            </div>
+                            <TarifsDashboardMobile/>
                         </Layout>
                     </ProtectedRoute>
                 }

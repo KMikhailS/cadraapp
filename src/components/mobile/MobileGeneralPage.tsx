@@ -4,16 +4,32 @@ import HeroMobile from "./HeroMobile.tsx";
 import OffersExamplesMobile from "./OffersExamplesMobile.tsx";
 import AboutMobile from "./AboutMobile.tsx";
 import TarifsMobile from "./TarifsMobile.tsx";
-import FrameComponent7 from "./FrameComponent7.tsx";
+import PodvalMobile from "./PodvalMobile.tsx";
+import {AuthService} from "../../services/auth.service.ts";
+import {useNavigate} from "react-router";
 
 const MobileGeneralPage: FunctionComponent = () => {
+    const navigate = useNavigate();
+
+    const handleFindJobClick = () => {
+        const hhRedirectUrl = AuthService.loginWithHH()
+        if (hhRedirectUrl === "") {
+            navigate('/search');
+        } else {
+            window.location.href = hhRedirectUrl;
+        }
+    };
+
     return (
         <Box
             className="w-full relative bg-[#fff] overflow-hidden flex flex-col items-start !pt-[17px] !pb-0 !pl-0 !pr-0 box-border gap-[65px] leading-[normal] tracking-[normal]">
-            <HeroMobile/>
+            <section id="hero-mobile" className="self-stretch">
+                <HeroMobile/>
+            </section>
             <section
                 className="self-stretch flex items-center justify-center !pt-0 !pb-14 !pl-[41px] !pr-[41px] box-border max-w-full">
                 <Button
+                    onClick={handleFindJobClick}
                     className="h-[90px] w-[300px] !pt-[26px] !pb-[26px] !pl-[43px] !pr-[42px] box-border"
                     disableElevation
                     variant="contained"
@@ -43,9 +59,13 @@ const MobileGeneralPage: FunctionComponent = () => {
                 </Typography>
             </section>
             <OffersExamplesMobile/>
-            <AboutMobile/>
-            <TarifsMobile/>
-            <FrameComponent7/>
+            <section id="about-mobile" className="self-stretch">
+                <AboutMobile/>
+            </section>
+            <section id="tarifs-mobile"  className="self-stretch">
+                <TarifsMobile/>
+            </section>
+            <PodvalMobile/>
         </Box>
     );
 };

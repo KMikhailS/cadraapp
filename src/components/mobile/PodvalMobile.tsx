@@ -5,7 +5,7 @@ export type FrameComponent7Type = {
     className?: string;
 };
 
-const FrameComponent7: FunctionComponent<FrameComponent7Type> = ({
+const PodvalMobile: FunctionComponent<FrameComponent7Type> = ({
                                                                      className = "",
                                                                  }) => {
     return (
@@ -24,13 +24,28 @@ const FrameComponent7: FunctionComponent<FrameComponent7Type> = ({
                         Cadra
                     </Typography>
                     <Box className="flex flex-col items-start gap-[23px] text-base text-[#fff] font-[Raleway]">
-                        <div className="relative [text-decoration:underline] z-[1]">
+                        <div
+                            className="relative [text-decoration:underline] z-[1] cursor-pointer"
+                            onClick={() => {
+                                document.getElementById('hero-mobile')?.scrollIntoView({ behavior: 'smooth' });
+                            }}
+                        >
                             Главная
                         </div>
-                        <div className="relative [text-decoration:underline] z-[1]">
+                        <div
+                            className="relative [text-decoration:underline] z-[1] cursor-pointer"
+                            onClick={() => {
+                                document.getElementById('about-mobile')?.scrollIntoView({ behavior: 'smooth' });
+                            }}
+                        >
                             Как это работает
                         </div>
-                        <div className="relative [text-decoration:underline] z-[1]">
+                        <div
+                            className="relative [text-decoration:underline] z-[1] cursor-pointer"
+                            onClick={() => {
+                                document.getElementById('tarifs-mobile')?.scrollIntoView({ behavior: 'smooth' });
+                            }}
+                        >
                             Тарифы
                         </div>
                     </Box>
@@ -54,4 +69,4 @@ const FrameComponent7: FunctionComponent<FrameComponent7Type> = ({
     );
 };
 
-export default FrameComponent7;
+export default PodvalMobile;

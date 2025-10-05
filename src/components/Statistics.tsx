@@ -31,25 +31,25 @@ export const Statistics = (): JSX.Element => {
                 label: "Всего отправлено",
                 value: stats.total,
                 color: "#5e47d2",
-                widthPercentage: 100
+                widthPercentage: stats.total === 0 ? 0 : 100
             },
             {
                 label: "Не ответили",
                 value: stats.notResponded,
                 color: "#979797",
-                widthPercentage: Math.round((stats.notResponded / maxValue) * 100)
+                widthPercentage: stats.notResponded === 0 ? 0 : Math.round((stats.notResponded / maxValue) * 100)
             },
             {
                 label: "Отказали",
                 value: stats.discards,
                 color: "#ff4757",
-                widthPercentage: Math.round((stats.discards / maxValue) * 100)
+                widthPercentage: stats.discards === 0 ? 0 : Math.round((stats.discards / maxValue) * 100)
             },
             {
                 label: "Пригласили на собеседование",
                 value: stats.invites,
                 color: "#009580",
-                widthPercentage: Math.round((stats.invites / maxValue) * 100)
+                widthPercentage: stats.invites === 0 ? 0 : Math.round((stats.invites / maxValue) * 100)
             },
         ];
     };
