@@ -8,9 +8,9 @@ export type FrameComponent3Type = {
 const HeroMobile: FunctionComponent<FrameComponent3Type> = ({className = "",}) => {
     return (
         <section
-            className={`self-stretch flex flex-col items-start gap-10 max-w-full text-left text-[32px] text-[#004dff] font-['Ralphi_Sans_Test'] ${className}`}
+            className={`self-stretch flex flex-col items-center gap-10 max-w-full text-left text-[32px] text-[#004dff] font-['Ralphi_Sans_Test'] ${className}`}
         >
-            <Box className="w-[382px] flex items-start !pt-0 !pb-0 !pl-6 !pr-6 box-border max-w-full">
+            <Box className="w-[382px] flex items-center justify-center !pt-0 !pb-0 !pl-6 !pr-6 box-border max-w-full">
                 <Box className="flex-1 flex flex-col items-start gap-[19px] max-w-full">
                     <Box className="self-stretch h-[49px] flex items-start justify-between gap-5">
                         <Typography
@@ -65,10 +65,10 @@ const HeroMobile: FunctionComponent<FrameComponent3Type> = ({className = "",}) =
                     </Box>
                 </Box>
             </Box>
-            <Box className="self-stretch h-[304px] relative">
-                <Box className="absolute top-[15px] left-[0px] rounded-tl-none rounded-tr-[200px] rounded-br-none rounded-bl-[200px] bg-[#26a4fe] w-[393px] h-[289px]" />
+            <Box className="self-stretch h-[304px] relative flex items-center justify-center">
+                <Box className="absolute top-[15px] left-1/2 -translate-x-1/2 rounded-tl-none rounded-tr-[200px] rounded-br-none rounded-bl-[200px] bg-[#26a4fe] w-[393px] h-[289px]" />
                 <img
-                    className="absolute h-full top-[0px] bottom-[0px] left-[125px] max-h-full w-[268px] object-cover z-[1]"
+                    className="absolute h-full top-[0px] bottom-[0px] left-1/2 -translate-x-1/2 max-h-full w-[268px] object-cover z-[1]"
                     loading="lazy"
                     alt=""
                     src="/images/girl-2.png"

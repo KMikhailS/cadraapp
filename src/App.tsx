@@ -1,8 +1,8 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router';
-import { AuthProvider } from './contexts/AuthContext';
-import { ProtectedRoute } from './components/ProtectedRoute';
-import { OAuthCallback } from './components/OAuthCallback';
+import {BrowserRouter as Router, Routes, Route} from 'react-router';
+import {AuthProvider} from './contexts/AuthContext';
+import {ProtectedRoute} from './components/ProtectedRoute';
+import {OAuthCallback} from './components/OAuthCallback';
 // import {Landing} from "./components/Landing.tsx";
 import {Search} from "./components/Search.tsx";
 import {Statistics} from "./components/Statistics.tsx";
@@ -11,11 +11,11 @@ import {Profile} from "./components/Profile.tsx";
 // import Navigator1 from "./components/Navigator1.tsx";
 import CadraGeneralPage from "./components/CadraGeneralPage.tsx";
 import MobileGeneralPage from "./components/mobile/MobileGeneralPage.tsx";
-import { useMediaQuery } from 'react-responsive';
+import {useMediaQuery} from 'react-responsive';
 
 // Wrapper component для использования хуков
 const AppContent: React.FC = () => {
-    const isMobile = useMediaQuery({ maxWidth: 768 });
+    const isMobile = useMediaQuery({maxWidth: 1350});
 
     return (
         <Routes>
@@ -24,7 +24,7 @@ const AppContent: React.FC = () => {
                 element={
                     <ProtectedRoute>
                         <Layout>
-                            <Search />
+                            <Search/>
                         </Layout>
                     </ProtectedRoute>
                 }
@@ -34,7 +34,7 @@ const AppContent: React.FC = () => {
                 element={
                     <ProtectedRoute>
                         <Layout>
-                            <Statistics />
+                            <Statistics/>
                         </Layout>
                     </ProtectedRoute>
                 }
@@ -44,7 +44,7 @@ const AppContent: React.FC = () => {
                 element={
                     <ProtectedRoute>
                         <Layout>
-                            <Profile />
+                            <Profile/>
                         </Layout>
                     </ProtectedRoute>
                 }
@@ -75,12 +75,12 @@ const AppContent: React.FC = () => {
                     </ProtectedRoute>
                 }
             />
-            <Route path="/oauth-callback" element={<OAuthCallback />} />
-            {/*<Route path="/" element={<CadraGeneralPage />} />*/}
-            {/*<Route path="/" element={<MobileGeneralPage />} />*/}
-            <Route path="/" element={    <div>
-                {isMobile ? <MobileGeneralPage /> : <CadraGeneralPage />}
-            </div>} />
+            <Route path="/oauth-callback" element={<OAuthCallback/>}/>
+            <Route path="/" element={
+                <div>
+                    {isMobile ? <MobileGeneralPage/> : <CadraGeneralPage/>}
+                </div>
+            }/>
             <Route
                 path="*"
                 element={
@@ -103,7 +103,7 @@ function App() {
     return (
         <Router>
             <AuthProvider>
-                <AppContent />
+                <AppContent/>
             </AuthProvider>
         </Router>
     );
