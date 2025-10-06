@@ -1,15 +1,43 @@
-import type {FunctionComponent} from "react";
+import {type FunctionComponent} from "react";
 import { Typography, Box } from "@mui/material";
 import HamburgerMenu from "./HamburgerMenu";
 import ResumeCardMobile from "./ResumeCardMobile";
 import type { UserInfo } from "../../types/auth.types";
+import {useApi} from "../../hooks/useApi.ts";
+import {LoadingSpinner} from "../LoadingSpinner.tsx";
+import {Button} from "../ui/button.tsx";
 
 export type SearchType = {
     className?: string;
     userInfo?: UserInfo;
 };
 
-const SearchMobile: FunctionComponent<SearchType> = ({ className = "", userInfo }) => {
+const SearchMobile: FunctionComponent<SearchType> = ({ className = ""}) => {
+    const { data: userInfo, loading, error } = useApi<UserInfo>('/me');
+
+    if (loading) {
+        return (
+            <div className="min-h-screen flex items-center justify-center bg-gray-50">
+                <div className="text-center">
+                    <LoadingSpinner size="lg" />
+                    <p className="mt-4 text-gray-600">Загрузка профиля...</p>
+                </div>
+            </div>
+        );
+    }
+    if (error) {
+        return (
+            <div className="min-h-screen flex items-center justify-center bg-gray-50">
+                <div className="text-center">
+                    <p className="text-red-600 mb-4">Ошибка загрузки профиля: {error}</p>
+                    <Button onClick={() => window.location.reload()}>
+                        Повторить попытку
+                    </Button>
+                </div>
+            </div>
+        );
+    }
+
     return (
         <Box
             className={`w-full bg-[#fff] max-w-full overflow-hidden flex flex-col items-center !pt-[88px] !pb-[312px] box-border gap-6 leading-[normal] tracking-[normal] text-center text-xl text-[#53b7a9] font-['Nunito_Sans'] ${className}`}
@@ -45,22 +73,6 @@ const SearchMobile: FunctionComponent<SearchType> = ({ className = "", userInfo 
                     </Box>
                 )}
             </section>
-            {/*<Box className="flex items-start !pt-0 !pb-0 !pl-[23px] !pr-[17px]">*/}
-            {/*    <Box className="h-2 w-[310px] relative rounded-[30px] bg-[#d9d9d9]">*/}
-            {/*        <Box className="absolute top-[0px] left-[0px] rounded-[30px] bg-[#d9d9d9] w-full h-full hidden" />*/}
-            {/*        <Box className="absolute top-[0px] left-[0px] rounded-[30px] bg-[#009580] w-[162px] h-2 z-[1]" />*/}
-            {/*    </Box>*/}
-            {/*</Box>*/}
-            {/*<Box className="flex items-start !pt-0 !pb-0 !pl-[147px] !pr-[107px]">*/}
-            {/*    <Typography*/}
-            {/*        className="!m-0 relative"*/}
-            {/*        variant="inherit"*/}
-            {/*        variantMapping={{ inherit: "h3" }}*/}
-            {/*        sx={{ fontWeight: "700", letterSpacing: "0.3px" }}*/}
-            {/*    >*/}
-            {/*        50 из 100*/}
-            {/*    </Typography>*/}
-            {/*</Box>*/}
         </Box>
     );
 };

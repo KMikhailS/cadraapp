@@ -39,9 +39,20 @@ const MobileGeneralPage: FunctionComponent = () => {
                         fontSize: "30px",
                         background: "#004dff",
                         borderRadius: "20px",
+                        whiteSpace: "nowrap",
                         "&:hover": {background: "#004dff"},
                         width: 300,
                         height: 90,
+                        "@media (max-width: 360px)": {
+                            fontSize: "24px",
+                            width: 250,
+                            height: 75,
+                        },
+                        "@media (max-width: 320px)": {
+                            fontSize: "20px",
+                            width: 220,
+                            height: 65,
+                        },
                     }}
                 >
                     Найти работу

@@ -85,7 +85,7 @@ const HeroMobile: FunctionComponent<FrameComponent3Type> = ({className = "",}) =
                     className="absolute h-full top-[0px] bottom-[0px] left-1/2 -translate-x-1/2 max-h-full w-[268px] object-cover z-[1]"
                     loading="lazy"
                     alt=""
-                    src="images/girl-2.png"
+                    src="/images/girl-2.png"
                 />
             </Box>
         </section>

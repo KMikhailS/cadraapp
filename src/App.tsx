@@ -3,12 +3,10 @@ import {BrowserRouter as Router, Routes, Route} from 'react-router';
 import {AuthProvider} from './contexts/AuthContext';
 import {ProtectedRoute} from './components/ProtectedRoute';
 import {OAuthCallback} from './components/OAuthCallback';
-// import {Landing} from "./components/Landing.tsx";
 import {Search} from "./components/Search.tsx";
 import {Statistics} from "./components/Statistics.tsx";
 import {Layout} from "./components/Layout.tsx";
 import {Profile} from "./components/Profile.tsx";
-// import Navigator1 from "./components/Navigator1.tsx";
 import CadraGeneralPage from "./components/CadraGeneralPage.tsx";
 import MobileGeneralPage from "./components/mobile/MobileGeneralPage.tsx";
 import {useMediaQuery} from 'react-responsive';
@@ -17,7 +15,6 @@ import StatisticMobile from "./components/mobile/StatisticMobile.tsx";
 import TarifsDashboardMobile from "./components/mobile/TarifsDashboardMobile.tsx";
 import ProfileMobile from "./components/mobile/ProfileMobile.tsx";
 
-// Wrapper component для использования хуков
 const AppContent: React.FC = () => {
     const isMobile = useMediaQuery({maxWidth: 1350});
 
@@ -27,11 +24,13 @@ const AppContent: React.FC = () => {
                 path="/search"
                 element={
                     <ProtectedRoute>
-                        <Layout>
-                            <div>
-                                {isMobile ? <SearchMobile/> : <Search/>}
-                            </div>
-                        </Layout>
+                        {isMobile ? (
+                            <SearchMobile/>
+                        ) : (
+                            <Layout>
+                                <Search/>
+                            </Layout>
+                        )}
                     </ProtectedRoute>
                 }
             />
@@ -39,11 +38,13 @@ const AppContent: React.FC = () => {
                 path="/statistics"
                 element={
                     <ProtectedRoute>
-                        <Layout>
-                            <div>
-                                {isMobile ? <StatisticMobile/> : <Statistics/>}
-                            </div>
-                        </Layout>
+                        {isMobile ? (
+                            <StatisticMobile/>
+                        ) : (
+                            <Layout>
+                                <Statistics/>
+                            </Layout>
+                        )}
                     </ProtectedRoute>
                 }
             />
@@ -51,11 +52,13 @@ const AppContent: React.FC = () => {
                 path="/profile"
                 element={
                     <ProtectedRoute>
-                        <Layout>
-                            <div>
-                                {isMobile ? <ProfileMobile/> : <Profile/>}
-                            </div>
-                        </Layout>
+                        {isMobile ? (
+                            <ProfileMobile/>
+                        ) : (
+                            <Layout>
+                                <Profile/>
+                            </Layout>
+                        )}
                     </ProtectedRoute>
                 }
             />
@@ -76,9 +79,7 @@ const AppContent: React.FC = () => {
                 path="/subscription"
                 element={
                     <ProtectedRoute>
-                        <Layout>
-                            <TarifsDashboardMobile/>
-                        </Layout>
+                        <TarifsDashboardMobile/>
                     </ProtectedRoute>
                 }
             />

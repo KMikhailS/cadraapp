@@ -14,7 +14,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar.tsx";
 import {useApi} from "../hooks/useApi.ts";
 import type {UserInfo} from "../types/auth.types.ts";
 import {LoadingSpinner} from "./LoadingSpinner.tsx";
-import {AuthService} from "../services/auth.service.ts";
+// import {AuthService} from "../services/auth.service.ts";
 
 interface LayoutProps {
     children: ReactNode;
@@ -58,18 +58,18 @@ export const Layout = ({ children }: LayoutProps): JSX.Element => {
     ];
 
     const bottomNavigationItems = [
-        { icon: LogOutIcon, label: "Выход", action: "logout" },
+        { icon: LogOutIcon, label: "Выход", path: "/subscription" },
     ];
 
     const handleNavigation = (item: typeof navigationItems[0]) => {
         navigate(item.path);
     };
 
-    const handleBottomAction = (action: string) => {
-        if (action === "logout") {
-            AuthService.logout();
-        }
-    };
+    // const handleBottomAction = (action: string) => {
+    //     if (action === "logout") {
+    //         AuthService.logout();
+    //     }
+    // };
 
     return (
         <div className="bg-white min-h-screen w-full">
@@ -84,24 +84,24 @@ export const Layout = ({ children }: LayoutProps): JSX.Element => {
                     </div>
 
                     {/* Navigation Items */}
-                    <nav className="flex-1">
+                    <nav className="flex-1 px-2">
                         {navigationItems.map((item) => {
                             const isActive = location.pathname === item.path;
                             return (
                                 <div
                                     key={item.label}
-                                    className={`w-full h-[52px] flex items-center px-[42px] cursor-pointer hover:bg-black/5 ${
+                                    className={`h-[52px] flex items-center px-[40px] cursor-pointer rounded-lg ${
                                         isActive
-                                            ? "bg-[url(https://c.animaapp.com/mf5ijdp3WEfwsy/img/hide-bg---hide-bg-copy-mask-1.png)] bg-[100%_100%]"
-                                            : ""
+                                            ? "bg-[#53b7a9]"
+                                            : "hover:bg-black/5"
                                     }`}
                                     onClick={() => handleNavigation(item)}
                                 >
-                                    <item.icon className="w-[19px] h-[19px] mr-[20px]" />
+                                    <item.icon className={`w-[19px] h-[19px] mr-[20px] ${isActive ? "text-white" : ""}`} />
                                     <span
                                         className={`[font-family:'Nunito_Sans',Helvetica] text-sm tracking-[0.30px] leading-[normal] ${
                                             isActive
-                                                ? "font-bold text-[#e1eff9]"
+                                                ? "font-bold text-white"
                                                 : "font-semibold text-[#202224]"
                                         }`}
                                     >
@@ -120,16 +120,24 @@ export const Layout = ({ children }: LayoutProps): JSX.Element => {
                             </div>
                         </div>
 
-                        <div className="px-2 mb-4">
-                            <Progress value={50} className="h-2 bg-[#d9d9d9]" />
-                            <div className="text-center mt-2">
-                                <span className="[font-family:'Nunito_Sans',Helvetica] font-bold text-[#53b7a9] text-sm tracking-[0.30px] leading-[normal]">
-                                    50 из 100
-                                </span>
+                        {userInfo?.selectedTariff?.title && (
+                            <div className="px-2 mb-4">
+                                <Progress
+                                    value={userInfo.selectedTariff.maxResponses ? (userInfo.selectedTariff.spentResponses / userInfo.selectedTariff.maxResponses) * 100 : 0}
+                                    className="h-2 bg-[#d9d9d9]"
+                                />
+                                <div className="text-center mt-2">
+                                    <span className="[font-family:'Nunito_Sans',Helvetica] font-bold text-[#53b7a9] text-sm tracking-[0.30px] leading-[normal]">
+                                        {userInfo.selectedTariff.spentResponses} из {userInfo.selectedTariff.maxResponses}
+                                    </span>
+                                </div>
                             </div>
-                        </div>
+                        )}
 
-                        <Button className="w-full bg-primaryhover hover:bg-primaryhover/90 text-gray-0210 h-auto py-2">
+                        <Button
+                            className="w-full bg-primaryhover hover:bg-primaryhover/90 text-gray-0210 h-auto py-2"
+                            onClick={() => navigate('/subscription')}
+                        >
                             <span className="font-body-text-inter-16-medium font-[number:var(--body-text-inter-16-medium-font-weight)] text-[length:var(--body-text-inter-16-medium-font-size)] tracking-[var(--body-text-inter-16-medium-letter-spacing)] leading-[var(--body-text-inter-16-medium-line-height)] [font-style:var(--body-text-inter-16-medium-font-style)]">
                                 Пополнить
                             </span>
@@ -149,7 +157,7 @@ export const Layout = ({ children }: LayoutProps): JSX.Element => {
                             <div
                                 key={item.label}
                                 className="w-full h-[52px] flex items-center px-[42px] cursor-pointer hover:bg-black/5"
-                                onClick={() => handleBottomAction(item.action)}
+                                onClick={() => handleNavigation(item)}
                             >
                                 <item.icon className="w-[22px] h-[22px] mr-[25px]" />
                                 <span className="[font-family:'Nunito_Sans',Helvetica] font-semibold text-[#202224] text-sm tracking-[0.30px] leading-[normal]">
@@ -167,7 +175,7 @@ export const Layout = ({ children }: LayoutProps): JSX.Element => {
                         <div className="flex items-center gap-4">
                             <Avatar className="w-[54px] h-[54px]">
                                 <AvatarImage
-                                    src="https://c.animaapp.com/mf5ijdp3WEfwsy/img/man-438081-960-720.png"
+                                    src="/images/user-icon.png"
                                     alt="User avatar"
                                 />
                                 <AvatarFallback>
