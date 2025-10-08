@@ -58,7 +58,7 @@ export const Layout = ({ children }: LayoutProps): JSX.Element => {
     ];
 
     const bottomNavigationItems = [
-        { icon: LogOutIcon, label: "Выход", path: "/subscription" },
+        { icon: LogOutIcon, label: "Выход", path: "/" },
     ];
 
     const handleNavigation = (item: typeof navigationItems[0]) => {
