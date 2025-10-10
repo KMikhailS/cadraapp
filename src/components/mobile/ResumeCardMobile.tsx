@@ -1,26 +1,31 @@
 import type { FunctionComponent } from "react";
 import { Button, Typography, Box, Dialog, DialogTitle, DialogContent, LinearProgress } from "@mui/material";
 import { useState } from "react";
-import type { Resume } from "../../types/auth.types";
+import type { Resume, SelectedTariff } from "../../types/auth.types";
 import api from "../../services/api";
 
 export type ResumeCardMobileProps = {
     resume: Resume;
+    selectedTariff: SelectedTariff;
 };
 
 const ResumeCardMobile: FunctionComponent<ResumeCardMobileProps> = ({
-    resume
+    resume,
+    selectedTariff
 }) => {
     const [isApplying, setIsApplying] = useState(false);
     const [showDialog, setShowDialog] = useState(false);
     const [progress, setProgress] = useState(0);
-    const [phase, setPhase] = useState<'searching' | 'applying' | 'error' | 'no_vacancies'>('searching');
+    const [phase, setPhase] = useState<'searching' | 'applying' | 'error' | 'no_vacancies' | 'completed'>('searching');
     const [foundVacancies, setFoundVacancies] = useState(0);
     const [currentApplying, setCurrentApplying] = useState(0);
     const [errorMessage, setErrorMessage] = useState('');
+    const [appliedVacancies, setAppliedVacancies] = useState(0);
+
+    const isLimitReached = selectedTariff.spentResponses >= selectedTariff.maxResponses;
 
     const handleApply = async () => {
-        if (resume.vacanciesToApply === 0 || isApplying) return;
+        if (resume.vacanciesToApply === 0 || isApplying || isLimitReached) return;
 
         setIsApplying(true);
         setShowDialog(true);
@@ -54,7 +59,7 @@ const ResumeCardMobile: FunctionComponent<ResumeCardMobileProps> = ({
             const checkStatus = async () => {
                 try {
                     const statusResponse = await api.get(`vacancies/apply-status/${processId}`);
-                    const { status, message } = statusResponse.data;
+                    const { status, message, appliedVacancies } = statusResponse.data;
 
                     if (status === 'PROCESS') {
                         // Обновляем прогресс и количество откликов
@@ -65,10 +70,9 @@ const ResumeCardMobile: FunctionComponent<ResumeCardMobileProps> = ({
                         // Завершаем процесс успешно
                         setProgress(100);
                         setCurrentApplying(vacanciesCount);
-                        setTimeout(() => {
-                            setIsApplying(false);
-                            setShowDialog(false);
-                        }, 500);
+                        setAppliedVacancies(appliedVacancies || 0);
+                        setPhase('completed');
+                        setIsApplying(false);
                         return false; // Прекращаем опрос
                     } else if (status === 'ERROR') {
                         // Показываем ошибку
@@ -87,13 +91,13 @@ const ResumeCardMobile: FunctionComponent<ResumeCardMobileProps> = ({
                 return false;
             };
 
-            // Запускаем опрос статуса каждые 2 секунды
+            // Запускаем опрос статуса каждые 4 секунды
             const statusInterval = setInterval(async () => {
                 const shouldContinue = await checkStatus();
                 if (!shouldContinue) {
                     clearInterval(statusInterval);
                 }
-            }, 2000);
+            }, 4000);
 
             // Первая проверка статуса сразу после отправки
             const shouldContinue = await checkStatus();
@@ -132,16 +136,16 @@ const ResumeCardMobile: FunctionComponent<ResumeCardMobileProps> = ({
                     disableElevation
                     variant="contained"
                     onClick={handleApply}
-                    disabled={resume.vacanciesToApply === 0 || isApplying}
+                    disabled={resume.vacanciesToApply === 0 || isApplying || isLimitReached}
                     sx={{
                         textTransform: "none",
                         color: "#fff",
                         fontSize: "24px",
-                        background: resume.vacanciesToApply === 0 || isApplying ? "#9ca3af" : "#004dff",
+                        background: resume.vacanciesToApply === 0 || isApplying || isLimitReached ? "#9ca3af" : "#004dff",
                         borderRadius: "20px",
-                        "&:hover": { background: resume.vacanciesToApply === 0 || isApplying ? "#9ca3af" : "#004dff" },
+                        "&:hover": { background: resume.vacanciesToApply === 0 || isApplying || isLimitReached ? "#9ca3af" : "#004dff" },
                         height: 60,
-                        cursor: resume.vacanciesToApply === 0 || isApplying ? "not-allowed" : "pointer",
+                        cursor: resume.vacanciesToApply === 0 || isApplying || isLimitReached ? "not-allowed" : "pointer",
                     }}
                 >
                     {isApplying ? 'Отправка...' : 'Откликнуться'}
@@ -185,16 +189,62 @@ const ResumeCardMobile: FunctionComponent<ResumeCardMobileProps> = ({
                                 OK
                             </Button>
                         </Box>
+                    ) : phase === 'completed' ? (
+                        <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2, py: 2 }}>
+                            <Typography variant="body1" sx={{ textAlign: 'center' }}>
+                                Количество отправленных откликов {appliedVacancies}
+                            </Typography>
+                            <Button
+                                variant="contained"
+                                onClick={() => {
+                                    setShowDialog(false);
+                                    window.location.reload();
+                                }}
+                                sx={{
+                                    textTransform: "none",
+                                    color: "#fff",
+                                    fontSize: "16px",
+                                    background: "#004dff",
+                                    borderRadius: "10px",
+                                    "&:hover": { background: "#0040cc" },
+                                    px: 4,
+                                    py: 1
+                                }}
+                            >
+                                OK
+                            </Button>
+                        </Box>
                     ) : phase === 'error' ? (
-                        <Typography variant="body2" color="error" sx={{ mb: 2 }}>
-                            {errorMessage}
-                        </Typography>
+                        <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2, py: 2 }}>
+                            <Typography variant="body2" color="error" sx={{ mb: 2 }}>
+                                {errorMessage}
+                            </Typography>
+                            <Button
+                                variant="contained"
+                                onClick={() => {
+                                    setShowDialog(false);
+                                    window.location.reload();
+                                }}
+                                sx={{
+                                    textTransform: "none",
+                                    color: "#fff",
+                                    fontSize: "16px",
+                                    background: "#004dff",
+                                    borderRadius: "10px",
+                                    "&:hover": { background: "#0040cc" },
+                                    px: 4,
+                                    py: 1
+                                }}
+                            >
+                                OK
+                            </Button>
+                        </Box>
                     ) : (
                         <>
                             <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
                                 {phase === 'searching'
                                     ? 'Находим подходящие вакансии'
-                                    : `Найдено вакансий для отклика ${foundVacancies}`
+                                    : `Доступно вакансий для отклика ${foundVacancies}`
                                 }
                             </Typography>
                             {phase === 'applying' && (

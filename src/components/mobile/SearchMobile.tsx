@@ -58,7 +58,11 @@ const SearchMobile: FunctionComponent<SearchType> = ({ className = ""}) => {
                 </Box>
                 {userInfo?.resumes && userInfo.resumes.length > 0 ? (
                     userInfo.resumes.map((resume) => (
-                        <ResumeCardMobile key={resume.id} resume={resume} />
+                        <ResumeCardMobile
+                            key={resume.id}
+                            resume={resume}
+                            selectedTariff={userInfo.selectedTariff}
+                        />
                     ))
                 ) : (
                     <Box className="w-full max-w-[350px] rounded-[30px] bg-[#fff] border-[#004dff] border-solid border-[1px] box-border flex items-center justify-center !py-7 !px-[20px]">

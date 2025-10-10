@@ -1,26 +1,30 @@
 import {Card, CardContent} from "./ui/card.tsx";
 import {Button} from "./ui/button.tsx";
 import {type JSX, useState} from "react";
-import type {Resume} from "../types/auth.types.ts";
+import type {Resume, SelectedTariff} from "../types/auth.types.ts";
 import api from "../services/api";
 import {Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription} from "./ui/dialog.tsx";
 import {Progress} from "./ui/progress.tsx";
 
 interface ResumeCardProps {
     resume: Resume;
+    selectedTariff: SelectedTariff;
 }
 
-export const ResumeCard = ({ resume }: ResumeCardProps): JSX.Element => {
+export const ResumeCard = ({ resume, selectedTariff }: ResumeCardProps): JSX.Element => {
     const [isApplying, setIsApplying] = useState(false);
     const [showDialog, setShowDialog] = useState(false);
     const [progress, setProgress] = useState(0);
-    const [phase, setPhase] = useState<'searching' | 'applying' | 'error' | 'no_vacancies'>('searching');
+    const [phase, setPhase] = useState<'searching' | 'applying' | 'error' | 'no_vacancies' | 'completed'>('searching');
     const [foundVacancies, setFoundVacancies] = useState(0);
     const [currentApplying, setCurrentApplying] = useState(0);
     const [errorMessage, setErrorMessage] = useState('');
+    const [appliedVacancies, setAppliedVacancies] = useState(0);
+
+    const isLimitReached = selectedTariff.spentResponses >= selectedTariff.maxResponses;
 
     const handleApply = async () => {
-        if (resume.vacanciesToApply === 0 || isApplying) return;
+        if (resume.vacanciesToApply === 0 || isApplying || isLimitReached) return;
 
         setIsApplying(true);
         setShowDialog(true);
@@ -54,7 +58,7 @@ export const ResumeCard = ({ resume }: ResumeCardProps): JSX.Element => {
             const checkStatus = async () => {
                 try {
                     const statusResponse = await api.get(`vacancies/apply-status/${processId}`);
-                    const { status, message } = statusResponse.data;
+                    const { status, message, appliedVacancies } = statusResponse.data;
 
                     if (status === 'PROCESS') {
                         // Обновляем прогресс и количество откликов
@@ -65,10 +69,9 @@ export const ResumeCard = ({ resume }: ResumeCardProps): JSX.Element => {
                         // Завершаем процесс успешно
                         setProgress(100);
                         setCurrentApplying(vacanciesCount);
-                        setTimeout(() => {
-                            setIsApplying(false);
-                            setShowDialog(false);
-                        }, 500);
+                        setAppliedVacancies(appliedVacancies || 0);
+                        setPhase('completed');
+                        setIsApplying(false);
                         return false; // Прекращаем опрос
                     } else if (status === 'ERROR') {
                         // Показываем ошибку
@@ -87,13 +90,13 @@ export const ResumeCard = ({ resume }: ResumeCardProps): JSX.Element => {
                 return false;
             };
 
-            // Запускаем опрос статуса каждые 2 секунды
+            // Запускаем опрос статуса каждые 4 секунды
             const statusInterval = setInterval(async () => {
                 const shouldContinue = await checkStatus();
                 if (!shouldContinue) {
                     clearInterval(statusInterval);
                 }
-            }, 2000);
+            }, 4000);
 
             // Первая проверка статуса сразу после отправки
             const shouldContinue = await checkStatus();
@@ -123,9 +126,9 @@ export const ResumeCard = ({ resume }: ResumeCardProps): JSX.Element => {
                             <div className="flex-shrink-0 ml-auto flex flex-col items-center gap-2">
                             <Button
                                     onClick={handleApply}
-                                    disabled={resume.vacanciesToApply === 0 || isApplying}
+                                    disabled={resume.vacanciesToApply === 0 || isApplying || isLimitReached}
                                     className={`px-18 py-8 rounded-lg text-xl font-medium ${
-                                        resume.vacanciesToApply === 0 || isApplying
+                                        resume.vacanciesToApply === 0 || isApplying || isLimitReached
                                             ? "bg-gray-400 cursor-not-allowed text-gray-600"
                                             : "bg-[#8e7aff] hover:bg-[#8e7aff]/90 text-white"
                                     }`}
@@ -158,16 +161,40 @@ export const ResumeCard = ({ resume }: ResumeCardProps): JSX.Element => {
                                 OK
                             </Button>
                         </div>
+                    ) : phase === 'completed' ? (
+                        <div className="flex flex-col items-center gap-4 py-4">
+                            <p className="text-center">
+                                Количество отправленных откликов {appliedVacancies}
+                            </p>
+                            <Button
+                                onClick={() => {
+                                    setShowDialog(false);
+                                    window.location.reload();
+                                }}
+                                className="bg-[#8e7aff] hover:bg-[#8e7aff]/90 text-white px-8 py-2"
+                            >
+                                OK
+                            </Button>
+                        </div>
                     ) : phase === 'error' ? (
-                        <div className="py-2">
+                        <div className="flex flex-col items-center gap-4 py-4">
                             <p className="text-red-600">{errorMessage}</p>
+                            <Button
+                                onClick={() => {
+                                    setShowDialog(false);
+                                    window.location.reload();
+                                }}
+                                className="bg-[#8e7aff] hover:bg-[#8e7aff]/90 text-white px-8 py-2"
+                            >
+                                OK
+                            </Button>
                         </div>
                     ) : (
                         <>
                             <DialogDescription>
                                 {phase === 'searching'
                                     ? 'Находим подходящие вакансии'
-                                    : `Найдено вакансий для отклика ${foundVacancies}`
+                                    : `Доступно вакансий для отклика ${foundVacancies}`
                                 }
                             </DialogDescription>
                             {phase === 'applying' && (

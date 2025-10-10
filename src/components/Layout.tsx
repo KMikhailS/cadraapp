@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import React, {type JSX, type ReactNode} from "react";
 import { useNavigate, useLocation } from "react-router";
-import { Progress } from "./ui/progress.tsx";
+import { LinearProgress } from "@mui/material";
 import { Button } from "./ui/button.tsx";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar.tsx";
 import {useApi} from "../hooks/useApi.ts";
@@ -122,9 +122,17 @@ export const Layout = ({ children }: LayoutProps): JSX.Element => {
 
                         {userInfo?.selectedTariff?.title && (
                             <div className="px-2 mb-4">
-                                <Progress
+                                <LinearProgress
+                                    variant="determinate"
                                     value={userInfo.selectedTariff.maxResponses ? (userInfo.selectedTariff.spentResponses / userInfo.selectedTariff.maxResponses) * 100 : 0}
-                                    className="h-2 bg-[#d9d9d9]"
+                                    sx={{
+                                        height: 8,
+                                        borderRadius: 1,
+                                        backgroundColor: '#d9d9d9',
+                                        '& .MuiLinearProgress-bar': {
+                                            backgroundColor: '#7dd3fc'
+                                        }
+                                    }}
                                 />
                                 <div className="text-center mt-2">
                                     <span className="[font-family:'Nunito_Sans',Helvetica] font-bold text-[#53b7a9] text-sm tracking-[0.30px] leading-[normal]">

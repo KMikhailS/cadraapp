@@ -29,7 +29,7 @@ class ApiService {
                 const token = localStorage.getItem('access_token');
 
                 // Не добавляем токен для публичных endpoints
-                if (token && !config.url?.includes('/oauth2/') && !config.url?.includes('/login/') && !config.url?.includes('/tariffs/active')) {
+                if (token && !config.url?.includes('/oauth2/') && !config.url?.includes('/login/')) {
                     config.headers.Authorization = `Bearer ${token}`;
                 }
 
@@ -47,6 +47,7 @@ class ApiService {
                 };
 
                 // Если 401 и это не запрос на refresh
+                console.log("RESPONSE STATUS " + error.response?.status)
                 if (error.response?.status === 401 &&
                     !originalRequest._retry &&
                     !originalRequest.url?.includes('/auth/refresh')) {
@@ -70,7 +71,7 @@ class ApiService {
 
                     if (!refreshToken) {
                         this.processQueue(null, error);
-                        window.location.href = '/login';
+                        window.location.href = '/';
                         return Promise.reject(error);
                     }
 
@@ -95,7 +96,7 @@ class ApiService {
                         this.processQueue(null, refreshError);
                         localStorage.removeItem('access_token');
                         localStorage.removeItem('refresh_token');
-                        window.location.href = '/login';
+                        window.location.href = '/';
                         return Promise.reject(refreshError);
                     } finally {
                         this.isRefreshing = false;
