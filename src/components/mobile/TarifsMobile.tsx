@@ -27,7 +27,7 @@ const TarifsMobile: FunctionComponent<FrameComponent6Type> = ({
 
                 <TariffComponentMobile
                     title="Старт"
-                    price={300}
+                    price={750}
                     color="#34c759"
                     totalResponses={200}
                     features={[
@@ -39,7 +39,7 @@ const TarifsMobile: FunctionComponent<FrameComponent6Type> = ({
 
                 <TariffComponentMobile
                     title="Продвинутый"
-                    price={750}
+                    price={1550}
                     color="#0088ff"
                     totalResponses={500}
                     features={[
@@ -52,9 +52,9 @@ const TarifsMobile: FunctionComponent<FrameComponent6Type> = ({
 
                 <TariffComponentMobile
                     title="Премиум"
-                    price={1500}
+                    price={2900}
                     color="#000"
-                    totalResponses={1000}
+                    totalResponses={1500}
                     features={[
                         "200 откликов в день",
                         "подбор вакансий под резюме",

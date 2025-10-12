@@ -14,6 +14,7 @@ import SearchMobile from "./components/mobile/SearchMobile.tsx";
 import StatisticMobile from "./components/mobile/StatisticMobile.tsx";
 import TarifsDashboardMobile from "./components/mobile/TarifsDashboardMobile.tsx";
 import ProfileMobile from "./components/mobile/ProfileMobile.tsx";
+import Tariffs from "./components/Tariffs.tsx";
 
 const AppContent: React.FC = () => {
     const isMobile = useMediaQuery({maxWidth: 1350});
@@ -79,7 +80,13 @@ const AppContent: React.FC = () => {
                 path="/subscription"
                 element={
                     <ProtectedRoute>
-                        <TarifsDashboardMobile/>
+                        {isMobile ? (
+                            <TarifsDashboardMobile/>
+                        ) : (
+                            <Layout>
+                                <Tariffs/>
+                            </Layout>
+                        )}
                     </ProtectedRoute>
                 }
             />

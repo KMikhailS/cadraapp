@@ -69,6 +69,28 @@ export const Profile = ({ userInfo }: ProfileProps): JSX.Element => {
                             </button>
                         </div>
 
+                        <div>
+                            <span className="[font-family:'Inter',Helvetica] font-normal text-[#999999] text-base tracking-[0] leading-4 mb-1 block">
+                                Доступно откликов на сегодня
+                            </span>
+                            <span className="[font-family:'Inter',Helvetica] font-bold text-black text-xl tracking-[0] leading-5">
+                                {!userInfo?.selectedTariff?.availableVacanciesForToday || userInfo?.selectedTariff?.availableVacanciesForToday === 0
+                                    ? "Отклики не доступны. Попробуйте завтра"
+                                    : userInfo?.selectedTariff?.availableVacanciesForToday}
+                            </span>
+                        </div>
+
+                        <div>
+                            <span className="[font-family:'Inter',Helvetica] font-normal text-[#999999] text-base tracking-[0] leading-4 mb-1 block">
+                                Доступно откликов всего
+                            </span>
+                            <span className="[font-family:'Inter',Helvetica] font-bold text-black text-xl tracking-[0] leading-5">
+                                {!userInfo?.selectedTariff?.maxResponses || userInfo?.selectedTariff?.maxResponses === 0
+                                    ? "Отклики не доступны"
+                                    : (userInfo.selectedTariff.maxResponses - (userInfo.selectedTariff.spentResponses || 0))}
+                            </span>
+                        </div>
+
                     </div>
                 </CardContent>
             </Card>

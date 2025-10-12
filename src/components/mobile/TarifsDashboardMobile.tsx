@@ -31,7 +31,7 @@ const TarifsDashboardMobile: FunctionComponent<TarifsDashboardMobileType> = ({
 
                 <TariffComponentMobile
                     title="Старт"
-                    price={300}
+                    price={750}
                     color="#004dff"
                     totalResponses={200}
                     features={[
@@ -43,7 +43,7 @@ const TarifsDashboardMobile: FunctionComponent<TarifsDashboardMobileType> = ({
 
                 <TariffComponentMobile
                     title="Продвинутый"
-                    price={750}
+                    price={1550}
                     color="#53b7a9"
                     totalResponses={500}
                     features={[
@@ -56,9 +56,9 @@ const TarifsDashboardMobile: FunctionComponent<TarifsDashboardMobileType> = ({
 
                 <TariffComponentMobile
                     title="Премиум"
-                    price={1500}
+                    price={2900}
                     color="#000"
-                    totalResponses={1000}
+                    totalResponses={1500}
                     features={[
                         "200 откликов в день",
                         "подбор вакансий под резюме",

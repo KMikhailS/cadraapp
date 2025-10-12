@@ -27,7 +27,7 @@ const Tariffs: FunctionComponent<FrameComponentType> = ({
                 <Box className="w-full flex items-start justify-center gap-24 max-w-[1200px] mq750:gap-12 mq450:gap-6">
                     <TariffComponent
                         title="Старт"
-                        price={300}
+                        price={750}
                         color="#34c759"
                         totalResponses={200}
                         features={[
@@ -39,7 +39,7 @@ const Tariffs: FunctionComponent<FrameComponentType> = ({
 
                     <TariffComponent
                         title="Продвинутый"
-                        price={600}
+                        price={1550}
                         color="#0088ff"
                         totalResponses={500}
                         features={[
@@ -51,7 +51,7 @@ const Tariffs: FunctionComponent<FrameComponentType> = ({
 
                     <TariffComponent
                         title="Премиум"
-                        price={900}
+                        price={2900}
                         color="#000"
                         totalResponses={1500}
                         features={[

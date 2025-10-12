@@ -56,6 +56,7 @@ export interface SelectedTariff {
     title: string;
     maxResponses: number;
     spentResponses: number;
+    availableVacanciesForToday: number;
 }
 
 export interface Tariff {

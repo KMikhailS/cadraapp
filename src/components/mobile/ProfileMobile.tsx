@@ -123,6 +123,50 @@ const ProfileMobile: FunctionComponent<LkType> = ({className = ""}) => {
                     </Typography>
                 </Box>
             </Box>
+            <Box className="flex items-start !pt-0 !pb-0 !pl-px !pr-px text-[#979797] font-['Nunito_Sans']">
+                <Box className="flex flex-col items-start">
+                    <Typography
+                        className="relative"
+                        variant="inherit"
+                        variantMapping={{inherit: "b"}}
+                        sx={{letterSpacing: "0.3px", fontWeight: "700"}}
+                    >
+                        Доступно откликов на сегодня
+                    </Typography>
+                    <Typography
+                        className="!m-0 relative text-[#000] !mt-2"
+                        variant="inherit"
+                        variantMapping={{inherit: "h3"}}
+                        sx={{fontWeight: "700", fontSize: "24px", letterSpacing: "0.3px"}}
+                    >
+                        {!userInfo?.selectedTariff?.availableVacanciesForToday || userInfo?.selectedTariff?.availableVacanciesForToday === 0
+                            ? "Отклики не доступны. Попробуйте завтра"
+                            : userInfo?.selectedTariff?.availableVacanciesForToday}
+                    </Typography>
+                </Box>
+            </Box>
+            <Box className="flex items-start !pt-0 !pb-0 !pl-px !pr-px text-[#979797] font-['Nunito_Sans']">
+                <Box className="flex flex-col items-start">
+                    <Typography
+                        className="relative"
+                        variant="inherit"
+                        variantMapping={{inherit: "b"}}
+                        sx={{letterSpacing: "0.3px", fontWeight: "700"}}
+                    >
+                        Доступно откликов всего
+                    </Typography>
+                    <Typography
+                        className="!m-0 relative text-[#000] !mt-2"
+                        variant="inherit"
+                        variantMapping={{inherit: "h3"}}
+                        sx={{fontWeight: "700", fontSize: "24px", letterSpacing: "0.3px"}}
+                    >
+                        {!userInfo?.selectedTariff?.maxResponses || userInfo?.selectedTariff?.maxResponses === 0
+                            ? "Отклики не доступны"
+                            : (userInfo.selectedTariff.maxResponses - (userInfo.selectedTariff.spentResponses || 0))}
+                    </Typography>
+                </Box>
+            </Box>
             <Box className="w-full flex flex-col items-start text-[#979797] font-['Nunito_Sans']">
                 <Box className="flex flex-col items-start w-full">
                     <Typography
