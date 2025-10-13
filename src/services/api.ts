@@ -22,8 +22,55 @@ class ApiService {
         this.setupInterceptors();
     }
 
+    /**
+     * Обновляет токен через refresh token
+     */
+    private async refreshAccessToken(): Promise<string | null> {
+        if (this.isRefreshing) {
+            // Если уже идет процесс обновления, добавляем запрос в очередь
+            return new Promise((resolve, reject) => {
+                this.failedQueue.push({ resolve, reject });
+            });
+        }
+
+        this.isRefreshing = true;
+        const refreshToken = localStorage.getItem('refresh_token');
+
+        if (!refreshToken) {
+            this.isRefreshing = false;
+            return null;
+        }
+
+        try {
+            console.log('Refreshing access token...');
+            const response = await this.axiosInstance.post('/auth/refresh', {
+                refreshToken
+            });
+
+            const { accessToken, refreshToken: newRefreshToken } = response.data;
+
+            localStorage.setItem('access_token', accessToken);
+            if (newRefreshToken) {
+                localStorage.setItem('refresh_token', newRefreshToken);
+            }
+
+            console.log('Token refreshed successfully');
+            this.processQueue(accessToken, null);
+            return accessToken;
+
+        } catch (error) {
+            console.error('Failed to refresh token:', error);
+            this.processQueue(null, error);
+            localStorage.removeItem('access_token');
+            localStorage.removeItem('refresh_token');
+            return null;
+        } finally {
+            this.isRefreshing = false;
+        }
+    }
+
     private setupInterceptors(): void {
-        // Request interceptor - добавляем токен
+        // Request interceptor - добавляем токен к запросам
         this.axiosInstance.interceptors.request.use(
             (config: InternalAxiosRequestConfig) => {
                 const token = localStorage.getItem('access_token');
@@ -38,7 +85,7 @@ class ApiService {
             (error: AxiosError) => Promise.reject(error)
         );
 
-        // Response interceptor - обновляем токен при 401
+        // Response interceptor - обрабатываем 401 и обновляем токен
         this.axiosInstance.interceptors.response.use(
             (response) => response,
             async (error: AxiosError) => {
@@ -46,60 +93,26 @@ class ApiService {
                     _retry?: boolean;
                 };
 
-                // Если 401 и это не запрос на refresh
-                console.log("RESPONSE STATUS " + error.response?.status)
+                // Если 401 и это не запрос на refresh и мы еще не пытались повторить
                 if (error.response?.status === 401 &&
                     !originalRequest._retry &&
                     !originalRequest.url?.includes('/auth/refresh')) {
 
-                    if (this.isRefreshing) {
-                        // Если уже обновляем токен, ждем
-                        return new Promise((resolve, reject) => {
-                            this.failedQueue.push({ resolve, reject });
-                        })
-                            .then((token) => {
-                                originalRequest.headers.Authorization = `Bearer ${token}`;
-                                return this.axiosInstance(originalRequest);
-                            })
-                            .catch((err) => Promise.reject(err));
-                    }
-
                     originalRequest._retry = true;
-                    this.isRefreshing = true;
 
-                    const refreshToken = localStorage.getItem('refresh_token');
+                    console.log('Received 401, attempting token refresh...');
+                    const newToken = await this.refreshAccessToken();
 
-                    if (!refreshToken) {
-                        this.processQueue(null, error);
+                    if (newToken) {
+                        // Успешно обновили токен - повторяем исходный запрос
+                        console.log('Retrying original request with new token');
+                        originalRequest.headers.Authorization = `Bearer ${newToken}`;
+                        return this.axiosInstance(originalRequest);
+                    } else {
+                        // Не удалось обновить токен - редирект на главную
+                        console.log('Refresh failed, redirecting to home');
                         window.location.href = '/';
                         return Promise.reject(error);
-                    }
-
-                    try {
-                        const response = await this.axiosInstance.post('/auth/refresh', {
-                            refreshToken
-                        });
-
-                        const { accessToken, refreshToken: newRefreshToken } = response.data;
-
-                        localStorage.setItem('access_token', accessToken);
-                        if (newRefreshToken) {
-                            localStorage.setItem('refresh_token', newRefreshToken);
-                        }
-
-                        this.processQueue(accessToken, null);
-
-                        originalRequest.headers.Authorization = `Bearer ${accessToken}`;
-                        return this.axiosInstance(originalRequest);
-
-                    } catch (refreshError) {
-                        this.processQueue(null, refreshError);
-                        localStorage.removeItem('access_token');
-                        localStorage.removeItem('refresh_token');
-                        window.location.href = '/';
-                        return Promise.reject(refreshError);
-                    } finally {
-                        this.isRefreshing = false;
                     }
                 }
 
