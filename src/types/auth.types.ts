@@ -41,7 +41,7 @@ export interface UserInfo {
     firstName: string;
     lastName: string;
     middleName: string;
-    selectedTariff: SelectedTariff;
+    selectedTariff: SelectedTariff | null;
     resumes: Resume[];
 }
 

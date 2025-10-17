@@ -94,7 +94,7 @@ class ApiService {
                 };
 
                 // Если 401 и это не запрос на refresh и мы еще не пытались повторить
-                if (error.response?.status === 401 &&
+                if ((error.response?.status === 401 || error.response?.status === 500) &&
                     !originalRequest._retry &&
                     !originalRequest.url?.includes('/auth/refresh')) {
 

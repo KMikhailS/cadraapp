@@ -6,7 +6,7 @@ import api from "../../services/api";
 
 export type ResumeCardMobileProps = {
     resume: Resume;
-    selectedTariff: SelectedTariff;
+    selectedTariff: SelectedTariff | null;
 };
 
 const ResumeCardMobile: FunctionComponent<ResumeCardMobileProps> = ({
@@ -22,7 +22,9 @@ const ResumeCardMobile: FunctionComponent<ResumeCardMobileProps> = ({
     const [errorMessage, setErrorMessage] = useState('');
     const [appliedVacancies, setAppliedVacancies] = useState(0);
 
-    const isLimitReached = selectedTariff.spentResponses >= selectedTariff.maxResponses;
+    const isLimitReached = selectedTariff
+        ? selectedTariff.spentResponses >= selectedTariff.maxResponses
+        : true;
 
     const handleApply = async () => {
         if (resume.vacanciesToApply === 0 || isApplying || isLimitReached) return;

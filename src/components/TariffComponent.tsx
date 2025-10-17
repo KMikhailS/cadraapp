@@ -1,7 +1,13 @@
 import {type FunctionComponent, useState} from "react";
 import api from "../services/api.ts";
 import type {PaymentResponse} from "../types/auth.types.ts";
-import {Box, Button, Typography} from "@mui/material";
+import {Box, Button, Typography, TextField} from "@mui/material";
+import {
+    Dialog,
+    DialogContent,
+    DialogHeader,
+    DialogTitle,
+} from "./ui/dialog";
 
 type TariffComponentProps = {
     title: string;
@@ -20,12 +26,45 @@ const TariffComponent: FunctionComponent<TariffComponentProps> = ({
                                                                       totalResponses,
                                                                   }) => {
     const [paymentLoading, setPaymentLoading] = useState(false);
+    const [isDialogOpen, setIsDialogOpen] = useState(false);
+    const [email, setEmail] = useState("");
+    const [emailError, setEmailError] = useState("");
 
-    const handleExtendTariff = async (tariffName: string) => {
+    const validateEmail = (email: string): boolean => {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(email);
+    };
+
+    const handleOpenDialog = () => {
+        setIsDialogOpen(true);
+        setEmail("");
+        setEmailError("");
+    };
+
+    const handleCloseDialog = () => {
+        setIsDialogOpen(false);
+        setEmail("");
+        setEmailError("");
+    };
+
+    const handlePaymentSubmit = async () => {
+        if (!email.trim()) {
+            setEmailError("Введите email адрес");
+            return;
+        }
+
+        if (!validateEmail(email)) {
+            setEmailError("Введите корректный email адрес");
+            return;
+        }
+
         try {
             setPaymentLoading(true);
+            setIsDialogOpen(false);
+
             const response = await api.post<PaymentResponse>('/payments/create', {
-                tariffName: tariffName
+                tariffName: title,
+                email: email
             });
 
             console.log("payment data " + response.data)
@@ -38,6 +77,7 @@ const TariffComponent: FunctionComponent<TariffComponentProps> = ({
             console.error('Failed to create payment:', error);
         } finally {
             setPaymentLoading(false);
+            setEmail("");
         }
     };
     return (
@@ -102,7 +142,7 @@ const TariffComponent: FunctionComponent<TariffComponentProps> = ({
                         {price} рублей
                     </Typography>
                     <Button
-                        onClick={() => handleExtendTariff(title)}
+                        onClick={handleOpenDialog}
                         variant="contained"
                         className="z-[1]"
                         sx={{
@@ -122,12 +162,12 @@ const TariffComponent: FunctionComponent<TariffComponentProps> = ({
                     </Button>
                     {paymentLoading && (
                         <div
-                            className="fixed inset-0 z- flex items-center justify-center bg-black/40 backdrop-blur-[1px]"
+                            className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-[1px]"
                             role="dialog"
                             aria-modal="true"
                         >
                             <div className="flex flex-col items-center gap-4 rounded-xl bg-white p-6 shadow-xl">
-                                <div className="h-10 w-10 rounded-full border-4 border-neutral-200 border-t-neutral-600 animate-spin" />
+                                <div className="h-10 w-10 rounded-full border-4 border-neutral-200 border-t-neutral-600" />
                                 <div className="text-base font-medium text-neutral-800">
                                     Создание платежа
                                 </div>
@@ -136,6 +176,75 @@ const TariffComponent: FunctionComponent<TariffComponentProps> = ({
                     )}
                 </Box>
             </Box>
+
+            <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+                <DialogContent className="sm:max-w-[425px] mx-4">
+                    <DialogHeader>
+                        <DialogTitle className="text-center text-lg font-semibold">
+                            Введите email куда будет отправлен чек о покупке
+                        </DialogTitle>
+                    </DialogHeader>
+                    <div className="flex flex-col gap-4 py-4">
+                        <TextField
+                            fullWidth
+                            type="email"
+                            placeholder="example@mail.com"
+                            value={email}
+                            onChange={(e) => {
+                                setEmail(e.target.value);
+                                if (emailError) setEmailError("");
+                            }}
+                            error={!!emailError}
+                            helperText={emailError}
+                            autoFocus
+                            sx={{
+                                "& .MuiOutlinedInput-root": {
+                                    borderRadius: "8px",
+                                }
+                            }}
+                        />
+                        <div className="flex gap-3 justify-end">
+                            <Button
+                                onClick={handleCloseDialog}
+                                variant="outlined"
+                                sx={{
+                                    color: "#000",
+                                    borderColor: "#d1d5db",
+                                    fontWeight: "600",
+                                    fontSize: "14px",
+                                    padding: "8px 24px",
+                                    borderRadius: "8px",
+                                    textTransform: "none",
+                                    "&:hover": {
+                                        borderColor: "#9ca3af",
+                                        backgroundColor: "#f9fafb"
+                                    }
+                                }}
+                            >
+                                Отмена
+                            </Button>
+                            <Button
+                                onClick={handlePaymentSubmit}
+                                variant="contained"
+                                sx={{
+                                    backgroundColor: "#fcc979",
+                                    color: "#000",
+                                    fontWeight: "600",
+                                    fontSize: "14px",
+                                    padding: "8px 24px",
+                                    borderRadius: "8px",
+                                    textTransform: "none",
+                                    "&:hover": {
+                                        backgroundColor: "#fbb860"
+                                    }
+                                }}
+                            >
+                                OK
+                            </Button>
+                        </div>
+                    </div>
+                </DialogContent>
+            </Dialog>
         </Box>
     );
 };
