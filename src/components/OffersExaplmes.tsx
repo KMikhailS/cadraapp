@@ -24,7 +24,7 @@ const OffersExaplmes: FunctionComponent<FrameComponent111Type> = ({
                     </Typography>
                 </Box>
                 <Box className="self-stretch grid grid-cols-3 gap-6 max-w-full mq750:gap-4 mq1050:grid-cols-2 mq450:grid-cols-1">
-                    <Box className="flex items-center justify-center bg-[#f5f5f5] rounded-xl px-6 py-4 min-h-[80px]">
+                    <Box className="flex items-center justify-center bg-white rounded-xl px-6 py-4 min-h-[80px]">
                         <img
                             className="max-w-[160px] h-auto object-contain"
                             loading="lazy"
@@ -32,7 +32,7 @@ const OffersExaplmes: FunctionComponent<FrameComponent111Type> = ({
                             src="/images/rzd.svg"
                         />
                     </Box>
-                    <Box className="flex items-center justify-center bg-[#f5f5f5] rounded-xl px-6 py-4 min-h-[80px]">
+                    <Box className="flex items-center justify-center bg-white rounded-xl px-6 py-4 min-h-[80px]">
                         <img
                             className="max-w-[160px] h-auto object-contain"
                             loading="lazy"
@@ -40,7 +40,7 @@ const OffersExaplmes: FunctionComponent<FrameComponent111Type> = ({
                             src="/images/mts.svg"
                         />
                     </Box>
-                    <Box className="flex items-center justify-center bg-[#f5f5f5] rounded-xl px-6 py-4 min-h-[80px]">
+                    <Box className="flex items-center justify-center bg-white rounded-xl px-6 py-4 min-h-[80px]">
                         <img
                             className="max-w-[160px] h-auto object-contain"
                             loading="lazy"
@@ -48,7 +48,7 @@ const OffersExaplmes: FunctionComponent<FrameComponent111Type> = ({
                             src="/images/sber.svg"
                         />
                     </Box>
-                    <Box className="flex items-center justify-center bg-[#f5f5f5] rounded-xl px-6 py-4 min-h-[80px]">
+                    <Box className="flex items-center justify-center bg-white rounded-xl px-6 py-4 min-h-[80px]">
                         <img
                             className="max-w-[160px] h-auto object-contain"
                             loading="lazy"
@@ -56,7 +56,7 @@ const OffersExaplmes: FunctionComponent<FrameComponent111Type> = ({
                             src="/images/2gis.svg"
                         />
                     </Box>
-                    <Box className="flex items-center justify-center bg-[#f5f5f5] rounded-xl px-6 py-4 min-h-[80px]">
+                    <Box className="flex items-center justify-center bg-white rounded-xl px-6 py-4 min-h-[80px]">
                         <img
                             className="max-w-[160px] h-auto object-contain"
                             loading="lazy"
@@ -64,7 +64,7 @@ const OffersExaplmes: FunctionComponent<FrameComponent111Type> = ({
                             src="/images/x5group.svg"
                         />
                     </Box>
-                    <Box className="flex items-center justify-center bg-[#f5f5f5] rounded-xl px-6 py-4 min-h-[80px]">
+                    <Box className="flex items-center justify-center bg-white rounded-xl px-6 py-4 min-h-[80px]">
                         <img
                             className="max-w-[160px] h-auto object-contain"
                             loading="lazy"

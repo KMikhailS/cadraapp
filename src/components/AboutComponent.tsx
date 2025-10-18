@@ -35,19 +35,19 @@ const AboutComponent: FunctionComponent<FrameComponentType> = ({
 
     return (
         <Box
-            className={`flex items-start gap-[37px] text-left text-xl text-[#000] font-[Raleway] mq450:gap-[18px] mq450:flex-wrap ${className}`}
+            className={`flex items-center gap-[37px] bg-[#F5F5F5] rounded-[20px] p-8 text-left text-xl text-[#000] font-[Raleway] mq450:gap-[18px] mq450:p-6 ${className}`}
             style={frameBoxStyle}
         >
             {imageSrc && (
                 <img
-                    className="h-[84px] w-[84px] relative rounded-[50%] object-cover"
+                    className="h-[84px] w-[84px] relative rounded-[50%] object-cover flex-shrink-0"
                     loading="lazy"
                     alt=""
                     src={imageSrc}
                 />
             )}
             <Box
-                className="flex flex-col items-start !pt-3.5 !pb-0 !pl-0 !pr-0"
+                className="flex flex-col items-start flex-1"
                 style={frameBox1Style}
             >
                 <div className="relative font-medium mq450:text-base">
