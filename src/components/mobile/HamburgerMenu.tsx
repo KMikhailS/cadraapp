@@ -18,7 +18,7 @@ const HamburgerMenu: FunctionComponent = () => {
         handleMenuClose();
 
         switch (action) {
-            case 'Поиск':
+            case 'Резюме':
                 navigate('/search');
                 break;
             case 'Статистика':
@@ -40,10 +40,10 @@ const HamburgerMenu: FunctionComponent = () => {
         <>
             {/* Шапка с логотипом и кнопкой меню */}
             <div className="fixed top-0 left-0 right-0 flex justify-between items-center px-4 py-4 border-b border-gray-200 bg-white z-40">
-                <div className="text-gray-400 text-lg">CADRA</div>
+                <div className="text-gray-400 text-lg font-[Raleway] font-medium">CADRA</div>
                 <button
                     onClick={handleMenuClick}
-                    className="text-black text-lg font-normal bg-transparent"
+                    className="text-black text-lg font-normal bg-transparent mr-2"
                     aria-label="Открыть меню"
                 >
                     Меню
@@ -55,10 +55,10 @@ const HamburgerMenu: FunctionComponent = () => {
                 <div className="fixed inset-0 bg-white z-50 flex flex-col">
                     {/* Шапка меню */}
                     <div className="flex justify-between items-center p-4 border-b border-gray-200">
-                        <div className="text-gray-400 text-lg">CADRA</div>
+                        <div className="text-gray-400 text-lg font-[Raleway] font-medium">CADRA</div>
                         <button
                             onClick={handleMenuClose}
-                            className="text-black text-lg font-normal bg-transparent"
+                            className="text-black text-lg font-normal bg-transparent mr-2"
                         >
                             Закрыть
                         </button>
@@ -67,10 +67,10 @@ const HamburgerMenu: FunctionComponent = () => {
                     {/* Пункты меню */}
                     <div className="flex flex-col p-6 gap-6 mt-8">
                         <button
-                            onClick={() => handleMenuItemClick('Поиск')}
+                            onClick={() => handleMenuItemClick('Резюме')}
                             className="text-left text-3xl font-bold text-black bg-transparent"
                         >
-                            Поиск
+                            Резюме
                         </button>
                         <button
                             onClick={() => handleMenuItemClick('Статистика')}

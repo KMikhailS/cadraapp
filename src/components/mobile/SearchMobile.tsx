@@ -1,5 +1,6 @@
 import {type FunctionComponent} from "react";
 import { Typography, Box } from "@mui/material";
+import { useNavigate } from "react-router";
 import HamburgerMenu from "./HamburgerMenu";
 import ResumeCardMobile from "./ResumeCardMobile";
 import type { UserInfo } from "../../types/auth.types";
@@ -13,6 +14,7 @@ export type SearchType = {
 };
 
 const SearchMobile: FunctionComponent<SearchType> = ({ className = ""}) => {
+    const navigate = useNavigate();
     // const { data: userInfo, loading, error } = useApi<UserInfo>('/me');
 
     // if (loading) {
@@ -61,7 +63,7 @@ const SearchMobile: FunctionComponent<SearchType> = ({ className = ""}) => {
             },
             {
                 id: "resume-2",
-                title: "Full Stack JavaScript Developer",
+                title: "Full Stack JavaScript Developer с непреазойденным опытом разработки программ",
                 vacanciesToApply: 18
             },
             {
@@ -74,43 +76,82 @@ const SearchMobile: FunctionComponent<SearchType> = ({ className = ""}) => {
 
     return (
         <Box
-            className={`w-full bg-[#fff] max-w-full overflow-hidden flex flex-col items-center !pt-[88px] !pb-[312px] box-border gap-6 leading-[normal] tracking-[normal] text-center text-xl text-[#53b7a9] font-['Nunito_Sans'] ${className}`}
+            className={`w-full bg-[#fafafa] min-h-screen flex flex-col ${className}`}
         >
-            <Box className="absolute top-[20px] left-[20px]">
+            <Box className="fixed top-5 left-5 z-50">
                 <HamburgerMenu />
             </Box>
-            <section className="w-full max-w-[393px] flex flex-col items-center !pt-0 !pb-[84px] box-border gap-[27px] text-center text-[32px] text-[#000] font-[Raleway]">
-                <Box className="flex flex-col items-center gap-[15px]">
-                    <Typography
-                        className="!m-0 relative"
-                        variant="inherit"
-                        variantMapping={{ inherit: "h1" }}
-                        sx={{ fontWeight: "700", letterSpacing: "0.3px" }}
-                    >
-                        Резюме
-                    </Typography>
-                </Box>
-                {userInfo?.resumes && userInfo.resumes.length > 0 ? (
-                    userInfo.resumes.map((resume) => (
-                        <ResumeCardMobile
-                            key={resume.id}
-                            resume={resume}
-                            selectedTariff={userInfo.selectedTariff}
-                        />
-                    ))
-                ) : (
-                    <Box className="w-full max-w-[350px] rounded-[30px] bg-[#fff] border-[#004dff] border-solid border-[1px] box-border flex items-center justify-center !py-7 !px-[20px]">
+
+            <Box className="flex-1 flex flex-col items-center pt-20 pb-6">
+                <Box className="w-full px-4 mb-3">
+                    <Box className="bg-white rounded-[20px] p-4 flex items-center justify-between">
                         <Typography
-                            className="!m-0 relative text-center"
+                            className="text-black"
                             variant="inherit"
-                            variantMapping={{ inherit: "p" }}
-                            sx={{ fontWeight: "400", letterSpacing: "0.3px", fontSize: "15px" }}
+                            variantMapping={{ inherit: "h1" }}
+                            sx={{ fontFamily: "Raleway", fontWeight: "700", fontSize: "26px", margin: 0 }}
                         >
-                            У вас нет резюме на hh.ru
+                            Мои Резюме
+                        </Typography>
+                        <svg
+                            width="32"
+                            height="32"
+                            viewBox="0 0 32 32"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                        >
+                            <rect x="6" y="4" width="20" height="24" rx="2" stroke="#3b82f6" strokeWidth="2" fill="none"/>
+                            <line x1="10" y1="10" x2="22" y2="10" stroke="#3b82f6" strokeWidth="2" strokeLinecap="round"/>
+                            <line x1="10" y1="15" x2="22" y2="15" stroke="#3b82f6" strokeWidth="2" strokeLinecap="round"/>
+                            <line x1="10" y1="20" x2="18" y2="20" stroke="#3b82f6" strokeWidth="2" strokeLinecap="round"/>
+                        </svg>
+                    </Box>
+                </Box>
+
+                <Box className="w-full px-4 flex flex-col gap-3">
+                    {userInfo?.resumes && userInfo.resumes.length > 0 ? (
+                        userInfo.resumes.map((resume) => (
+                            <ResumeCardMobile
+                                key={resume.id}
+                                resume={resume}
+                                selectedTariff={userInfo.selectedTariff}
+                                onConfigure={() => {
+                                    // TODO: Implement configure functionality
+                                    console.log('Configure resume:', resume.id);
+                                }}
+                            />
+                        ))
+                    ) : (
+                        <Box className="w-full bg-white rounded-[20px] p-6 flex items-center justify-center">
+                            <Typography
+                                className="!m-0 text-center text-base text-gray-700"
+                                variant="inherit"
+                                variantMapping={{ inherit: "p" }}
+                            >
+                                У вас нет резюме на hh.ru
+                            </Typography>
+                        </Box>
+                    )}
+                </Box>
+
+                <Box className="w-3/4 mx-auto mt-auto mb-6">
+                    <Box
+                        className="bg-[#fcc979] rounded-[20px] p-4 flex items-center justify-center cursor-pointer"
+                        onClick={() => navigate('/subscription')}
+                    >
+                        <Typography
+                            className="text-black"
+                            variant="inherit"
+                            variantMapping={{ inherit: "h2" }}
+                            sx={{ fontFamily: "Raleway", fontWeight: "700", fontSize: "20px", margin: 0 }}
+                        >
+                            {userInfo?.selectedTariff && userInfo.selectedTariff.isActive
+                                ? "Изменить тариф"
+                                : "Оформить тариф"}
                         </Typography>
                     </Box>
-                )}
-            </section>
+                </Box>
+            </Box>
         </Box>
     );
 };

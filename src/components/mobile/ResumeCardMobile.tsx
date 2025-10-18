@@ -7,11 +7,13 @@ import api from "../../services/api";
 export type ResumeCardMobileProps = {
     resume: Resume;
     selectedTariff: SelectedTariff | null;
+    onConfigure?: () => void;
 };
 
 const ResumeCardMobile: FunctionComponent<ResumeCardMobileProps> = ({
     resume,
-    selectedTariff
+    selectedTariff,
+    onConfigure
 }) => {
     const [isApplying, setIsApplying] = useState(false);
     const [showDialog, setShowDialog] = useState(false);
@@ -116,42 +118,69 @@ const ResumeCardMobile: FunctionComponent<ResumeCardMobileProps> = ({
 
     return (
         <>
-            <Box className="w-full max-w-[350px] flex-1 rounded-[30px] bg-[#fff] border-[#004dff] border-solid border-[1px] box-border flex flex-col items-center justify-center !pt-[25px] !pb-7 !px-[20px] gap-[39px] text-xl">
-                <Box className="w-[350px] h-[180px] relative rounded-[30px] bg-[#fff] border-[#004dff] border-solid border-[1px] box-border hidden max-w-full" />
+            <Box className="w-full max-w-full box-border bg-white rounded-[20px] p-4 flex flex-col">
                 <Typography
-                    className="!m-0 relative break-words text-center z-[1]"
+                    className="text-[22px] text-black leading-[1.3]"
                     variant="inherit"
                     variantMapping={{ inherit: "h3" }}
-                    sx={{ fontWeight: "700", letterSpacing: "0.3px" }}
+                    sx={{ fontFamily: "Raleway", fontWeight: "700", margin: 0, marginTop: "8px", marginBottom: "24px" }}
                 >
                     {resume.title}
                 </Typography>
-                <Typography
-                    className="!m-0 relative text-sm z-[1]"
-                    variant="inherit"
-                    sx={{ fontWeight: "400" }}
-                >
-                    Количество вакансий для отклика: {resume.vacanciesToApply}
-                </Typography>
-                <Button
-                    className="self-stretch h-[60px] !pt-[18px] !pb-[19px] !pl-[58px] !pr-14 box-border z-[1]"
-                    disableElevation
-                    variant="contained"
-                    onClick={handleApply}
-                    disabled={resume.vacanciesToApply === 0 || isApplying || isLimitReached}
-                    sx={{
-                        textTransform: "none",
-                        color: "#fff",
-                        fontSize: "24px",
-                        background: resume.vacanciesToApply === 0 || isApplying || isLimitReached ? "#9ca3af" : "#004dff",
-                        borderRadius: "20px",
-                        "&:hover": { background: resume.vacanciesToApply === 0 || isApplying || isLimitReached ? "#9ca3af" : "#004dff" },
-                        height: 60,
-                        cursor: resume.vacanciesToApply === 0 || isApplying || isLimitReached ? "not-allowed" : "pointer",
-                    }}
-                >
-                    {isApplying ? 'Отправка...' : 'Откликнуться'}
-                </Button>
+
+                <Box className="flex gap-2 mb-2 w-full">
+                    <Button
+                        className="flex-1 h-11 min-w-0"
+                        disableElevation
+                        variant="contained"
+                        onClick={handleApply}
+                        disabled={resume.vacanciesToApply === 0 || isApplying || isLimitReached}
+                        sx={{
+                            textTransform: "none",
+                            color: "#fff",
+                            fontSize: "16px",
+                            fontWeight: "500",
+                            background: resume.vacanciesToApply === 0 || isApplying || isLimitReached ? "#d1d5db" : "linear-gradient(90deg, #2563eb 0%, #60a5fa 100%)",
+                            borderRadius: "8px",
+                            "&:hover": {
+                                background: resume.vacanciesToApply === 0 || isApplying || isLimitReached ? "#d1d5db" : "linear-gradient(90deg, #2563eb 0%, #60a5fa 100%)",
+                                opacity: resume.vacanciesToApply === 0 || isApplying || isLimitReached ? 0.6 : 0.9
+                            },
+                            height: 44,
+                            minWidth: 0,
+                            cursor: resume.vacanciesToApply === 0 || isApplying || isLimitReached ? "not-allowed" : "pointer",
+                            opacity: resume.vacanciesToApply === 0 || isApplying || isLimitReached ? 0.6 : 1,
+                        }}
+                    >
+                        {isApplying ? 'Отправка...' : 'Откликнуться'}
+                    </Button>
+
+                    <Button
+                        className="flex-1 h-11 min-w-0"
+                        disableElevation
+                        variant="contained"
+                        onClick={onConfigure}
+                        disabled={isApplying}
+                        sx={{
+                            textTransform: "none",
+                            color: "#1a1a1a",
+                            fontSize: "16px",
+                            fontWeight: "500",
+                            background: "#e8f4fd",
+                            border: "1px solid #cbd5e1",
+                            borderRadius: "8px",
+                            "&:hover": {
+                                background: "#e8f4fd",
+                                opacity: 0.9
+                            },
+                            height: 44,
+                            minWidth: 0,
+                            cursor: isApplying ? "not-allowed" : "pointer",
+                        }}
+                    >
+                        Настроить
+                    </Button>
+                </Box>
             </Box>
 
             <Dialog
