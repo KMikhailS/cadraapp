@@ -13,30 +13,64 @@ export type SearchType = {
 };
 
 const SearchMobile: FunctionComponent<SearchType> = ({ className = ""}) => {
-    const { data: userInfo, loading, error } = useApi<UserInfo>('/me');
+    // const { data: userInfo, loading, error } = useApi<UserInfo>('/me');
 
-    if (loading) {
-        return (
-            <div className="min-h-screen flex items-center justify-center bg-gray-50">
-                <div className="text-center">
-                    <LoadingSpinner size="lg" />
-                    <p className="mt-4 text-gray-600">Загрузка профиля...</p>
-                </div>
-            </div>
-        );
-    }
-    if (error) {
-        return (
-            <div className="min-h-screen flex items-center justify-center bg-gray-50">
-                <div className="text-center">
-                    <p className="text-red-600 mb-4">Ошибка загрузки профиля: {error}</p>
-                    <Button onClick={() => window.location.reload()}>
-                        Повторить попытку
-                    </Button>
-                </div>
-            </div>
-        );
-    }
+    // if (loading) {
+    //     return (
+    //         <div className="min-h-screen flex items-center justify-center bg-gray-50">
+    //             <div className="text-center">
+    //                 <LoadingSpinner size="lg" />
+    //                 <p className="mt-4 text-gray-600">Загрузка профиля...</p>
+    //             </div>
+    //         </div>
+    //     );
+    // }
+    // if (error) {
+    //     return (
+    //         <div className="min-h-screen flex items-center justify-center bg-gray-50">
+    //             <div className="text-center">
+    //                 <p className="text-red-600 mb-4">Ошибка загрузки профиля: {error}</p>
+    //                 <Button onClick={() => window.location.reload()}>
+    //                     Повторить попытку
+    //                 </Button>
+    //             </div>
+    //         </div>
+    //     );
+    // }
+
+    // Заглушка для userInfo
+    const userInfo: UserInfo = {
+        id: "12345",
+        phone: "+79991234567",
+        email: "test.user@example.com",
+        firstName: "Иван",
+        lastName: "Петров",
+        middleName: "Сергеевич",
+        selectedTariff: {
+            isActive: true,
+            title: "Профессионал",
+            maxResponses: 100,
+            spentResponses: 35,
+            availableVacanciesForToday: 15
+        },
+        resumes: [
+            {
+                id: "resume-1",
+                title: "Frontend Developer (React/TypeScript)",
+                vacanciesToApply: 25
+            },
+            {
+                id: "resume-2",
+                title: "Full Stack JavaScript Developer",
+                vacanciesToApply: 18
+            },
+            {
+                id: "resume-3",
+                title: "Senior React Developer",
+                vacanciesToApply: 12
+            }
+        ]
+    };
 
     return (
         <Box
@@ -53,7 +87,7 @@ const SearchMobile: FunctionComponent<SearchType> = ({ className = ""}) => {
                         variantMapping={{ inherit: "h1" }}
                         sx={{ fontWeight: "700", letterSpacing: "0.3px" }}
                     >
-                        Поиск
+                        Резюме
                     </Typography>
                 </Box>
                 {userInfo?.resumes && userInfo.resumes.length > 0 ? (
