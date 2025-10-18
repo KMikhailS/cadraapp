@@ -44,6 +44,7 @@ const Tariffs: FunctionComponent<FrameComponentType> = ({
                         totalResponses={500}
                         features={[
                             "100 откликов в день",
+                            "подбор вакансий под резюме",
                             "генерация и добавление сопроводительных писем",
                             "действителен 30 дней"
                         ]}
@@ -56,6 +57,7 @@ const Tariffs: FunctionComponent<FrameComponentType> = ({
                         totalResponses={1500}
                         features={[
                             "200 откликов в день",
+                            "подбор вакансий под резюме",
                             "генерация и добавление сопроводительных писем",
                             "действителен 60 дней"
                         ]}
