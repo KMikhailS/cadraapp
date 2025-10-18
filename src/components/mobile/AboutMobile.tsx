@@ -11,7 +11,7 @@ const AboutMobile: FunctionComponent<FrameComponent5Type> = ({
                                                                  }) => {
     return (
         <section
-            className={`self-stretch flex items-center justify-center !pt-0 !pb-[35px] !pl-6 !pr-[17px] box-border max-w-full text-left text-xl text-[#000] font-[Raleway] ${className}`}
+            className={`bg-white self-stretch flex items-center justify-center !pt-0 !pb-[35px] !pl-6 !pr-[17px] box-border max-w-full text-left text-xl text-[#000] font-[Raleway] ${className}`}
         >
             <Box className="flex flex-col items-center gap-[43px] max-w-full">
                 <Typography

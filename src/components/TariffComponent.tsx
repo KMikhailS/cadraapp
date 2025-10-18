@@ -81,100 +81,96 @@ const TariffComponent: FunctionComponent<TariffComponentProps> = ({
         }
     };
     return (
-        <Box className="w-[300px] flex flex-col items-center gap-[23px] text-left text-2xl text-[#000] font-[Raleway]">
-            <Typography
-                className="!m-0 relative z-[1] mq450:text-[19px]"
-                variant="inherit"
-                variantMapping={{ inherit: "h3" }}
-                sx={{ fontWeight: "700" }}
-            >
-                {title}
-            </Typography>
-            <Box
-                className="w-full h-[550px] rounded-[30px] flex flex-col items-center justify-between text-[#fff] p-8"
-                sx={{ backgroundColor: color }}
-            >
-                <Box className="flex flex-col gap-4 w-full">
+        <Box
+            className="h-[700px] rounded-[30px] bg-[#fff] border-solid border-[2px] box-border flex flex-col items-start !pt-[40px] !pb-[40px] !px-[60px]"
+            sx={{ borderColor: color, flex: '1 1 0%', minWidth: '450px' }}
+        >
+            <Box className="w-full flex flex-col items-center gap-[20px] mb-[30px]">
+                <Box className="flex flex-col items-center gap-[8px]">
                     <Typography
-                        className="!m-0 relative z-[1] text-center"
-                        variant="inherit"
-                        sx={{ fontWeight: "700", fontSize: "25px" }}
-                    >
-                        Что входит в тариф:
-                    </Typography>
-                    <Box className="flex flex-col gap-2 w-full" component="ul" sx={{ listStyle: "none", padding: 0, margin: 0 }}>
-                        {features.map((feature, index) => (
-                            <Typography
-                                key={index}
-                                component="li"
-                                className="relative z-[1]"
-                                sx={{ fontSize: "18px", textAlign: "left", paddingLeft: "8px" }}
-                            >
-                                • {feature}
-                            </Typography>
-                        ))}
-                    </Box>
-                </Box>
-                <Box className="flex flex-col items-center gap-6">
-                    <Box className="flex flex-col items-center gap-2">
-                        <Typography
-                            className="!m-0 relative z-[1] text-center"
-                            variant="inherit"
-                            sx={{ fontWeight: "600", fontSize: "25px" }}
-                        >
-                            Общее количество откликов
-                        </Typography>
-                        <Typography
-                            className="!m-0 relative z-[1] text-center"
-                            variant="inherit"
-                            sx={{ fontWeight: "700", fontSize: "25px" }}
-                        >
-                            {totalResponses}
-                        </Typography>
-                    </Box>
-                    <Box sx={{ width: "80%", height: "2px", backgroundColor: "#fff", opacity: 0.5 }} />
-                    <Typography
-                        className="!m-0 relative z-[1] mq450:text-[22px] text-center"
+                        className="!m-0 relative text-center"
                         variant="inherit"
                         variantMapping={{ inherit: "h3" }}
-                        sx={{ fontWeight: "700", fontSize: "28px" }}
+                        sx={{ fontWeight: "700", letterSpacing: "0.3px", fontSize: "32px", color: color }}
                     >
-                        {price} рублей
+                        {title}
                     </Typography>
-                    <Button
-                        onClick={handleOpenDialog}
-                        variant="contained"
-                        className="z-[1]"
-                        sx={{
-                            backgroundColor: "#fcc979",
-                            color: "#000",
-                            fontWeight: "700",
-                            fontSize: "18px",
-                            padding: "12px 32px",
-                            borderRadius: "20px",
-                            textTransform: "none",
-                            "&:hover": {
-                                backgroundColor: "#fbb860"
-                            }
-                        }}
+                    <Typography
+                        className="!m-0 relative"
+                        variant="inherit"
+                        variantMapping={{ inherit: "p" }}
+                        sx={{ fontWeight: "600", letterSpacing: "0.3px", fontSize: "28px", color: "#000" }}
                     >
-                        Оформить тариф
-                    </Button>
-                    {paymentLoading && (
-                        <div
-                            className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-[1px]"
-                            role="dialog"
-                            aria-modal="true"
-                        >
-                            <div className="flex flex-col items-center gap-4 rounded-xl bg-white p-6 shadow-xl">
-                                <div className="h-10 w-10 rounded-full border-4 border-neutral-200 border-t-neutral-600" />
-                                <div className="text-base font-medium text-neutral-800">
-                                    Создание платежа
-                                </div>
+                        {price} ₽
+                    </Typography>
+                </Box>
+
+                <Box className="w-full flex flex-col items-start gap-3">
+                    {features.map((feature, index) => (
+                        <Box key={index} className="flex items-start gap-2 w-full">
+                            <Typography
+                                className="!m-0 relative"
+                                variant="inherit"
+                                variantMapping={{ inherit: "span" }}
+                                sx={{ fontWeight: "700", letterSpacing: "0.3px", fontSize: "20px", color: color, minWidth: "12px" }}
+                            >
+                                •
+                            </Typography>
+                            <Typography
+                                className="!m-0 relative flex-1 text-left"
+                                variant="inherit"
+                                variantMapping={{ inherit: "p" }}
+                                sx={{ fontWeight: "400", letterSpacing: "0.3px", fontSize: "19px", color: "#000", lineHeight: "1.5" }}
+                            >
+                                {feature}
+                            </Typography>
+                        </Box>
+                    ))}
+                </Box>
+            </Box>
+
+            <Box className="w-full flex flex-col items-center gap-4 mt-auto">
+                <Typography
+                    className="!m-0 relative text-center"
+                    variant="inherit"
+                    variantMapping={{ inherit: "p" }}
+                    sx={{ fontWeight: "600", letterSpacing: "0.3px", fontSize: "24px", color: "#000" }}
+                >
+                    Всего откликов: {totalResponses}
+                </Typography>
+                <Button
+                    onClick={handleOpenDialog}
+                    variant="contained"
+                    className="z-[1]"
+                    sx={{
+                        backgroundColor: "#fcc979",
+                        color: "#000",
+                        fontWeight: "700",
+                        fontSize: "22px",
+                        padding: "16px 48px",
+                        borderRadius: "20px",
+                        textTransform: "none",
+                        "&:hover": {
+                            backgroundColor: "#fbb860"
+                        }
+                    }}
+                >
+                    Оформить тариф
+                </Button>
+                {paymentLoading && (
+                    <div
+                        className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-[1px]"
+                        role="dialog"
+                        aria-modal="true"
+                    >
+                        <div className="flex flex-col items-center gap-4 rounded-xl bg-white p-6 shadow-xl">
+                            <div className="h-10 w-10 rounded-full border-4 border-neutral-200 border-t-neutral-600" />
+                            <div className="text-base font-medium text-neutral-800">
+                                Создание платежа
                             </div>
                         </div>
-                    )}
-                </Box>
+                    </div>
+                )}
             </Box>
 
             <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>

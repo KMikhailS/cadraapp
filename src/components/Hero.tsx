@@ -23,7 +23,7 @@ const Hero: FunctionComponent<FrameComponent11Type> = ({className = "",}) => {
     return (
         <section
             id="home"
-            className={`self-stretch flex items-start justify-center !pt-0 !pb-[146px] !pl-0 !pr-0 box-border max-w-full mq750:!pb-[62px] mq750:box-border mq1225:!pb-[95px] mq1225:box-border ${className}`}
+            className={`self-stretch flex items-start justify-center !pt-0 !pb-[60px] !pl-0 !pr-0 box-border max-w-full mq750:!pb-[40px] mq750:box-border mq1225:!pb-[50px] mq1225:box-border ${className}`}
         >
             <Box className="w-[1382px] flex items-start gap-[21px] max-w-full mq1225:flex-wrap">
                 <section className="w-[589px] flex flex-col items-start !pt-[93px] !pb-0 !pl-0 !pr-0 box-border max-w-full text-left text-[64px] text-[#000] font-[Raleway] mq750:!pt-[60px] mq750:box-border mq750:min-w-full mq1225:flex-1">

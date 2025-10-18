@@ -14,7 +14,7 @@ const Tariffs: FunctionComponent<FrameComponentType> = ({
             id="tariffs"
             className={`self-stretch h-[1164px] flex items-start justify-center !pt-0 !pb-[234px] !pl-0 !pr-0 box-border max-w-full mq750:!pb-[99px] mq750:box-border mq1225:!pb-[152px] mq1225:box-border ${className}`}
         >
-            <Box className="w-full max-w-[1440px] bg-[#fff] flex flex-col items-center !pt-[79px] !pb-[82px] !pl-24 !pr-24 box-border gap-[93px] mq750:!pl-12 mq750:!pr-12 mq450:!pl-5 mq450:!pr-5 mq450:!pt-[33px] mq450:!pb-[34px] mq450:gap-[46px] mq1050:!pt-[51px] mq1050:!pb-[53px]">
+            <Box className="w-full max-w-[1440px] flex flex-col items-center !pt-[79px] !pb-[82px] !pl-24 !pr-24 box-border gap-[93px] mq750:!pl-12 mq750:!pr-12 mq450:!pl-5 mq450:!pr-5 mq450:!pt-[33px] mq450:!pb-[34px] mq450:gap-[46px] mq1050:!pt-[51px] mq1050:!pb-[53px]">
                 <Typography
                     className="!m-0 relative flex items-center justify-center text-center z-[1] mq750:text-[51px] mq450:text-[38px]"
                     variant="inherit"
