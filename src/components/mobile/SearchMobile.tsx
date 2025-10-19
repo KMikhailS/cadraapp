@@ -4,6 +4,7 @@ import { useNavigate } from "react-router";
 import HamburgerMenu from "./HamburgerMenu";
 import ResumeCardMobile from "./ResumeCardMobile";
 import ResumeResponseMobile from "./ResumeResponseMobile";
+import ResumeSettingsMobile from "./ResumeSettingsMobile";
 import type { UserInfo, Resume } from "../../types/auth.types";
 import {useApi} from "../../hooks/useApi.ts";
 import {LoadingSpinner} from "../LoadingSpinner.tsx";
@@ -17,6 +18,7 @@ export type SearchType = {
 const SearchMobile: FunctionComponent<SearchType> = ({ className = ""}) => {
     const navigate = useNavigate();
     const [selectedResume, setSelectedResume] = useState<Resume | null>(null);
+    const [viewMode, setViewMode] = useState<'list' | 'responses' | 'settings'>('list');
     const { data: userInfo, loading, error } = useApi<UserInfo>('/me');
 
     if (loading) {
@@ -76,13 +78,28 @@ const SearchMobile: FunctionComponent<SearchType> = ({ className = ""}) => {
     //     ]
     // };
 
-    // Если выбрано резюме, показываем ResumeResponseMobile
-    if (selectedResume) {
+    // Если выбрано резюме, показываем соответствующий компонент
+    if (selectedResume && viewMode === 'responses') {
         return (
             <ResumeResponseMobile
                 resume={selectedResume}
                 selectedTariff={userInfo?.selectedTariff ?? null}
-                onBack={() => setSelectedResume(null)}
+                onBack={() => {
+                    setSelectedResume(null);
+                    setViewMode('list');
+                }}
+            />
+        );
+    }
+
+    if (selectedResume && viewMode === 'settings') {
+        return (
+            <ResumeSettingsMobile
+                resume={selectedResume}
+                onBack={() => {
+                    setSelectedResume(null);
+                    setViewMode('list');
+                }}
             />
         );
     }
@@ -127,9 +144,14 @@ const SearchMobile: FunctionComponent<SearchType> = ({ className = ""}) => {
                             <ResumeCardMobile
                                 key={resume.id}
                                 resume={resume}
-                                selectedTariff={userInfo?.selectedTariff ?? null}
+                                // selectedTariff={userInfo?.selectedTariff ?? null}
+                                onResponses={() => {
+                                    setSelectedResume(resume);
+                                    setViewMode('responses');
+                                }}
                                 onConfigure={() => {
                                     setSelectedResume(resume);
+                                    setViewMode('settings');
                                 }}
                             />
                         ))

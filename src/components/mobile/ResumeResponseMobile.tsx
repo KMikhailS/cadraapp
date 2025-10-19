@@ -26,17 +26,20 @@ const ResumeResponseMobile: FunctionComponent<ResumeResponseMobileProps> = ({
     const [currentApplying, setCurrentApplying] = useState(0);
     const [errorMessage, setErrorMessage] = useState('');
     const [appliedVacancies, setAppliedVacancies] = useState(0);
+    const [isLoadingVacancies, setIsLoadingVacancies] = useState(false);
 
     useEffect(() => {
         const fetchVacanciesToApply = async () => {
-            console.log('Количество vacanciesToApply ' + resume.vacanciesToApply);
             if (resume.vacanciesToApply === null || resume.vacanciesToApply === undefined) {
+                setIsLoadingVacancies(true);
                 try {
                     const response = await api.get(`/me/${resume.id}`);
                     const { vacanciesToApply } = response.data;
                     setResume(prev => ({ ...prev, vacanciesToApply }));
                 } catch (error) {
                     console.error('Ошибка при получении данных резюме:', error);
+                } finally {
+                    setIsLoadingVacancies(false);
                 }
             }
         };
@@ -48,8 +51,11 @@ const ResumeResponseMobile: FunctionComponent<ResumeResponseMobileProps> = ({
         ? selectedTariff.spentResponses >= selectedTariff.maxResponses
         : true;
 
+    const availableResponses = selectedTariff?.availableVacanciesForToday ?? 0;
+    const isButtonDisabled = availableResponses === 0 || isApplying || isLimitReached || resume.vacanciesToApply === 0;
+
     const handleApply = async () => {
-        if (resume.vacanciesToApply === 0 || isApplying || isLimitReached) return;
+        if (isButtonDisabled) return;
 
         setIsApplying(true);
         setShowDialog(true);
@@ -214,7 +220,7 @@ const ResumeResponseMobile: FunctionComponent<ResumeResponseMobileProps> = ({
                                 variantMapping={{ inherit: "p" }}
                                 sx={{ fontFamily: "Raleway", fontWeight: "700", fontSize: "24px", margin: 0 }}
                             >
-                                {resume.vacanciesToApply}
+                                {isLoadingVacancies ? 'Получение вакансий...' : resume.vacanciesToApply}
                             </Typography>
                         </Box>
 
@@ -241,11 +247,15 @@ const ResumeResponseMobile: FunctionComponent<ResumeResponseMobileProps> = ({
 
                 <Box className="w-full px-4 mb-3">
                     <Box
-                        className="bg-[#a3e635] rounded-[20px] p-4 flex items-center justify-center cursor-pointer"
+                        className={`rounded-[20px] p-4 flex items-center justify-center ${
+                            isButtonDisabled
+                                ? 'bg-gray-300 cursor-not-allowed'
+                                : 'bg-[#a3e635] cursor-pointer'
+                        }`}
                         onClick={handleApply}
                     >
                         <Typography
-                            className="text-black"
+                            className={isButtonDisabled ? "text-gray-500" : "text-black"}
                             variant="inherit"
                             variantMapping={{ inherit: "span" }}
                             sx={{ fontFamily: "Raleway", fontWeight: "600", fontSize: "20px", margin: 0 }}
