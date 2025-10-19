@@ -152,7 +152,7 @@ const ResumeCardMobile: FunctionComponent<ResumeCardMobileProps> = ({
                             opacity: resume.vacanciesToApply === 0 || isApplying || isLimitReached ? 0.6 : 1,
                         }}
                     >
-                        {isApplying ? 'Отправка...' : 'Откликнуться'}
+                        {isApplying ? 'Отправка...' : 'Отклики'}
                     </Button>
 
                     <Button

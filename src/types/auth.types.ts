@@ -48,7 +48,7 @@ export interface UserInfo {
 export interface Resume {
     id: string;
     title: string;
-    vacanciesToApply: number;
+    vacanciesToApply: number | null | undefined;
 }
 
 export interface SelectedTariff {
