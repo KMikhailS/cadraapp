@@ -6,6 +6,7 @@ import {OAuthCallback} from './components/OAuthCallback';
 import {Search} from "./components/Search.tsx";
 import {Statistics} from "./components/Statistics.tsx";
 import {Layout} from "./components/Layout.tsx";
+import {LayoutMobile} from "./components/mobile/LayoutMobile.tsx";
 import {Profile} from "./components/Profile.tsx";
 import CadraGeneralPage from "./components/CadraGeneralPage.tsx";
 import MobileGeneralPage from "./components/mobile/MobileGeneralPage.tsx";
@@ -24,52 +25,49 @@ const AppContent: React.FC = () => {
             <Route
                 path="/search"
                 element={
-                    <div>
-                        {isMobile ? <SearchMobile/> : <Search/>}
-                    </div>
-                    // <ProtectedRoute>
-                    //     {isMobile ? (
-                    //         <SearchMobile/>
-                    //     ) : (
-                    //         <Layout>
-                    //             <Search/>
-                    //         </Layout>
-                    //     )}
-                    // </ProtectedRoute>
+                    <ProtectedRoute>
+                        {isMobile ? (
+                            <LayoutMobile>
+                                <SearchMobile/>
+                            </LayoutMobile>
+                        ) : (
+                            <Layout>
+                                <Search/>
+                            </Layout>
+                        )}
+                    </ProtectedRoute>
                 }
             />
             <Route
                 path="/statistics"
                 element={
-                    <div>
-                        {isMobile ? <StatisticMobile/> : <Statistics/>}
-                    </div>
-                    // <ProtectedRoute>
-                    //     {isMobile ? (
-                    //         <StatisticMobile/>
-                    //     ) : (
-                    //         <Layout>
-                    //             <Statistics/>
-                    //         </Layout>
-                    //     )}
-                    // </ProtectedRoute>
+                    <ProtectedRoute>
+                        {isMobile ? (
+                            <LayoutMobile>
+                                <StatisticMobile/>
+                            </LayoutMobile>
+                        ) : (
+                            <Layout>
+                                <Statistics/>
+                            </Layout>
+                        )}
+                    </ProtectedRoute>
                 }
             />
             <Route
                 path="/profile"
                 element={
-                    <div>
-                        {isMobile ? <ProfileMobile/> : <Profile/>}
-                    </div>
-                    // <ProtectedRoute>
-                    //     {isMobile ? (
-                    //         <ProfileMobile/>
-                    //     ) : (
-                    //         <Layout>
-                    //             <Profile/>
-                    //         </Layout>
-                    //     )}
-                    // </ProtectedRoute>
+                    <ProtectedRoute>
+                        {isMobile ? (
+                            <LayoutMobile>
+                                <ProfileMobile/>
+                            </LayoutMobile>
+                        ) : (
+                            <Layout>
+                                <Profile/>
+                            </Layout>
+                        )}
+                    </ProtectedRoute>
                 }
             />
             <Route
@@ -88,18 +86,17 @@ const AppContent: React.FC = () => {
             <Route
                 path="/subscription"
                 element={
-                    <div>
-                        {isMobile ? <TarifsDashboardMobile/> : <Tariffs/>}
-                    </div>
-                    // <ProtectedRoute>
-                    //     {isMobile ? (
-                    //         <TarifsDashboardMobile/>
-                    //     ) : (
-                    //         <Layout>
-                    //             <Tariffs/>
-                    //         </Layout>
-                    //     )}
-                    // </ProtectedRoute>
+                    <ProtectedRoute>
+                        {isMobile ? (
+                            <LayoutMobile>
+                                <TarifsDashboardMobile/>
+                            </LayoutMobile>
+                        ) : (
+                            <Layout>
+                                <Tariffs/>
+                            </Layout>
+                        )}
+                    </ProtectedRoute>
                 }
             />
             <Route path="/oauth-callback" element={<OAuthCallback/>}/>

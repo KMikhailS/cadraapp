@@ -2,14 +2,57 @@ import type {FunctionComponent} from "react";
 import { Typography, Box } from "@mui/material";
 import HamburgerMenu from "./HamburgerMenu";
 import TariffComponentMobile from "./TariffComponentMobile";
+import { useEffect } from "react";
+import { useSearchParams } from 'react-router';
+import { AuthService } from '../../services/auth.service';
+import type { UserInfo } from '../../types/auth.types';
 
 export type TarifsDashboardMobileType = {
     className?: string;
+    userInfo?: UserInfo;
 };
 
 const TarifsDashboardMobile: FunctionComponent<TarifsDashboardMobileType> = ({
     className = "",
+    userInfo,
 }) => {
+    const [searchParams, setSearchParams] = useSearchParams();
+
+    // Обработка токенов после возврата с оплаты
+    useEffect(() => {
+        const handlePaymentCallback = async () => {
+            const accessToken = searchParams.get('accessToken');
+            const refreshToken = searchParams.get('refreshToken');
+            const error = searchParams.get('error');
+
+            if (error) {
+                console.error('Payment callback error:', error);
+                // TODO: Показать уведомление пользователю об ошибке
+                // Очищаем параметры из URL
+                setSearchParams({});
+                return;
+            }
+
+            if (accessToken && refreshToken) {
+                console.log('Processing payment callback, setting tokens...');
+
+                // Сохраняем токены
+                AuthService.setTokens({
+                    accessToken,
+                    refreshToken
+                });
+
+                // Очищаем параметры из URL для безопасности
+                setSearchParams({});
+
+                // Перезагружаем страницу для обновления состояния авторизации
+                window.location.reload();
+            }
+        };
+
+        handlePaymentCallback();
+    }, [searchParams, setSearchParams]);
+
     return (
         <Box
             className={`w-full bg-[#fff] max-w-full overflow-hidden flex flex-col items-center !pt-[88px] !pb-[312px] box-border gap-6 leading-[normal] tracking-[normal] text-center text-xl text-[#53b7a9] font-['Nunito_Sans'] ${className}`}
@@ -34,6 +77,7 @@ const TarifsDashboardMobile: FunctionComponent<TarifsDashboardMobileType> = ({
                     price={750}
                     color="#004dff"
                     totalResponses={200}
+                    userInfo={userInfo}
                     features={[
                         "50 откликов в день",
                         "подбор вакансий под резюме",
@@ -46,6 +90,7 @@ const TarifsDashboardMobile: FunctionComponent<TarifsDashboardMobileType> = ({
                     price={1550}
                     color="#53b7a9"
                     totalResponses={500}
+                    userInfo={userInfo}
                     features={[
                         "100 откликов в день",
                         "подбор вакансий под резюме",
@@ -59,6 +104,7 @@ const TarifsDashboardMobile: FunctionComponent<TarifsDashboardMobileType> = ({
                     price={2900}
                     color="#000"
                     totalResponses={1500}
+                    userInfo={userInfo}
                     features={[
                         "200 откликов в день",
                         "подбор вакансий под резюме",

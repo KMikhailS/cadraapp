@@ -8,9 +8,6 @@ import ResumeSettingsMobile from "./ResumeSettingsMobile";
 import OnboardingTooltip from "./OnboardingTooltip";
 import OnboardingOverlay from "./OnboardingOverlay";
 import type { UserInfo, Resume } from "../../types/auth.types";
-import {useApi} from "../../hooks/useApi.ts";
-import {LoadingSpinner} from "../LoadingSpinner.tsx";
-import {Button} from "../ui/button.tsx";
 import api from "../../services/api";
 
 export type SearchType = {
@@ -18,11 +15,10 @@ export type SearchType = {
     userInfo?: UserInfo;
 };
 
-const SearchMobile: FunctionComponent<SearchType> = ({ className = ""}) => {
+const SearchMobile: FunctionComponent<SearchType> = ({ className = "", userInfo }) => {
     const navigate = useNavigate();
     const [selectedResume, setSelectedResume] = useState<Resume | null>(null);
     const [viewMode, setViewMode] = useState<'list' | 'responses' | 'settings'>('list');
-    const { data: userInfo, loading, error } = useApi<UserInfo>('/me');
 
     // Заглушка для userInfo
     // const userInfo: UserInfo = {
@@ -194,29 +190,6 @@ const SearchMobile: FunctionComponent<SearchType> = ({ className = ""}) => {
         }
     };
 
-    if (loading) {
-        return (
-            <div className="min-h-screen flex items-center justify-center bg-gray-50">
-                <div className="text-center">
-                    <LoadingSpinner size="lg" />
-                    <p className="mt-4 text-gray-600">Загрузка профиля...</p>
-                </div>
-            </div>
-        );
-    }
-    if (error) {
-        return (
-            <div className="min-h-screen flex items-center justify-center bg-gray-50">
-                <div className="text-center">
-                    <p className="text-red-600 mb-4">Ошибка загрузки профиля: {error}</p>
-                    <Button onClick={() => window.location.reload()}>
-                        Повторить попытку
-                    </Button>
-                </div>
-            </div>
-        );
-    }
-
     // Если выбрано резюме, показываем соответствующий компонент
     if (selectedResume && viewMode === 'responses') {
         return (
@@ -258,7 +231,7 @@ const SearchMobile: FunctionComponent<SearchType> = ({ className = ""}) => {
                             className="text-black"
                             variant="inherit"
                             variantMapping={{ inherit: "h1" }}
-                            sx={{ fontFamily: "Raleway", fontWeight: "700", fontSize: "26px", margin: 0 }}
+                            sx={{ fontFamily: "Raleway", fontWeight: "700", fontSize: "22px", margin: 0 }}
                         >
                             Мои Резюме
                         </Typography>

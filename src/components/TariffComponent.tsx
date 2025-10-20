@@ -1,6 +1,6 @@
 import {type FunctionComponent, useState} from "react";
 import api from "../services/api.ts";
-import type {PaymentResponse} from "../types/auth.types.ts";
+import type {PaymentResponse, UserInfo} from "../types/auth.types.ts";
 import {Box, Button, Typography, TextField} from "@mui/material";
 import {
     Dialog,
@@ -16,6 +16,7 @@ type TariffComponentProps = {
     features: string[];
     totalResponses: number;
     description?: string;
+    userInfo?: UserInfo;
 };
 
 const TariffComponent: FunctionComponent<TariffComponentProps> = ({
@@ -24,6 +25,7 @@ const TariffComponent: FunctionComponent<TariffComponentProps> = ({
                                                                       color,
                                                                       features,
                                                                       totalResponses,
+                                                                      userInfo,
                                                                   }) => {
     const [paymentLoading, setPaymentLoading] = useState(false);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -36,9 +38,15 @@ const TariffComponent: FunctionComponent<TariffComponentProps> = ({
     };
 
     const handleOpenDialog = () => {
-        setIsDialogOpen(true);
-        setEmail("");
-        setEmailError("");
+        // Если есть email в userInfo, сразу создаем платеж
+        if (userInfo?.email) {
+            handlePaymentSubmit();
+        } else {
+            // Иначе открываем диалог для ввода email
+            setIsDialogOpen(true);
+            setEmail("");
+            setEmailError("");
+        }
     };
 
     const handleCloseDialog = () => {
@@ -48,12 +56,15 @@ const TariffComponent: FunctionComponent<TariffComponentProps> = ({
     };
 
     const handlePaymentSubmit = async () => {
-        if (!email.trim()) {
+        // Используем email из userInfo или из поля ввода
+        const emailToUse = userInfo?.email || email;
+
+        if (!emailToUse.trim()) {
             setEmailError("Введите email адрес");
             return;
         }
 
-        if (!validateEmail(email)) {
+        if (!validateEmail(emailToUse)) {
             setEmailError("Введите корректный email адрес");
             return;
         }
@@ -64,11 +75,9 @@ const TariffComponent: FunctionComponent<TariffComponentProps> = ({
 
             const response = await api.post<PaymentResponse>('/payments/create', {
                 tariffName: title,
-                email: email
+                email: emailToUse
             });
 
-            console.log("payment data " + response.data)
-            console.log("payment data " + response.data.confirmation)
             if (response.data.confirmation?.confirmation_url) {
                 console.log("payment url " + response.data.confirmation?.confirmation_url)
                 window.location.href = response.data.confirmation.confirmation_url;

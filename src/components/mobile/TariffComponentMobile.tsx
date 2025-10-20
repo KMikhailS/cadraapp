@@ -1,7 +1,7 @@
 import {type FunctionComponent, useState} from "react";
 import { Typography, Box, Button, TextField } from "@mui/material";
 import api from "../../services/api.ts";
-import type {PaymentResponse} from "../../types/auth.types.ts";
+import type {PaymentResponse, UserInfo} from "../../types/auth.types.ts";
 import {
     Dialog,
     DialogContent,
@@ -15,6 +15,7 @@ type TariffComponentProps = {
     color: string;
     features: string[];
     totalResponses?: number;
+    userInfo?: UserInfo;
 }
 
 const TariffComponentMobile: FunctionComponent<TariffComponentProps> = ({
@@ -22,7 +23,8 @@ const TariffComponentMobile: FunctionComponent<TariffComponentProps> = ({
     price,
     color,
     features,
-    totalResponses
+    totalResponses,
+    userInfo
 }) => {
     const [paymentLoading, setPaymentLoading] = useState(false);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -35,9 +37,15 @@ const TariffComponentMobile: FunctionComponent<TariffComponentProps> = ({
     };
 
     const handleOpenDialog = () => {
-        setIsDialogOpen(true);
-        setEmail("");
-        setEmailError("");
+        // Если есть email в userInfo, сразу создаем платеж
+        if (userInfo?.email) {
+            handlePaymentSubmit();
+        } else {
+            // Иначе открываем диалог для ввода email
+            setIsDialogOpen(true);
+            setEmail("");
+            setEmailError("");
+        }
     };
 
     const handleCloseDialog = () => {
@@ -47,12 +55,15 @@ const TariffComponentMobile: FunctionComponent<TariffComponentProps> = ({
     };
 
     const handlePaymentSubmit = async () => {
-        if (!email.trim()) {
+        // Используем email из userInfo или из поля ввода
+        const emailToUse = userInfo?.email || email;
+
+        if (!emailToUse.trim()) {
             setEmailError("Введите email адрес");
             return;
         }
 
-        if (!validateEmail(email)) {
+        if (!validateEmail(emailToUse)) {
             setEmailError("Введите корректный email адрес");
             return;
         }
@@ -63,11 +74,9 @@ const TariffComponentMobile: FunctionComponent<TariffComponentProps> = ({
 
             const response = await api.post<PaymentResponse>('/payments/create', {
                 tariffName: title,
-                email: email
+                email: emailToUse
             });
 
-            console.log("payment data " + response.data)
-            console.log("payment data " + response.data.confirmation)
             if (response.data.confirmation?.confirmation_url) {
                 console.log("payment url " + response.data.confirmation?.confirmation_url)
                 window.location.href = response.data.confirmation.confirmation_url;

@@ -1,14 +1,56 @@
-import {type FunctionComponent} from "react";
+import {type FunctionComponent, useEffect} from "react";
 import { Box, Typography } from "@mui/material";
 import TariffComponent from "./TariffComponent.tsx";
+import { useSearchParams } from 'react-router';
+import { AuthService } from '../services/auth.service';
+import type { UserInfo } from '../types/auth.types';
 
 export type FrameComponentType = {
     className?: string;
+    userInfo?: UserInfo;
 };
 
 const Tariffs: FunctionComponent<FrameComponentType> = ({
     className = "",
+    userInfo,
 }) => {
+    const [searchParams, setSearchParams] = useSearchParams();
+
+    // Обработка токенов после возврата с оплаты
+    useEffect(() => {
+        const handlePaymentCallback = async () => {
+            const accessToken = searchParams.get('accessToken');
+            const refreshToken = searchParams.get('refreshToken');
+            const error = searchParams.get('error');
+
+            if (error) {
+                console.error('Payment callback error:', error);
+                // TODO: Показать уведомление пользователю об ошибке
+                // Очищаем параметры из URL
+                setSearchParams({});
+                return;
+            }
+
+            if (accessToken && refreshToken) {
+                console.log('Processing payment callback, setting tokens...');
+
+                // Сохраняем токены
+                AuthService.setTokens({
+                    accessToken,
+                    refreshToken
+                });
+
+                // Очищаем параметры из URL для безопасности
+                setSearchParams({});
+
+                // Перезагружаем страницу для обновления состояния авторизации
+                window.location.reload();
+            }
+        };
+
+        handlePaymentCallback();
+    }, [searchParams, setSearchParams]);
+
     return (
         <main
             id="tariffs"
@@ -30,6 +72,7 @@ const Tariffs: FunctionComponent<FrameComponentType> = ({
                         price={750}
                         color="#34c759"
                         totalResponses={200}
+                        userInfo={userInfo}
                         features={[
                             "50 откликов в день",
                             "подбор вакансий под резюме",
@@ -42,6 +85,7 @@ const Tariffs: FunctionComponent<FrameComponentType> = ({
                         price={1550}
                         color="#0088ff"
                         totalResponses={500}
+                        userInfo={userInfo}
                         features={[
                             "100 откликов в день",
                             "подбор вакансий под резюме",
@@ -55,6 +99,7 @@ const Tariffs: FunctionComponent<FrameComponentType> = ({
                         price={2900}
                         color="#000"
                         totalResponses={1500}
+                        userInfo={userInfo}
                         features={[
                             "200 откликов в день",
                             "подбор вакансий под резюме",
