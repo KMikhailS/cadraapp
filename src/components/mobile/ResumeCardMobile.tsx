@@ -1,6 +1,11 @@
-import type { FunctionComponent } from "react";
+import { forwardRef, useRef, useImperativeHandle } from "react";
 import { Button, Typography, Box } from "@mui/material";
 import type { Resume } from "../../types/auth.types";
+
+export interface ResumeCardMobileRef {
+    configButtonRef: React.RefObject<HTMLButtonElement | null>;
+    responseButtonRef: React.RefObject<HTMLButtonElement | null>;
+}
 
 export type ResumeCardMobileProps = {
     resume: Resume;
@@ -9,12 +14,19 @@ export type ResumeCardMobileProps = {
     onResponses?: () => void;
 };
 
-const ResumeCardMobile: FunctionComponent<ResumeCardMobileProps> = ({
+const ResumeCardMobile = forwardRef<ResumeCardMobileRef, ResumeCardMobileProps>(({
     resume,
     // selectedTariff,
     onConfigure,
     onResponses
-}) => {
+}, ref) => {
+    const configButtonRef = useRef<HTMLButtonElement>(null);
+    const responseButtonRef = useRef<HTMLButtonElement>(null);
+
+    useImperativeHandle(ref, () => ({
+        configButtonRef,
+        responseButtonRef,
+    }));
     return (
         <>
             <Box className="w-full max-w-full box-border bg-white rounded-[20px] p-4 flex flex-col">
@@ -29,6 +41,7 @@ const ResumeCardMobile: FunctionComponent<ResumeCardMobileProps> = ({
 
                 <Box className="flex gap-2 mb-2 w-full">
                     <Button
+                        ref={responseButtonRef}
                         className="flex-1 h-11 min-w-0"
                         disableElevation
                         variant="contained"
@@ -52,6 +65,7 @@ const ResumeCardMobile: FunctionComponent<ResumeCardMobileProps> = ({
                     </Button>
 
                     <Button
+                        ref={configButtonRef}
                         className="flex-1 h-11 min-w-0"
                         disableElevation
                         variant="contained"
@@ -78,6 +92,8 @@ const ResumeCardMobile: FunctionComponent<ResumeCardMobileProps> = ({
             </Box>
         </>
     );
-};
+});
+
+ResumeCardMobile.displayName = 'ResumeCardMobile';
 
 export default ResumeCardMobile;

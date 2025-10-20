@@ -71,7 +71,7 @@ const TariffComponent: FunctionComponent<TariffComponentProps> = ({
             console.log("payment data " + response.data.confirmation)
             if (response.data.confirmation?.confirmation_url) {
                 console.log("payment url " + response.data.confirmation?.confirmation_url)
-                window.open(response.data.confirmation.confirmation_url, '_blank');
+                window.location.href = response.data.confirmation.confirmation_url;
             }
         } catch (error) {
             console.error('Failed to create payment:', error);

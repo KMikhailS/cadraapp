@@ -43,6 +43,7 @@ export interface UserInfo {
     middleName: string;
     selectedTariff: SelectedTariff | null;
     resumes: Resume[];
+    showOnboarding: boolean | null
 }
 
 export interface Resume {
