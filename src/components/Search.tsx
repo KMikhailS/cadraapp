@@ -9,8 +9,9 @@ interface SearchProps {
 export const Search = ({ userInfo }: SearchProps): JSX.Element => {
 
     return (
-        <div className="p-6">
-            <div className="w-full mb-6 space-y-4">
+        <div className="py-6">
+            <h1 className="text-2xl mb-6 ml-[30px]" style={{ fontFamily: 'Raleway', fontWeight: 500, fontSize: 'calc(1.5rem + 4px)' }}>Мои резюме</h1>
+            <div className="w-full mb-6 space-y-4 px-6">
                 {userInfo?.resumes?.map((resume) => (
                     <ResumeCard
                         key={resume.id}

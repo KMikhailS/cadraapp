@@ -115,31 +115,22 @@ export const ResumeCard = ({ resume, selectedTariff }: ResumeCardProps): JSX.Ele
 
     return (
         <>
-            <section className="w-full">
-                <Card className="bg-[#eff8ff] border-none rounded-[10px] h-[147px]">
-                    <CardContent className="p-0 h-full relative">
-                        <div className="flex items-center h-full px-5 py-[25px]">
-                            <div className="flex-1 ml-[32px]">
-                                <h3 className="[font-family:'Roboto',Helvetica] font-normal text-black text-4xl tracking-[-0.25px] leading-[48px] break-words">
-                                    {resume.title}
-                                </h3>
+            <section className="w-full mb-5">
+                <Card className="bg-white border-none rounded-[20px] shadow-[0px_10px_60px_rgba(226,236,249,0.5)]">
+                    <CardContent className="p-[30px]">
+                        <div className="flex items-center gap-6">
+                            {/* Icon */}
+                            <div className="w-[84px] h-[84px] rounded-full bg-gradient-to-br from-[#D3FFE7] to-[#EFFFF6] flex items-center justify-center flex-shrink-0">
+                                <svg width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M7 14H35M7 21H35M7 28H21" stroke="#00AC4F" strokeWidth="2.625" strokeLinecap="round"/>
+                                </svg>
                             </div>
 
-                            <div className="flex-shrink-0 ml-auto flex flex-col items-center gap-2">
-                            <Button
-                                    onClick={handleApply}
-                                    disabled={resume.vacanciesToApply === 0 || isApplying || isLimitReached}
-                                    className={`px-18 py-8 rounded-lg text-xl font-medium ${
-                                        resume.vacanciesToApply === 0 || isApplying || isLimitReached
-                                            ? "bg-gray-400 cursor-not-allowed text-gray-600"
-                                            : "bg-[#8e7aff] hover:bg-[#8e7aff]/90 text-white"
-                                    }`}
-                                >
-                                    {isApplying ? 'Отправка...' : 'Откликнуться'}
-                                </Button>
-                                <span className="[font-family:'Roboto',Helvetica] font-normal text-black text-sm">
-                                    Количество вакансий для отклика: {resume.vacanciesToApply}
-                                </span>
+                            {/* Content */}
+                            <div className="flex-1">
+                                <h3 className="text-[32px] font-semibold text-[#333333] leading-none [font-family:'Nunito_Sans',Helvetica]">
+                                    {resume.title}
+                                </h3>
                             </div>
                         </div>
                     </CardContent>

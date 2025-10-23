@@ -20,44 +20,6 @@ const SearchMobile: FunctionComponent<SearchType> = ({ className = "", userInfo 
     const [selectedResume, setSelectedResume] = useState<Resume | null>(null);
     const [viewMode, setViewMode] = useState<'list' | 'responses' | 'settings'>('list');
 
-    // Заглушка для userInfo
-    // const userInfo: UserInfo = {
-    //     id: "12345",
-    //     phone: "+79991234567",
-    //     email: "test.user@example.com",
-    //     firstName: "Иван",
-    //     lastName: "Петров",
-    //     middleName: "Сергеевич",
-    //     showOnboarding: true,
-    //     selectedTariff: {
-    //         isActive: true,
-    //         title: "Профессионал",
-    //         maxResponses: 100,
-    //         spentResponses: 35,
-    //         availableVacanciesForToday: 200
-    //     },
-    //     resumes: [
-    //         {
-    //             id: "resume-1",
-    //             title: "Frontend Developer (React/TypeScript)",
-    //             settings: null,
-    //             vacanciesToApply: 445
-    //         },
-    //         {
-    //             id: "resume-2",
-    //             settings: null,
-    //             title: "Full Stack JavaScript Developer с непреазойденным опытом разработки программ",
-    //             vacanciesToApply: 18
-    //         },
-    //         {
-    //             id: "resume-3",
-    //             settings: null,
-    //             title: "Senior React Developer",
-    //             vacanciesToApply: 12
-    //         }
-    //     ]
-    // };
-
     // Onboarding state
     const [currentOnboardingStep, setCurrentOnboardingStep] = useState<number>(0);
     const [targetRect, setTargetRect] = useState<DOMRect | null>(null);

@@ -35,6 +35,44 @@ export const LayoutMobile = ({ children }: LayoutMobileProps): JSX.Element => {
         );
     }
 
+    // Заглушка для userInfo
+    // const userInfo: UserInfo = {
+    //     id: "12345",
+    //     phone: "+79991234567",
+    //     email: "test.user@example.com",
+    //     firstName: "Иван",
+    //     lastName: "Петров",
+    //     middleName: "Сергеевич",
+    //     showOnboarding: false,
+    //     selectedTariff: {
+    //         isActive: true,
+    //         title: "Профессионал",
+    //         maxResponses: 100,
+    //         spentResponses: 35,
+    //         availableVacanciesForToday: 200
+    //     },
+    //     resumes: [
+    //         {
+    //             id: "resume-1",
+    //             title: "Frontend Developer (React/TypeScript)",
+    //             settings: null,
+    //             vacanciesToApply: 445
+    //         },
+    //         {
+    //             id: "resume-2",
+    //             settings: null,
+    //             title: "Full Stack JavaScript Developer с непреазойденным опытом разработки программ",
+    //             vacanciesToApply: 18
+    //         },
+    //         {
+    //             id: "resume-3",
+    //             settings: null,
+    //             title: "Senior React Developer",
+    //             vacanciesToApply: 12
+    //         }
+    //     ]
+    // };
+
     return (
         <>
             {React.cloneElement(children as React.ReactElement<any>, { userInfo })}

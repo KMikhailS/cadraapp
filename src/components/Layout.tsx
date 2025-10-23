@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import React, {type JSX, type ReactNode} from "react";
 import { useNavigate, useLocation } from "react-router";
-import { LinearProgress } from "@mui/material";
+// import { LinearProgress } from "@mui/material";
 import { Button } from "./ui/button.tsx";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar.tsx";
 import {useApi} from "../hooks/useApi.ts";
@@ -24,36 +24,74 @@ export const Layout = ({ children }: LayoutProps): JSX.Element => {
     const navigate = useNavigate();
     const location = useLocation();
 
-    const { data: userInfo, loading, error } = useApi<UserInfo>('/me');
+    // Заглушка для userInfo
+    const userInfo: UserInfo = {
+        id: "12345",
+        phone: "+79991234567",
+        email: "test.user@example.com",
+        firstName: "Иван",
+        lastName: "Петров",
+        middleName: "Сергеевич",
+        showOnboarding: false,
+        selectedTariff: {
+            isActive: true,
+            title: "Профессионал",
+            maxResponses: 100,
+            spentResponses: 35,
+            availableVacanciesForToday: 200
+        },
+        resumes: [
+            {
+                id: "resume-1",
+                title: "Frontend Developer (React/TypeScript)",
+                settings: null,
+                vacanciesToApply: 445
+            },
+            // {
+            //     id: "resume-2",
+            //     settings: null,
+            //     title: "Full Stack JavaScript Developer с непреазойденным опытом разработки программ, а также опытом межличностного общения с руководством атомных станций",
+            //     vacanciesToApply: 18
+            // },
+            // {
+            //     id: "resume-3",
+            //     settings: null,
+            //     title: "Senior React Developer",
+            //     vacanciesToApply: 12
+            // }
+        ]
+    };
 
-    if (loading) {
-        return (
-            <div className="min-h-screen flex items-center justify-center bg-gray-50">
-                <div className="text-center">
-                    <LoadingSpinner size="lg" />
-                    <p className="mt-4 text-gray-600">Загрузка профиля...</p>
-                </div>
-            </div>
-        );
-    }
-    if (error) {
-        return (
-            <div className="min-h-screen flex items-center justify-center bg-gray-50">
-                <div className="text-center">
-                    <p className="text-red-600 mb-4">Ошибка загрузки профиля: {error}</p>
-                    <Button onClick={() => window.location.reload()}>
-                        Повторить попытку
-                    </Button>
-                </div>
-            </div>
-        );
-    }
+    // const { data: userInfo, loading, error } = useApi<UserInfo>('/me');
+    //
+    // if (loading) {
+    //     return (
+    //         <div className="min-h-screen flex items-center justify-center bg-[#FAFBFF]">
+    //             <div className="text-center">
+    //                 <LoadingSpinner size="lg" />
+    //                 <p className="mt-4 text-gray-600">Загрузка профиля...</p>
+    //             </div>
+    //         </div>
+    //     );
+    // }
+    // if (error) {
+    //     return (
+    //         <div className="min-h-screen flex items-center justify-center bg-[#FAFBFF]">
+    //             <div className="text-center">
+    //                 <p className="text-red-600 mb-4">Ошибка загрузки профиля: {error}</p>
+    //                 <Button onClick={() => window.location.reload()}>
+    //                     Повторить попытку
+    //                 </Button>
+    //             </div>
+    //         </div>
+    //     );
+    // }
 
     const navigationItems = [
-        { icon: SearchIcon, label: "Создать поиск", path: "/search" },
+        { icon: SearchIcon, label: "Мои резюме", path: "/search" },
         { icon: BarChart3Icon, label: "Статистика", path: "/statistics" },
         { icon: UserIcon, label: "Профиль", path: "/profile" },
-        { icon: HelpCircleIcon, label: "FAQ", path: "/faq" },
+        { icon: HelpCircleIcon, label: "Поддержка", path: "/faq" },
         { icon: CreditCardIcon, label: "Подписка", path: "/subscription" },
     ];
 
@@ -65,46 +103,36 @@ export const Layout = ({ children }: LayoutProps): JSX.Element => {
         navigate(item.path);
     };
 
-    // const handleBottomAction = (action: string) => {
-    //     if (action === "logout") {
-    //         AuthService.logout();
-    //     }
-    // };
-
     return (
-        <div className="bg-white min-h-screen w-full">
+        <div className="bg-[#FAFBFF] min-h-screen w-full">
             <div className="flex w-full">
                 {/* Left Sidebar */}
-                <aside className="w-[251px] min-h-screen bg-[#e1eff9] flex flex-col">
+                <aside className="w-[306px] min-h-screen bg-white flex flex-col fixed left-0 top-0 h-screen overflow-y-auto shadow-sm">
                     {/* Logo */}
-                    <div className="px-[60px] py-[17px]">
-                        <h1 className="[font-family:'Nunito_Sans',Helvetica] font-extrabold text-[#7b5cdc] text-[32px] tracking-[0] leading-[normal]">
-                            СADRA
-                        </h1>
+                    <div className="px-10 pt-9 pb-0 mb-16">
+                        <span className="font-[Raleway] text-[26px] font-semibold text-[#004dff]">
+                            CADRA
+                        </span>
                     </div>
 
                     {/* Navigation Items */}
-                    <nav className="flex-1 px-2">
+                    <nav className="flex-1 px-7">
                         {navigationItems.map((item) => {
                             const isActive = location.pathname === item.path;
                             return (
                                 <div
                                     key={item.label}
-                                    className={`h-[52px] flex items-center px-[40px] cursor-pointer rounded-lg ${
+                                    className={`flex items-center gap-3.5 px-3 py-3 mb-4 rounded-lg cursor-pointer ${
                                         isActive
-                                            ? "bg-[#53b7a9]"
-                                            : "hover:bg-black/5"
+                                            ? "bg-[#5932EA] text-white"
+                                            : "text-[#4A4A4A] hover:bg-[#F5F5FF]"
                                     }`}
                                     onClick={() => handleNavigation(item)}
                                 >
-                                    <item.icon className={`w-[19px] h-[19px] mr-[20px] ${isActive ? "text-white" : ""}`} />
-                                    <span
-                                        className={`[font-family:'Nunito_Sans',Helvetica] text-sm tracking-[0.30px] leading-[normal] ${
-                                            isActive
-                                                ? "font-bold text-white"
-                                                : "font-semibold text-[#202224]"
-                                        }`}
-                                    >
+                                    <div className="w-6 h-6 flex items-center justify-center flex-shrink-0">
+                                        <item.icon className="w-6 h-6" strokeWidth={2} />
+                                    </div>
+                                    <span className={`text-sm flex-1 ${isActive ? "font-semibold" : "font-medium"}`} style={{ fontFamily: 'Raleway', fontWeight: 500, fontSize: 'calc(0.875rem + 4px)' }}>
                                         {item.label}
                                     </span>
                                 </div>
@@ -112,63 +140,65 @@ export const Layout = ({ children }: LayoutProps): JSX.Element => {
                         })}
                     </nav>
 
-                    {/* Subscription Status */}
-                    <div className="px-4 py-4">
-                        <div className="text-center mb-2">
-                            <div className="[font-family:'Nunito_Sans',Helvetica] font-bold text-[#53b7a9] text-sm tracking-[0.30px] leading-[normal]">
-                                {userInfo?.selectedTariff?.title ? `${userInfo.selectedTariff.title}` : 'Нет активной подписки'}
+                    {/* Subscription Status Card */}
+                    <div className="px-7 mb-6">
+                        <div className="bg-gradient-to-br from-[#B372BD] to-[#5932EA] rounded-[20px] p-6 text-center">
+                            <div className="text-white text-sm font-semibold mb-4 leading-relaxed">
+                                {userInfo?.selectedTariff?.title ? (
+                                    <>
+                                        <div className="mb-2">{userInfo.selectedTariff.title}</div>
+                                        <div className="text-xs font-normal opacity-90">
+                                            {userInfo.selectedTariff.spentResponses} из {userInfo.selectedTariff.maxResponses} откликов
+                                        </div>
+                                    </>
+                                ) : (
+                                    <>Нет активной подписки</>
+                                )}
                             </div>
-                        </div>
-
-                        {userInfo?.selectedTariff?.title && (
-                            <div className="px-2 mb-4">
-                                <LinearProgress
-                                    variant="determinate"
-                                    value={userInfo.selectedTariff.maxResponses ? (userInfo.selectedTariff.spentResponses / userInfo.selectedTariff.maxResponses) * 100 : 0}
-                                    sx={{
-                                        height: 8,
-                                        borderRadius: 1,
-                                        backgroundColor: '#d9d9d9',
-                                        '& .MuiLinearProgress-bar': {
-                                            backgroundColor: '#7dd3fc'
-                                        }
-                                    }}
-                                />
-                                <div className="text-center mt-2">
-                                    <span className="[font-family:'Nunito_Sans',Helvetica] font-bold text-[#53b7a9] text-sm tracking-[0.30px] leading-[normal]">
-                                        {userInfo.selectedTariff.spentResponses} из {userInfo.selectedTariff.maxResponses}
-                                    </span>
-                                </div>
-                            </div>
-                        )}
-
-                        <Button
-                            className="w-full bg-primaryhover hover:bg-primaryhover/90 text-gray-0210 h-auto py-2"
-                            onClick={() => navigate('/subscription')}
-                        >
-                            <span className="font-body-text-inter-16-medium font-[number:var(--body-text-inter-16-medium-font-weight)] text-[length:var(--body-text-inter-16-medium-font-size)] tracking-[var(--body-text-inter-16-medium-letter-spacing)] leading-[var(--body-text-inter-16-medium-line-height)] [font-style:var(--body-text-inter-16-medium-font-style)]">
+                            <button
+                                className="bg-white text-[#5932EA] px-6 py-2.5 rounded-full text-sm font-semibold hover:shadow-lg"
+                                onClick={() => navigate('/subscription')}
+                            >
                                 Пополнить
-                            </span>
-                        </Button>
+                            </button>
+                        </div>
                     </div>
 
-                    {/*/!* Divider *!/*/}
-                    {/*<img*/}
-                    {/*    className="w-full h-px"*/}
-                    {/*    alt="Divider"*/}
-                    {/*    src="https://c.animaapp.com/mf5ijdp3WEfwsy/img/divider.svg"*/}
-                    {/*/>*/}
+                    {/* User Profile */}
+                    <div className="px-7 pb-9 border-t border-[#F0F0F0]">
+                        <div className="flex items-center gap-3 pt-6 cursor-pointer hover:bg-[#FAFBFF] p-3 rounded-lg">
+                            <Avatar className="w-[42px] h-[42px]">
+                                <AvatarImage
+                                    src="/images/user-icon.png"
+                                    alt="User avatar"
+                                />
+                                <AvatarFallback className="bg-gradient-to-br from-[#667eea] to-[#764ba2] text-white">
+                                    {userInfo ? `${userInfo.firstName[0]}${userInfo.lastName[0]}` : 'РА'}
+                                </AvatarFallback>
+                            </Avatar>
+                            <div className="flex-1">
+                                <div className="text-sm font-semibold text-black [font-family:'Nunito_Sans',Helvetica]">
+                                    {userInfo ? `${userInfo.firstName} ${userInfo.lastName}` : 'Loading...'}
+                                </div>
+                                <div className="text-xs text-[#757575] [font-family:'Nunito_Sans',Helvetica]">
+                                    Пользователь
+                                </div>
+                            </div>
+                        </div>
+                    </div>
 
-                    {/* Bottom Navigation */}
-                    <div>
+                    {/* Bottom Navigation - Logout */}
+                    <div className="px-7 pb-6">
                         {bottomNavigationItems.map((item) => (
                             <div
                                 key={item.label}
-                                className="w-full h-[52px] flex items-center px-[42px] cursor-pointer hover:bg-black/5"
+                                className="flex items-center gap-3.5 px-3 py-3 rounded-lg cursor-pointer text-[#4A4A4A] hover:bg-[#F5F5FF]"
                                 onClick={() => handleNavigation(item)}
                             >
-                                <item.icon className="w-[22px] h-[22px] mr-[25px]" />
-                                <span className="[font-family:'Nunito_Sans',Helvetica] font-semibold text-[#202224] text-sm tracking-[0.30px] leading-[normal]">
+                                <div className="w-6 h-6 flex items-center justify-center flex-shrink-0">
+                                    <item.icon className="w-6 h-6" strokeWidth={2} />
+                                </div>
+                                <span className="text-sm font-medium flex-1" style={{ fontFamily: 'Raleway', fontWeight: 500, fontSize: 'calc(0.875rem + 4px)' }}>
                                     {item.label}
                                 </span>
                             </div>
@@ -177,27 +207,11 @@ export const Layout = ({ children }: LayoutProps): JSX.Element => {
                 </aside>
 
                 {/* Main Content */}
-                <main className="flex-1">
-                    {/* Top Header */}
-                    <header className="h-[86px] bg-[#e1eff9] flex items-center justify-end px-6">
-                        <div className="flex items-center gap-4">
-                            <Avatar className="w-[54px] h-[54px]">
-                                <AvatarImage
-                                    src="/images/user-icon.png"
-                                    alt="User avatar"
-                                />
-                                <AvatarFallback>
-                                    {userInfo ? `${userInfo.firstName[0]}${userInfo.lastName[0]}` : 'РА'}
-                                </AvatarFallback>
-                            </Avatar>
-                            <span className="[font-family:'Nunito_Sans',Helvetica] font-bold text-neutral-700 text-sm tracking-[0] leading-[normal]">
-                                {userInfo ? `${userInfo.firstName} ${userInfo.lastName}` : 'Loading...'}
-                            </span>
-                        </div>
-                    </header>
-
-                    {/* Content Area - This is where the children components will be rendered */}
-                    {React.cloneElement(children as React.ReactElement<any>, { userInfo })}
+                <main className="flex-1 ml-[306px]">
+                    {/* Content Area */}
+                    <div className="px-24">
+                        {React.cloneElement(children as React.ReactElement<any>, { userInfo })}
+                    </div>
                 </main>
             </div>
         </div>
