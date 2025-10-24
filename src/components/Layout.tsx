@@ -11,6 +11,7 @@ import { useNavigate, useLocation } from "react-router";
 // import { LinearProgress } from "@mui/material";
 import { Button } from "./ui/button.tsx";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar.tsx";
+import { Progress } from "./ui/progress.tsx";
 import {useApi} from "../hooks/useApi.ts";
 import type {UserInfo} from "../types/auth.types.ts";
 import {LoadingSpinner} from "./LoadingSpinner.tsx";
@@ -47,18 +48,18 @@ export const Layout = ({ children }: LayoutProps): JSX.Element => {
                 settings: null,
                 vacanciesToApply: 445
             },
-            // {
-            //     id: "resume-2",
-            //     settings: null,
-            //     title: "Full Stack JavaScript Developer с непреазойденным опытом разработки программ, а также опытом межличностного общения с руководством атомных станций",
-            //     vacanciesToApply: 18
-            // },
-            // {
-            //     id: "resume-3",
-            //     settings: null,
-            //     title: "Senior React Developer",
-            //     vacanciesToApply: 12
-            // }
+            {
+                id: "resume-2",
+                settings: null,
+                title: "Full Stack JavaScript Developer с непреазойденным опытом разработки программ, а также опытом межличностного общения с руководством атомных станций",
+                vacanciesToApply: 18
+            },
+            {
+                id: "resume-3",
+                settings: null,
+                title: "Senior React Developer",
+                vacanciesToApply: 12
+            }
         ]
     };
 
@@ -110,7 +111,7 @@ export const Layout = ({ children }: LayoutProps): JSX.Element => {
                 <aside className="w-[306px] min-h-screen bg-white flex flex-col fixed left-0 top-0 h-screen overflow-y-auto shadow-sm">
                     {/* Logo */}
                     <div className="px-10 pt-9 pb-0 mb-16">
-                        <span className="font-[Raleway] text-[26px] font-semibold text-[#004dff]">
+                        <span className="font-[Raleway] text-[26px] font-semibold text-[#4169E1]">
                             CADRA
                         </span>
                     </div>
@@ -124,8 +125,8 @@ export const Layout = ({ children }: LayoutProps): JSX.Element => {
                                     key={item.label}
                                     className={`flex items-center gap-3.5 px-3 py-3 mb-4 rounded-lg cursor-pointer ${
                                         isActive
-                                            ? "bg-[#5932EA] text-white"
-                                            : "text-[#4A4A4A] hover:bg-[#F5F5FF]"
+                                            ? "bg-[#4169E1] text-white"
+                                            : "text-[#4A4A4A] hover:bg-[#E6F0FF]"
                                     }`}
                                     onClick={() => handleNavigation(item)}
                                 >
@@ -142,21 +143,29 @@ export const Layout = ({ children }: LayoutProps): JSX.Element => {
 
                     {/* Subscription Status Card */}
                     <div className="px-7 mb-6">
-                        <div className="bg-gradient-to-br from-[#B372BD] to-[#5932EA] rounded-[20px] p-6 text-center">
-                            <div className="text-white text-sm font-semibold mb-4 leading-relaxed">
+                        <div className="bg-white rounded-[20px] p-6 text-center border-2 border-[#4169E1]">
+                            <div className="text-[#000] font-semibold mb-4 leading-relaxed" style={{ fontFamily: 'Raleway' }}>
                                 {userInfo?.selectedTariff?.title ? (
                                     <>
-                                        <div className="mb-2">{userInfo.selectedTariff.title}</div>
-                                        <div className="text-xs font-normal opacity-90">
+                                        <div className="mb-3 text-[20px]" style={{ fontWeight: 700 }}>{userInfo.selectedTariff.title}</div>
+                                        <div className="mb-3 px-2">
+                                            <Progress
+                                                value={(userInfo.selectedTariff.spentResponses / userInfo.selectedTariff.maxResponses) * 100}
+                                                className="h-2 bg-[#E6F0FF]"
+                                                indicatorClassName="bg-[#4169E1]"
+                                            />
+                                        </div>
+                                        <div className="text-[16px] font-normal" style={{ fontWeight: 400 }}>
                                             {userInfo.selectedTariff.spentResponses} из {userInfo.selectedTariff.maxResponses} откликов
                                         </div>
                                     </>
                                 ) : (
-                                    <>Нет активной подписки</>
+                                    <div className="text-[18px]" style={{ fontWeight: 600 }}>Нет активной подписки</div>
                                 )}
                             </div>
                             <button
-                                className="bg-white text-[#5932EA] px-6 py-2.5 rounded-full text-sm font-semibold hover:shadow-lg"
+                                className="bg-[#fcc979] text-[#000] px-12 py-3.5 rounded-[15px] text-[18px] font-semibold hover:bg-[#fbb860]"
+                                style={{ fontFamily: 'Raleway', fontWeight: 700 }}
                                 onClick={() => navigate('/subscription')}
                             >
                                 Пополнить
@@ -166,13 +175,13 @@ export const Layout = ({ children }: LayoutProps): JSX.Element => {
 
                     {/* User Profile */}
                     <div className="px-7 pb-9 border-t border-[#F0F0F0]">
-                        <div className="flex items-center gap-3 pt-6 cursor-pointer hover:bg-[#FAFBFF] p-3 rounded-lg">
+                        <div className="flex items-center gap-3 pt-6 cursor-pointer hover:bg-[#F0F5FF] p-3 rounded-lg">
                             <Avatar className="w-[42px] h-[42px]">
                                 <AvatarImage
                                     src="/images/user-icon.png"
                                     alt="User avatar"
                                 />
-                                <AvatarFallback className="bg-gradient-to-br from-[#667eea] to-[#764ba2] text-white">
+                                <AvatarFallback className="bg-gradient-to-br from-[#4169E1] to-[#7B68EE] text-white">
                                     {userInfo ? `${userInfo.firstName[0]}${userInfo.lastName[0]}` : 'РА'}
                                 </AvatarFallback>
                             </Avatar>
@@ -192,7 +201,7 @@ export const Layout = ({ children }: LayoutProps): JSX.Element => {
                         {bottomNavigationItems.map((item) => (
                             <div
                                 key={item.label}
-                                className="flex items-center gap-3.5 px-3 py-3 rounded-lg cursor-pointer text-[#4A4A4A] hover:bg-[#F5F5FF]"
+                                className="flex items-center gap-3.5 px-3 py-3 rounded-lg cursor-pointer text-[#4A4A4A] hover:bg-[#E6F0FF]"
                                 onClick={() => handleNavigation(item)}
                             >
                                 <div className="w-6 h-6 flex items-center justify-center flex-shrink-0">
@@ -209,7 +218,7 @@ export const Layout = ({ children }: LayoutProps): JSX.Element => {
                 {/* Main Content */}
                 <main className="flex-1 ml-[306px]">
                     {/* Content Area */}
-                    <div className="px-24">
+                    <div className="px-5">
                         {React.cloneElement(children as React.ReactElement<any>, { userInfo })}
                     </div>
                 </main>
