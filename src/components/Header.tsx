@@ -32,7 +32,7 @@ const Header: FunctionComponent<Navigator1Type> = ({ className = "" }) => {
                         variantMapping={{ inherit: "h2" }}
                         sx={{
                             fontWeight: "700",
-                            fontSize: "50px",
+                            fontSize: "35px",//70
                             color: "#004dff",
                             fontFamily: "Ralphi Sans Test"
                         }}

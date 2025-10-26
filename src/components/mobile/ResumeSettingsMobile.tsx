@@ -50,6 +50,7 @@ const ResumeSettingsMobile: FunctionComponent<ResumeSettingsMobileProps> = ({
     const [experienceId, setExperienceId] = useState<string>(resume.settings?.experience || "");
     const [employmentId, setEmploymentId] = useState<string>(resume.settings?.employment || "");
     const [currencyCode, setCurrencyCode] = useState<string>(resume.settings?.currency || "");
+    const [hasChanges, setHasChanges] = useState(false);
     const [showDialog, setShowDialog] = useState(false);
     const [dialogMessage, setDialogMessage] = useState("");
     const [isError, setIsError] = useState(false);
@@ -63,7 +64,46 @@ const ResumeSettingsMobile: FunctionComponent<ResumeSettingsMobileProps> = ({
         if (textRef.current) {
             textRef.current.value = resume.settings?.text || "";
         }
+        setHasChanges(false);
     }, [resume]);
+
+    // Проверка наличия изменений
+    useEffect(() => {
+        const textValue = textRef.current?.value || "";
+        const initialText = resume.settings?.text || "";
+        const initialSalary = resume.settings?.salary || "";
+        const initialExperience = resume.settings?.experience || "";
+        const initialEmployment = resume.settings?.employment || "";
+        const initialCurrency = resume.settings?.currency || "";
+
+        const changed =
+            textValue !== initialText ||
+            salary !== initialSalary ||
+            experienceId !== initialExperience ||
+            employmentId !== initialEmployment ||
+            currencyCode !== initialCurrency;
+
+        setHasChanges(changed);
+    }, [salary, experienceId, employmentId, currencyCode, resume]);
+
+    const handleTextChange = () => {
+        // Триггер для проверки изменений
+        const textValue = textRef.current?.value || "";
+        const initialText = resume.settings?.text || "";
+        const initialSalary = resume.settings?.salary || "";
+        const initialExperience = resume.settings?.experience || "";
+        const initialEmployment = resume.settings?.employment || "";
+        const initialCurrency = resume.settings?.currency || "";
+
+        const changed =
+            textValue !== initialText ||
+            salary !== initialSalary ||
+            experienceId !== initialExperience ||
+            employmentId !== initialEmployment ||
+            currencyCode !== initialCurrency;
+
+        setHasChanges(changed);
+    };
 
     const handleSalaryChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const value = e.target.value;
@@ -185,6 +225,7 @@ const ResumeSettingsMobile: FunctionComponent<ResumeSettingsMobileProps> = ({
                                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-[#3b82f6] box-border"
                                 style={{ fontFamily: "Raleway", fontSize: "16px" }}
                                 defaultValue={resume.settings?.text || ""}
+                                onChange={handleTextChange}
                             />
                         </Box>
 
@@ -325,7 +366,7 @@ const ResumeSettingsMobile: FunctionComponent<ResumeSettingsMobileProps> = ({
                     <Box className="mx-4">
                         <button
                             onClick={handleSave}
-                            disabled={isSaving}
+                            disabled={!hasChanges || isSaving}
                             className="w-full bg-[#3b82f6] text-white py-3 rounded-lg font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
                             style={{ fontFamily: "Raleway", fontSize: "16px" }}
                         >

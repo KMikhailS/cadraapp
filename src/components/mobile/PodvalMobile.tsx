@@ -1,5 +1,6 @@
 import type {FunctionComponent} from "react";
 import { Box, Typography } from "@mui/material";
+import { useNavigate } from "react-router";
 
 export type FrameComponent7Type = {
     className?: string;
@@ -8,6 +9,8 @@ export type FrameComponent7Type = {
 const PodvalMobile: FunctionComponent<FrameComponent7Type> = ({
                                                                      className = "",
                                                                  }) => {
+    const navigate = useNavigate();
+
     return (
         <footer
             className={`self-stretch h-[477px] flex flex-col items-start !pt-0 !pb-0 !pl-0 !pr-0 box-border max-w-full text-left text-[50px] text-[#004dff] font-['Ralphi_Sans_Test'] ${className}`}
@@ -55,7 +58,10 @@ const PodvalMobile: FunctionComponent<FrameComponent7Type> = ({
                         © 2025 Cadra. All rights reserved
                     </div>
                     <Box className="flex flex-col items-start gap-[17px]">
-                        <div className="relative [text-decoration:underline] z-[1]">
+                        <div
+                            className="relative [text-decoration:underline] z-[1] cursor-pointer"
+                            onClick={() => navigate("/info/oferta")}
+                        >
                             Оферта на оказание услуг
                         </div>
                         <div className="relative [text-decoration:underline] z-[1]">

@@ -16,6 +16,7 @@ import StatisticMobile from "./components/mobile/StatisticMobile.tsx";
 import TarifsDashboardMobile from "./components/mobile/TarifsDashboardMobile.tsx";
 import ProfileMobile from "./components/mobile/ProfileMobile.tsx";
 import Tariffs from "./components/Tariffs.tsx";
+import Offerta from "./components/Offerta.tsx";
 
 const AppContent: React.FC = () => {
     const isMobile = useMediaQuery({maxWidth: 1350});
@@ -25,20 +26,20 @@ const AppContent: React.FC = () => {
             <Route
                 path="/search"
                 element={
-                    <Layout>
-                        <Search/>
-                    </Layout>
-                    // <ProtectedRoute>
-                    //     {isMobile ? (
-                    //         <LayoutMobile>
-                    //             <SearchMobile/>
-                    //         </LayoutMobile>
-                    //     ) : (
-                    //         <Layout>
-                    //             <Search/>
-                    //         </Layout>
-                    //     )}
-                    // </ProtectedRoute>
+                    // <Layout>
+                    //     <Search/>
+                    // </Layout>
+                    <ProtectedRoute>
+                        {isMobile ? (
+                            <LayoutMobile>
+                                <SearchMobile/>
+                            </LayoutMobile>
+                        ) : (
+                            <Layout>
+                                <Search/>
+                            </Layout>
+                        )}
+                    </ProtectedRoute>
                 }
             />
             <Route
@@ -103,6 +104,7 @@ const AppContent: React.FC = () => {
                 }
             />
             <Route path="/oauth-callback" element={<OAuthCallback/>}/>
+            <Route path="/info/oferta" element={<Offerta/>}/>
             <Route path="/" element={
                 <div>
                     {isMobile ? <MobileGeneralPage/> : <CadraGeneralPage/>}

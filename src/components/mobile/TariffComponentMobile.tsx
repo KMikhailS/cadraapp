@@ -8,6 +8,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from "../ui/dialog";
+import {useAuth} from "../../contexts/AuthContext.tsx";
 
 type TariffComponentProps = {
     title: string;
@@ -26,8 +27,11 @@ const TariffComponentMobile: FunctionComponent<TariffComponentProps> = ({
     totalResponses,
     userInfo
 }) => {
+    const { isAuthenticated } = useAuth();
     const [paymentLoading, setPaymentLoading] = useState(false);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
+    const [isAuthDialogOpen, setIsAuthDialogOpen] = useState(false);
+    const [isErrorDialogOpen, setIsErrorDialogOpen] = useState(false);
     const [email, setEmail] = useState("");
     const [emailError, setEmailError] = useState("");
 
@@ -36,15 +40,36 @@ const TariffComponentMobile: FunctionComponent<TariffComponentProps> = ({
         return emailRegex.test(email);
     };
 
-    const handleOpenDialog = () => {
+    const handleOpenDialog = async () => {
         // Если есть email в userInfo, сразу создаем платеж
         if (userInfo?.email) {
             handlePaymentSubmit();
-        } else {
-            // Иначе открываем диалог для ввода email
-            setIsDialogOpen(true);
-            setEmail("");
-            setEmailError("");
+            return;
+        }
+
+        // Проверяем авторизован ли пользователь
+        if (!isAuthenticated) {
+            // Показываем диалог с требованием авторизации
+            setIsAuthDialogOpen(true);
+            return;
+        }
+
+        // Если авторизован, но нет email в userInfo, получаем данные через /me
+        try {
+            const response = await api.get<UserInfo>('/me');
+            if (response.data.email) {
+                // Если получили email, создаем платеж
+                handlePaymentSubmit(response.data.email);
+            } else {
+                // Если даже после /me нет email, показываем диалог для ввода
+                setIsDialogOpen(true);
+                setEmail("");
+                setEmailError("");
+            }
+        } catch (error) {
+            console.error('Failed to fetch user info:', error);
+            // В случае ошибки показываем диалог с ошибкой
+            setIsErrorDialogOpen(true);
         }
     };
 
@@ -54,9 +79,9 @@ const TariffComponentMobile: FunctionComponent<TariffComponentProps> = ({
         setEmailError("");
     };
 
-    const handlePaymentSubmit = async () => {
-        // Используем email из userInfo или из поля ввода
-        const emailToUse = userInfo?.email || email;
+    const handlePaymentSubmit = async (providedEmail?: string) => {
+        // Используем предоставленный email, email из userInfo или из поля ввода
+        const emailToUse = providedEmail || userInfo?.email || email;
 
         if (!emailToUse.trim()) {
             setEmailError("Введите email адрес");
@@ -225,7 +250,7 @@ const TariffComponentMobile: FunctionComponent<TariffComponentProps> = ({
                                 Отмена
                             </Button>
                             <Button
-                                onClick={handlePaymentSubmit}
+                                onClick={() => handlePaymentSubmit()}
                                 variant="contained"
                                 sx={{
                                     backgroundColor: "#fcc979",
@@ -243,6 +268,66 @@ const TariffComponentMobile: FunctionComponent<TariffComponentProps> = ({
                                 OK
                             </Button>
                         </div>
+                    </div>
+                </DialogContent>
+            </Dialog>
+
+            <Dialog open={isAuthDialogOpen} onOpenChange={setIsAuthDialogOpen}>
+                <DialogContent className="w-[calc(100vw-2rem)] max-w-[90vw] sm:max-w-[425px] p-4 sm:p-6">
+                    <DialogHeader>
+                        <DialogTitle className="text-center text-base sm:text-lg font-semibold leading-tight">
+                            Чтобы оплатить тариф нужно авторизоваться через hh.ru
+                        </DialogTitle>
+                    </DialogHeader>
+                    <div className="flex justify-center py-4">
+                        <Button
+                            onClick={() => setIsAuthDialogOpen(false)}
+                            variant="contained"
+                            sx={{
+                                backgroundColor: "#fcc979",
+                                color: "#000",
+                                fontWeight: "600",
+                                fontSize: { xs: "13px", sm: "14px" },
+                                padding: { xs: "8px 16px", sm: "8px 24px" },
+                                borderRadius: "8px",
+                                textTransform: "none",
+                                "&:hover": {
+                                    backgroundColor: "#fbb860"
+                                }
+                            }}
+                        >
+                            OK
+                        </Button>
+                    </div>
+                </DialogContent>
+            </Dialog>
+
+            <Dialog open={isErrorDialogOpen} onOpenChange={setIsErrorDialogOpen}>
+                <DialogContent className="w-[calc(100vw-2rem)] max-w-[90vw] sm:max-w-[425px] p-4 sm:p-6">
+                    <DialogHeader>
+                        <DialogTitle className="text-center text-base sm:text-lg font-semibold leading-tight">
+                            Произошла ошибка запроса профиля пользователя
+                        </DialogTitle>
+                    </DialogHeader>
+                    <div className="flex justify-center py-4">
+                        <Button
+                            onClick={() => setIsErrorDialogOpen(false)}
+                            variant="contained"
+                            sx={{
+                                backgroundColor: "#fcc979",
+                                color: "#000",
+                                fontWeight: "600",
+                                fontSize: { xs: "13px", sm: "14px" },
+                                padding: { xs: "8px 16px", sm: "8px 24px" },
+                                borderRadius: "8px",
+                                textTransform: "none",
+                                "&:hover": {
+                                    backgroundColor: "#fbb860"
+                                }
+                            }}
+                        >
+                            OK
+                        </Button>
                     </div>
                 </DialogContent>
             </Dialog>

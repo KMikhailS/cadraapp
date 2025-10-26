@@ -25,68 +25,68 @@ export const Layout = ({ children }: LayoutProps): JSX.Element => {
     const navigate = useNavigate();
     const location = useLocation();
 
-    // Заглушка для userInfo
-    const userInfo: UserInfo = {
-        id: "12345",
-        phone: "+79991234567",
-        email: "test.user@example.com",
-        firstName: "Иван",
-        lastName: "Петров",
-        middleName: "Сергеевич",
-        showOnboarding: false,
-        selectedTariff: {
-            isActive: true,
-            title: "Профессионал",
-            maxResponses: 100,
-            spentResponses: 35,
-            availableVacanciesForToday: 200
-        },
-        resumes: [
-            {
-                id: "resume-1",
-                title: "Frontend Developer (React/TypeScript)",
-                settings: null,
-                vacanciesToApply: 445
-            },
-            {
-                id: "resume-2",
-                settings: null,
-                title: "Full Stack JavaScript Developer с непреазойденным опытом разработки программ, а также опытом межличностного общения с руководством атомных станций",
-                vacanciesToApply: 18
-            },
-            {
-                id: "resume-3",
-                settings: null,
-                title: "Senior React Developer",
-                vacanciesToApply: 12
-            }
-        ]
-    };
+    // // Заглушка для userInfo
+    // const userInfo: UserInfo = {
+    //     id: "12345",
+    //     phone: "+79991234567",
+    //     email: "test.user@example.com",
+    //     firstName: "Иван",
+    //     lastName: "Петров",
+    //     middleName: "Сергеевич",
+    //     showOnboarding: false,
+    //     selectedTariff: {
+    //         isActive: true,
+    //         title: "Профессионал",
+    //         maxResponses: 100,
+    //         spentResponses: 35,
+    //         availableVacanciesForToday: 200
+    //     },
+    //     resumes: [
+    //         {
+    //             id: "resume-1",
+    //             title: "Frontend Developer (React/TypeScript)",
+    //             settings: null,
+    //             vacanciesToApply: 445
+    //         },
+    //         {
+    //             id: "resume-2",
+    //             settings: null,
+    //             title: "Full Stack JavaScript Developer с непреазойденным опытом разработки программ, а также опытом межличностного общения с руководством атомных станций",
+    //             vacanciesToApply: 18
+    //         },
+    //         {
+    //             id: "resume-3",
+    //             settings: null,
+    //             title: "Senior React Developer",
+    //             vacanciesToApply: 12
+    //         }
+    //     ]
+    // };
 
-    // const { data: userInfo, loading, error } = useApi<UserInfo>('/me');
-    //
-    // if (loading) {
-    //     return (
-    //         <div className="min-h-screen flex items-center justify-center bg-[#FAFBFF]">
-    //             <div className="text-center">
-    //                 <LoadingSpinner size="lg" />
-    //                 <p className="mt-4 text-gray-600">Загрузка профиля...</p>
-    //             </div>
-    //         </div>
-    //     );
-    // }
-    // if (error) {
-    //     return (
-    //         <div className="min-h-screen flex items-center justify-center bg-[#FAFBFF]">
-    //             <div className="text-center">
-    //                 <p className="text-red-600 mb-4">Ошибка загрузки профиля: {error}</p>
-    //                 <Button onClick={() => window.location.reload()}>
-    //                     Повторить попытку
-    //                 </Button>
-    //             </div>
-    //         </div>
-    //     );
-    // }
+    const { data: userInfo, loading, error } = useApi<UserInfo>('/me');
+
+    if (loading) {
+        return (
+            <div className="min-h-screen flex items-center justify-center bg-[#FAFBFF]">
+                <div className="text-center">
+                    <LoadingSpinner size="lg" />
+                    <p className="mt-4 text-gray-600">Загрузка профиля...</p>
+                </div>
+            </div>
+        );
+    }
+    if (error) {
+        return (
+            <div className="min-h-screen flex items-center justify-center bg-[#FAFBFF]">
+                <div className="text-center">
+                    <p className="text-red-600 mb-4">Ошибка загрузки профиля: {error}</p>
+                    <Button onClick={() => window.location.reload()}>
+                        Повторить попытку
+                    </Button>
+                </div>
+            </div>
+        );
+    }
 
     const navigationItems = [
         { icon: SearchIcon, label: "Мои резюме", path: "/search" },

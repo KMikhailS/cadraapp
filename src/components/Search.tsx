@@ -20,7 +20,7 @@ export const Search = ({ userInfo }: SearchProps): JSX.Element => {
     };
 
     if (selectedResume && userInfo) {
-        return <ResumeDashboard resume={selectedResume} userInfo={userInfo} onBack={handleBack} />;
+        return <ResumeDashboard resume={selectedResume} userInfo={userInfo} selectedTariff={userInfo.selectedTariff} onBack={handleBack} />;
     }
 
     return (

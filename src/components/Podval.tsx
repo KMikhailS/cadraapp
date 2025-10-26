@@ -1,11 +1,14 @@
 import type {FunctionComponent} from "react";
 import { Box, Typography } from "@mui/material";
+import { useNavigate } from "react-router";
 
 export type PodvalType = {
     className?: string;
 };
 
 const Podval: FunctionComponent<PodvalType> = ({ className = "" }) => {
+    const navigate = useNavigate();
+
     return (
         <footer
             className={`!mr-[-2px] self-stretch bg-[#000] flex flex-col items-start !pt-[41px] !pb-[38px] !pl-0 !pr-0.5 box-border gap-[39px] max-w-full text-left text-xl text-[#fff] font-[Raleway] mq750:gap-[19px] mq450:!pt-[27px] mq450:!pb-[25px] mq450:box-border ${className}`}
@@ -76,10 +79,11 @@ const Podval: FunctionComponent<PodvalType> = ({ className = "" }) => {
                         </Typography>
                     </Box>
                     <Typography
-                        className="!m-0 relative [text-decoration:underline] z-[1] mq450:text-base"
+                        className="!m-0 relative [text-decoration:underline] z-[1] cursor-pointer mq450:text-base"
                         variant="inherit"
                         variantMapping={{ inherit: "h3" }}
                         sx={{ fontWeight: "400" }}
+                        onClick={() => navigate("/info/oferta")}
                     >
                         Оферта на оказание услуг
                     </Typography>
