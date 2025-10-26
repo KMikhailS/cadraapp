@@ -213,7 +213,17 @@ const SearchMobile: FunctionComponent<SearchType> = ({ className = "", userInfo 
                 </Box>
 
                 <Box ref={resumeListRef} className="w-full px-4 flex flex-col gap-3">
-                    {userInfo?.resumes && userInfo.resumes.length > 0 ? (
+                    {userInfo?.message ? (
+                        <Box className="w-3/4 mx-auto mt-auto mb-6">
+                            <Typography
+                                className="!m-0 text-center text-base text-gray-700"
+                                variant="inherit"
+                                variantMapping={{ inherit: "p" }}
+                            >
+                                {userInfo.message}
+                            </Typography>
+                        </Box>
+                    ) : userInfo?.resumes && userInfo.resumes.length > 0 ? (
                         userInfo.resumes.map((resume, index) => (
                             <ResumeCardMobile
                                 key={resume.id}

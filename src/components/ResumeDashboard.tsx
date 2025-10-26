@@ -60,6 +60,23 @@ export const ResumeDashboard = ({
     const [dialogMessage, setDialogMessage] = useState("");
     const [isError, setIsError] = useState(false);
     const [isLoadingVacancies, setIsLoadingVacancies] = useState(false);
+    const [showCompletionDialog, setShowCompletionDialog] = useState(false);
+    const [completionCount, setCompletionCount] = useState(0);
+
+    // Application sending states
+    const [isApplying, setIsApplying] = useState(false);
+    const [progress, setProgress] = useState(0);
+    const [phase, setPhase] = useState<'idle' | 'searching' | 'applying' | 'error' | 'no_vacancies' | 'completed'>('idle');
+    const [foundVacancies, setFoundVacancies] = useState(0);
+    const [currentApplying, setCurrentApplying] = useState(0);
+    const [errorMessage, setErrorMessage] = useState('');
+    const [appliedVacancies, setAppliedVacancies] = useState(0);
+
+    // Process control states
+    const [processId, setProcessId] = useState<string | null>(null);
+    const [vacancyIds, setVacancyIds] = useState<number[]>([]);
+    const [isPaused, setIsPaused] = useState(false);
+    const statusIntervalRef = useRef<number | null>(null);
 
     // Получение количества вакансий
     useEffect(() => {
@@ -80,7 +97,7 @@ export const ResumeDashboard = ({
         };
 
         fetchVacanciesToApply();
-    }, [resume.id, resume.vacanciesToApply]);
+    }, [resume.id, resume.vacanciesToApply, userInfo.id]);
 
     // Синхронизация полей с данными резюме при изменении resume
     useEffect(() => {
@@ -177,6 +194,215 @@ export const ResumeDashboard = ({
         }
     };
 
+    const availableResponses = selectedTariff?.availableVacanciesForToday ?? 0;
+
+    // Cleanup при размонтировании
+    useEffect(() => {
+        return () => {
+            if (statusIntervalRef.current) {
+                clearInterval(statusIntervalRef.current);
+            }
+        };
+    }, []);
+
+    // Функция для проверки статуса процесса
+    const checkStatus = async (currentProcessId: string, vacanciesCount: number) => {
+        try {
+            const statusResponse = await api.get(`vacancies/apply-status/${currentProcessId}`);
+            const { status, message, appliedVacancies } = statusResponse.data;
+
+            if (status === 'PROCESS') {
+                // Обновляем прогресс и количество откликов
+                setCurrentApplying(prev => Math.min(prev + 1, vacanciesCount));
+                setProgress(prev => Math.min(prev + (100 / vacanciesCount), 100));
+                return true; // Продолжаем опрос
+            } else if (status === 'COMPLETED') {
+                // Завершаем процесс успешно
+                setProgress(100);
+                setCurrentApplying(vacanciesCount);
+                setAppliedVacancies(appliedVacancies || 0);
+                setPhase('completed');
+                setIsApplying(false);
+                setCompletionCount(appliedVacancies || 0);
+                setShowCompletionDialog(true);
+                return false; // Прекращаем опрос
+            } else if (status === 'ERROR') {
+                // Показываем ошибку
+                setPhase('error');
+                setErrorMessage(message || 'Произошла ошибка при отправке откликов');
+                setDialogMessage('Произошла ошибка при отправке откликов');
+                setIsError(true);
+                setShowDialog(true);
+                setIsApplying(false);
+                return false; // Прекращаем опрос
+            }
+        } catch (error) {
+            console.error('Ошибка при проверке статуса:', error);
+            setPhase('error');
+            setErrorMessage('Произошла ошибка при проверке статуса');
+            setDialogMessage('Произошла ошибка при отправке откликов');
+            setIsError(true);
+            setShowDialog(true);
+            setIsApplying(false);
+            return false; // Прекращаем опрос
+        }
+        return false;
+    };
+
+    const handleApply = async () => {
+        if (isApplying || availableResponses === 0 || resume.vacanciesToApply === 0) return;
+
+        setIsApplying(true);
+        setProgress(0);
+        setPhase('searching');
+        setErrorMessage('');
+
+        try {
+            // Первый запрос - получение списка вакансий
+            const availableResponse = await api.get(`vacancies/available/${resume.id}`);
+            const { vacancyIds: fetchedVacancyIds, vacanciesCount } = availableResponse.data;
+
+            setFoundVacancies(vacanciesCount);
+            setVacancyIds(fetchedVacancyIds);
+
+            // Проверка на отсутствие вакансий
+            if (vacanciesCount === 0) {
+                setPhase('no_vacancies');
+                setIsApplying(false);
+                return;
+            }
+
+            setPhase('applying');
+            setProgress(0);
+            setCurrentApplying(0);
+
+            // Второй запрос - отправка откликов
+            const applyResponse = await api.post(`vacancies/apply/all/${resume.id}`, { vacancyIds: fetchedVacancyIds });
+            const { processId: newProcessId } = applyResponse.data;
+
+            setProcessId(newProcessId);
+
+            // Запускаем опрос статуса каждые 4 секунды
+            const statusInterval = setInterval(async () => {
+                const shouldContinue = await checkStatus(newProcessId, vacanciesCount);
+                if (!shouldContinue && statusIntervalRef.current) {
+                    clearInterval(statusIntervalRef.current);
+                    statusIntervalRef.current = null;
+                }
+            }, 4000);
+
+            statusIntervalRef.current = statusInterval;
+
+            // Первая проверка статуса сразу после отправки
+            const shouldContinue = await checkStatus(newProcessId, vacanciesCount);
+            if (!shouldContinue && statusIntervalRef.current) {
+                clearInterval(statusIntervalRef.current);
+                statusIntervalRef.current = null;
+            }
+        } catch (error) {
+            console.error('Ошибка при получении списка вакансий или отправке откликов:', error);
+            setPhase('error');
+            setErrorMessage('Произошла ошибка при обработке запроса');
+            setDialogMessage('Произошла ошибка при отправке откликов');
+            setIsError(true);
+            setShowDialog(true);
+            setIsApplying(false);
+        }
+    };
+
+    const handleStop = async () => {
+        if (!processId) return;
+
+        try {
+            await api.post(`vacancies/apply-status/${processId}`, {
+                status: "STOPPED",
+                vacancyIds: vacancyIds,
+                resumeId: resume.id
+            });
+
+            // Остановить интервал опроса
+            if (statusIntervalRef.current) {
+                clearInterval(statusIntervalRef.current);
+                statusIntervalRef.current = null;
+            }
+
+            setIsPaused(true);
+            setIsApplying(false);
+        } catch (error) {
+            console.error('Ошибка при остановке отправки:', error);
+            setDialogMessage('Ошибка при остановке отправки');
+            setIsError(true);
+            setShowDialog(true);
+        }
+    };
+
+    const handleContinue = async () => {
+        if (!processId) return;
+
+        try {
+            await api.post(`vacancies/apply-status/${processId}`, {
+                status: "PROCESS",
+                vacancyIds: vacancyIds,
+                resumeId: resume.id
+            });
+
+            setIsPaused(false);
+            setIsApplying(true);
+
+            // Возобновить опрос статуса
+            const interval = setInterval(async () => {
+                const shouldContinue = await checkStatus(processId, foundVacancies);
+                if (!shouldContinue && statusIntervalRef.current) {
+                    clearInterval(statusIntervalRef.current);
+                    statusIntervalRef.current = null;
+                }
+            }, 4000);
+
+            statusIntervalRef.current = interval;
+
+            // Первая проверка сразу
+            const shouldContinue = await checkStatus(processId, foundVacancies);
+            if (!shouldContinue && statusIntervalRef.current) {
+                clearInterval(statusIntervalRef.current);
+                statusIntervalRef.current = null;
+            }
+        } catch (error) {
+            console.error('Ошибка при продолжении отправки:', error);
+            setDialogMessage('Ошибка при продолжении отправки');
+            setIsError(true);
+            setShowDialog(true);
+        }
+    };
+
+    const handleComplete = async () => {
+        if (!processId) return;
+
+        try {
+            await api.post(`vacancies/apply-status/${processId}`, {
+                status: "COMPLETED",
+                resumeId: resume.id
+            });
+
+            // Остановить интервал
+            if (statusIntervalRef.current) {
+                clearInterval(statusIntervalRef.current);
+                statusIntervalRef.current = null;
+            }
+
+            // Ждем 3 секунды перед показом диалога
+            await new Promise(resolve => setTimeout(resolve, 3000));
+
+            // Показать диалог завершения
+            setCompletionCount(appliedVacancies || currentApplying);
+            setShowCompletionDialog(true);
+        } catch (error) {
+            console.error('Ошибка при завершении отправки:', error);
+            setDialogMessage('Ошибка при завершении отправки');
+            setIsError(true);
+            setShowDialog(true);
+        }
+    };
+
     return (
         <div className="p-8">
             <div
@@ -206,9 +432,9 @@ export const ResumeDashboard = ({
                 </span>
             </div>
 
-            <Card className="w-full h-full bg-[#fbfcfc] rounded-[30px] border-0">
-                <CardContent className="p-[65px]">
-                    <div className="flex gap-10">
+            <Card className="w-full bg-[#fbfcfc] rounded-[30px] border-0 relative">
+                <CardContent className="p-[65px] flex flex-col" style={{ minHeight: '1000px' }}>
+                    <div className="mb-auto">
                         {/* Left Content */}
                         <div className="flex-1 min-w-0">
                             {/* Header */}
@@ -273,11 +499,12 @@ export const ResumeDashboard = ({
                                 </div>
                             </div>
                         </div>
+                    </div>
 
-                        {/* Right Sidebar - Settings Panel (conditionally visible) */}
-                        {showSettings && (
-                            <div className="flex-1 max-w-[600px] mt-0 mr-4">
-                                <div className="p-[40px] bg-[#F5F5F5] rounded-[20px] h-fit shadow-sm relative">
+                    {/* Right Sidebar - Settings Panel (conditionally visible) */}
+                    {showSettings && (
+                        <div className="absolute top-[65px] right-[65px] w-[600px] z-10">
+                            <div className="p-[40px] bg-[#F5F5F5] rounded-[20px] h-fit shadow-sm relative">
                                     {/* Close Button */}
                                     <button
                                         onClick={toggleSettings}
@@ -417,11 +644,130 @@ export const ResumeDashboard = ({
                                 </div>
                             </div>
                         )}
+
+                    {/* Progress Container */}
+                    {phase !== 'idle' && (
+                        <div className="mt-8 mb-4 relative overflow-hidden rounded-[20px]" style={{ height: '80px' }}>
+                            {/* Dynamic background based on phase */}
+                            <div
+                                className={`absolute inset-0 ${
+                                    phase === 'completed' ? 'bg-[#a3e635]' :
+                                    phase === 'error' ? 'bg-red-500' :
+                                    phase === 'no_vacancies' ? 'bg-orange-400' :
+                                    'bg-[#F5F5F5]'
+                                }`}
+                            />
+
+                            {/* Progress bar for applying phase */}
+                            {phase === 'applying' && (
+                                <div
+                                    className="absolute inset-0 bg-gradient-to-r from-[#4169E1] to-[#60a5fa]"
+                                    style={{
+                                        width: `${progress}%`,
+                                        transition: 'width 0.5s ease-out'
+                                    }}
+                                />
+                            )}
+
+                            {/* Content */}
+                            <div className="relative h-full flex items-center justify-between px-6">
+                                {phase === 'searching' && (
+                                    <p className="w-full text-center text-[#262A41] text-[18px] font-semibold [font-family:'Poppins',sans-serif]">
+                                        Поиск вакансий...
+                                    </p>
+                                )}
+
+                                {phase === 'applying' && (
+                                    <>
+                                        <p className="text-[#262A41] text-[20px] font-bold [font-family:'Poppins',sans-serif] min-w-[60px]">
+                                            {currentApplying}
+                                        </p>
+                                        <p className="flex-1 text-center text-[#262A41] text-[18px] font-semibold [font-family:'Poppins',sans-serif]">
+                                            Отправка откликов...
+                                        </p>
+                                        <p className="text-[#262A41] text-[20px] font-bold [font-family:'Poppins',sans-serif] min-w-[60px] text-right">
+                                            {foundVacancies}
+                                        </p>
+                                    </>
+                                )}
+
+                                {phase === 'completed' && (
+                                    <p className="w-full text-center text-[#262A41] text-[18px] font-semibold [font-family:'Poppins',sans-serif]">
+                                        Отправлено откликов: {appliedVacancies}
+                                    </p>
+                                )}
+
+                                {phase === 'no_vacancies' && (
+                                    <p className="w-full text-center text-[#262A41] text-[18px] font-semibold [font-family:'Poppins',sans-serif]">
+                                        Нет доступных вакансий
+                                    </p>
+                                )}
+
+                                {phase === 'error' && (
+                                    <p className="w-full text-center text-white text-[18px] font-semibold [font-family:'Poppins',sans-serif]">
+                                        {errorMessage || 'Произошла ошибка'}
+                                    </p>
+                                )}
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Action Buttons Container */}
+                    <div className="mt-8 pt-6 pb-6 flex justify-center gap-4 bg-[#F5F5F5] rounded-[20px]">
+                        {/* Левая кнопка - Остановить отправку */}
+                        {(isApplying || isPaused) && (
+                            <Button
+                                onClick={handleStop}
+                                disabled={isPaused}
+                                className={`rounded-xl px-6 py-8 text-[18px] font-semibold [font-family:'Poppins',sans-serif] ${
+                                    isPaused
+                                        ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                                        : 'bg-orange-500 hover:bg-orange-600 text-white'
+                                }`}
+                                style={{ width: '300px' }}
+                            >
+                                Остановить отправку
+                            </Button>
+                        )}
+
+                        {/* Центральная кнопка - Запустить отклики / Продолжить */}
+                        {(!isApplying || isPaused) && (
+                            <Button
+                                onClick={isPaused ? handleContinue : handleApply}
+                                disabled={!isPaused && (availableResponses === 0 || resume.vacanciesToApply === 0)}
+                                className={`rounded-xl px-6 py-8 text-[18px] font-semibold [font-family:'Poppins',sans-serif] ${
+                                    (!isPaused && (availableResponses === 0 || resume.vacanciesToApply === 0))
+                                        ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                                        : 'bg-[#a3e635] hover:bg-[#b3e900] text-[#262A41]'
+                                }`}
+                                style={{ width: '300px' }}
+                            >
+                                {isPaused ? 'Продолжить' : 'Запустить отклики'}
+                            </Button>
+                        )}
+
+                        {/* Правая кнопка - Завершить отправку */}
+                        {(isApplying || isPaused) && (
+                            <Button
+                                onClick={handleComplete}
+                                className="bg-[#4169E1] hover:bg-[#3557C1] text-white rounded-xl px-6 py-8 text-[18px] font-semibold [font-family:'Poppins',sans-serif]"
+                                style={{ width: '300px' }}
+                            >
+                                Завершить отправку
+                            </Button>
+                        )}
                     </div>
                 </CardContent>
             </Card>
 
-            <Dialog open={showDialog} onOpenChange={setShowDialog}>
+            <Dialog open={showDialog} onOpenChange={(open) => {
+                if (!open) {
+                    setShowDialog(false);
+                    if (phase === 'error') {
+                        setPhase('idle');
+                    }
+                }
+            }}>
                 <DialogContent className="sm:max-w-[500px]">
                     <DialogTitle className="text-center text-xl font-semibold [font-family:'Poppins',sans-serif]">
                         {isError ? "Ошибка" : "Успешно"}
@@ -431,7 +777,34 @@ export const ResumeDashboard = ({
                             {dialogMessage}
                         </p>
                         <Button
-                            onClick={() => setShowDialog(false)}
+                            onClick={() => {
+                                setShowDialog(false);
+                                if (phase === 'error') {
+                                    setPhase('idle');
+                                }
+                            }}
+                            className="bg-[#4169E1] hover:bg-[#3557C1] text-white px-8 py-2 rounded-lg text-base font-medium [font-family:'Poppins',sans-serif]"
+                        >
+                            OK
+                        </Button>
+                    </div>
+                </DialogContent>
+            </Dialog>
+
+            <Dialog open={showCompletionDialog} onOpenChange={() => {}}>
+                <DialogContent className="sm:max-w-[500px]">
+                    <DialogTitle className="text-center text-xl font-semibold [font-family:'Poppins',sans-serif]">
+                        Отправка завершена
+                    </DialogTitle>
+                    <div className="flex flex-col items-center gap-4 py-4">
+                        <p className="text-center text-base [font-family:'Poppins',sans-serif] text-gray-700">
+                            Всего отправлено откликов: {completionCount}
+                        </p>
+                        <Button
+                            onClick={() => {
+                                setShowCompletionDialog(false);
+                                window.location.reload();
+                            }}
                             className="bg-[#4169E1] hover:bg-[#3557C1] text-white px-8 py-2 rounded-lg text-base font-medium [font-family:'Poppins',sans-serif]"
                         >
                             OK

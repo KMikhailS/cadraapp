@@ -2,15 +2,24 @@ import {Card, CardContent} from "./ui/card.tsx";
 import type {JSX} from "react";
 import {useState, useEffect} from "react";
 import {api} from "../services/api.ts";
-import type {NegotiationsStats} from "../types/auth.types.ts";
+import type {NegotiationsStats, UserInfo} from "../types/auth.types.ts";
 
+interface StatisticsProps {
+    userInfo?: UserInfo;
+}
 
-export const Statistics = (): JSX.Element => {
+export const Statistics = ({ userInfo }: StatisticsProps): JSX.Element => {
     const [stats, setStats] = useState<NegotiationsStats | null>(null);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         const fetchStats = async () => {
+            // Если есть сообщение в userInfo, не делаем запрос
+            if (userInfo?.message) {
+                setLoading(false);
+                return;
+            }
+
             try {
                 const response = await api.get('/negotiations');
                 setStats(response.data);
@@ -22,7 +31,7 @@ export const Statistics = (): JSX.Element => {
         };
 
         fetchStats();
-    }, []);
+    }, [userInfo]);
 
     const getStatisticsData = (stats: NegotiationsStats) => {
         const maxValue = stats.total || 1;
@@ -66,7 +75,11 @@ export const Statistics = (): JSX.Element => {
 
                     {/* Statistics Bars - Inverted Pyramid */}
                     <div className="space-y-6">
-                        {loading ? (
+                        {userInfo?.message ? (
+                            <div className="text-center text-gray-700 text-base">
+                                {userInfo.message}
+                            </div>
+                        ) : loading ? (
                             <div className="text-center text-gray-600">Загрузка статистики...</div>
                         ) : stats ? (
                             getStatisticsData(stats).map((stat) => (

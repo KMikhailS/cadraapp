@@ -150,13 +150,13 @@ export const Layout = ({ children }: LayoutProps): JSX.Element => {
                                         <div className="mb-3 text-[20px]" style={{ fontWeight: 700 }}>{userInfo.selectedTariff.title}</div>
                                         <div className="mb-3 px-2">
                                             <Progress
-                                                value={(userInfo.selectedTariff.spentResponses / userInfo.selectedTariff.maxResponses) * 100}
+                                                value={((userInfo.selectedTariff.spentResponses ?? 0) / userInfo.selectedTariff.maxResponses) * 100}
                                                 className="h-2 bg-[#E6F0FF]"
                                                 indicatorClassName="bg-[#4169E1]"
                                             />
                                         </div>
                                         <div className="text-[16px] font-normal" style={{ fontWeight: 400 }}>
-                                            {userInfo.selectedTariff.spentResponses} из {userInfo.selectedTariff.maxResponses} откликов
+                                            {userInfo.selectedTariff.spentResponses ?? 0} из {userInfo.selectedTariff.maxResponses} откликов
                                         </div>
                                     </>
                                 ) : (

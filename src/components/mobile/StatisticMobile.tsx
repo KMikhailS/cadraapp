@@ -2,19 +2,26 @@ import type {FunctionComponent} from "react";
 import { useState, useEffect } from "react";
 import { Box } from "@mui/material";
 import { api } from "../../services/api.ts";
-import type { NegotiationsStats } from "../../types/auth.types.ts";
+import type { NegotiationsStats, UserInfo } from "../../types/auth.types.ts";
 import HamburgerMenu from "./HamburgerMenu";
 
 export type StatisticType = {
     className?: string;
+    userInfo?: UserInfo;
 };
 
-const StatisticMobile: FunctionComponent<StatisticType> = ({ className = "" }) => {
+const StatisticMobile: FunctionComponent<StatisticType> = ({ className = "", userInfo }) => {
     const [stats, setStats] = useState<NegotiationsStats | null>(null);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         const fetchStats = async () => {
+            // Если есть сообщение в userInfo, не делаем запрос
+            if (userInfo?.message) {
+                setLoading(false);
+                return;
+            }
+
             try {
                 const response = await api.get('/negotiations');
                 setStats(response.data);
@@ -26,7 +33,7 @@ const StatisticMobile: FunctionComponent<StatisticType> = ({ className = "" }) =
         };
 
         fetchStats();
-    }, []);
+    }, [userInfo]);
 
     const getStatisticsData = (stats: NegotiationsStats) => {
         const maxValue = stats.total || 1;
@@ -74,7 +81,11 @@ const StatisticMobile: FunctionComponent<StatisticType> = ({ className = "" }) =
 
                 {/* Statistics Bars - Vertical Layout */}
                 <div className="w-full flex flex-col items-center gap-6">
-                    {loading ? (
+                    {userInfo?.message ? (
+                        <div className="text-center text-gray-700 text-base">
+                            {userInfo.message}
+                        </div>
+                    ) : loading ? (
                         <div className="text-center text-gray-600">Загрузка статистики...</div>
                     ) : stats ? (
                         getStatisticsData(stats).map((stat) => (
