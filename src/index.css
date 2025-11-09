@@ -37,3 +37,21 @@ body {
         border-width: 0;
     }
 }
+
+/* Carousel animation for job cards */
+@keyframes scroll-left {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.carousel-track {
+    animation: scroll-left 100s linear infinite;
+}
+
+.carousel-container:hover .carousel-track {
+    animation-play-state: paused;
+}

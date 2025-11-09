@@ -3,6 +3,45 @@ import { Box, Typography } from "@mui/material";
 import {useNavigate} from "react-router";
 import {AuthService} from "../../services/auth.service.ts";
 
+interface JobCard {
+    title: string;
+    salary: string;
+}
+
+const jobCards: JobCard[] = [
+    { title: "Front-end разработчик", salary: "от 300 000 Р в месяц на руки" },
+    { title: "Backend разработчик", salary: "от 350 000 Р в месяц на руки" },
+    { title: "UX/UI дизайнер", salary: "от 250 000 Р в месяц на руки" },
+    { title: "DevOps инженер", salary: "от 400 000 Р в месяц на руки" },
+    { title: "Data Scientist", salary: "от 450 000 Р в месяц на руки" },
+    { title: "Mobile разработчик", salary: "от 320 000 Р в месяц на руки" },
+    { title: "QA инженер", salary: "от 200 000 Р в месяц на руки" },
+    { title: "Product Manager", salary: "от 380 000 Р в месяц на руки" }
+];
+
+interface JobCardProps {
+    title: string;
+    salary: string;
+}
+
+const JobCardComponent = ({ title, salary }: JobCardProps) => (
+    <div className="inline-block mx-4 flex-shrink-0">
+        <div className="w-[280px] h-[60px] [backdrop-filter:blur(4px)] rounded-[10px] bg-[rgba(60,96,255,0.5)] border-gray-02-10 border-solid border-[2px] flex flex-col justify-center px-4 py-2">
+            <Typography
+                className="text-white mb-0.5"
+                variant="inherit"
+                variantMapping={{ inherit: "h3" }}
+                sx={{ fontWeight: "700", fontSize: "16px" }}
+            >
+                {title}
+            </Typography>
+            <div className="text-white text-sm">
+                {salary}
+            </div>
+        </div>
+    </div>
+);
+
 export type Component3Type = {
     className?: string;
 };
@@ -123,30 +162,19 @@ const Component3 = ({ className = "" }: Component3Type) => {
                     alt=""
                     src="/images/girl-2.png"
                 />
-                <Box className="w-[190px] h-[79px] absolute !!m-[0 important] bottom-[16px] left-[-76px] [backdrop-filter:blur(4px)] rounded-[10px] bg-[rgba(60,96,255,0.5)] border-gray-02-10 border-solid border-[2px] box-border z-[3]" />
-                <Typography
-                    className="!!m-[0 important] h-[23px] absolute bottom-[55px] left-[-121px] inline-block text-white z-[4]"
-                    variant="inherit"
-                    variantMapping={{ inherit: "h3" }}
-                    sx={{ fontWeight: "700", fontSize: "20px" }}
-                >
-                    Front-end разработчик
-                </Typography>
-                <Box className="w-[267px] !!m-[0 important] absolute right-[0px] bottom-[16px] flex items-end !pt-[18px] !pb-[19px] !pl-[11px] !pr-[11px] box-border">
-                    <Box className="h-full w-[308px] absolute !!m-[0 important] top-[0px] right-[-41px] bottom-[0px] [backdrop-filter:blur(4px)] rounded-[10px] bg-[rgba(60,96,255,0.5)] border-gray-02-10 border-solid border-[2px] box-border z-[3] shrink-0" />
-                    <div className="h-[19px] relative text-white inline-block z-[6] shrink-0">{`от 300 000 Р в месяц на руки `}</div>
-                    <Box className="flex flex-col items-start justify-end !pt-0 !pb-[19px] !pl-0 !pr-0 !ml-[-222px] relative shrink-0 text-xl text-white">
-                        <Typography
-                            className="!m-0 h-[23px] relative text-white inline-block z-[5]"
-                            variant="inherit"
-                            variantMapping={{ inherit: "h3" }}
-                            sx={{ fontWeight: "700" }}
-                        >
-                            Front-end разработчик
-                        </Typography>
-                    </Box>
-                </Box>
-                <div className="h-[19px] absolute !!m-[0 important] bottom-[35px] left-[-116px] text-white inline-block z-[4]">{`от 300 000 Р в месяц на руки `}</div>
+                {/* Carousel Container */}
+                <div className="w-full absolute bottom-[16px] left-0 right-0 overflow-hidden carousel-container z-[3]">
+                    <div className="carousel-track inline-flex">
+                        {/* Render cards twice for infinite loop */}
+                        {jobCards.concat(jobCards).map((job, index) => (
+                            <JobCardComponent
+                                key={index}
+                                title={job.title}
+                                salary={job.salary}
+                            />
+                        ))}
+                    </div>
+                </div>
             </Box>
         </section>
     );
