@@ -26,9 +26,9 @@ const AppContent: React.FC = () => {
             <Route
                 path="/search"
                 element={
-                    // <Layout>
-                    //     <Search/>
-                    // </Layout>
+                    // <LayoutMobile>
+                    //     <SearchMobile/>
+                    // </LayoutMobile>
                     <ProtectedRoute>
                         {isMobile ? (
                             <LayoutMobile>

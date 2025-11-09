@@ -25,6 +25,29 @@ const TarifsMobile: FunctionComponent<FrameComponent6Type> = ({
                     </Typography>
                 </Box>
 
+                <Box
+                    className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-[15px]"
+                    sx={{
+                        background: "linear-gradient(135deg, #ff6b35 0%, #ff8c42 50%, #ffa600 100%)",
+                        border: "2px solid #000",
+                        boxShadow: "0 6px 12px rgba(0, 0, 0, 0.3)"
+                    }}
+                >
+                    <Typography
+                        className="!m-0 text-center"
+                        variant="inherit"
+                        sx={{
+                            fontWeight: "700",
+                            fontSize: "18px",
+                            color: "#000",
+                            textShadow: "1px 1px 2px rgba(255, 255, 255, 0.3)",
+                            lineHeight: "1.3"
+                        }}
+                    >
+                        🎃 Страшные скидки -70% 🎃
+                    </Typography>
+                </Box>
+
                 <TariffComponentMobile
                     title="Старт"
                     price={750}

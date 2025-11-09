@@ -9,6 +9,7 @@ import {
     DialogTitle,
 } from "../ui/dialog";
 import {useAuth} from "../../contexts/AuthContext.tsx";
+import {AuthService} from "../../services/auth.service.ts";
 
 type TariffComponentProps = {
     title: string;
@@ -43,14 +44,17 @@ const TariffComponentMobile: FunctionComponent<TariffComponentProps> = ({
     const handleOpenDialog = async () => {
         // Если есть email в userInfo, сразу создаем платеж
         if (userInfo?.email) {
-            handlePaymentSubmit();
+            handlePaymentSubmit(userInfo.email);
             return;
         }
 
         // Проверяем авторизован ли пользователь
         if (!isAuthenticated) {
-            // Показываем диалог с требованием авторизации
-            setIsAuthDialogOpen(true);
+            // Перенаправляем на страницу авторизации HH
+            const hhRedirectUrl = AuthService.loginWithHH();
+            if (hhRedirectUrl !== "") {
+                window.location.href = hhRedirectUrl;
+            }
             return;
         }
 
@@ -60,8 +64,11 @@ const TariffComponentMobile: FunctionComponent<TariffComponentProps> = ({
             if (response.data.email) {
                 // Если получили email, создаем платеж
                 handlePaymentSubmit(response.data.email);
+            } else if (userInfo?.phone) {
+                // Если нет email, но есть phone, создаем платеж с phone
+                handlePaymentSubmit(undefined, userInfo.phone);
             } else {
-                // Если даже после /me нет email, показываем диалог для ввода
+                // Если нет ни email, ни phone, показываем диалог для ввода
                 setIsDialogOpen(true);
                 setEmail("");
                 setEmailError("");
@@ -79,38 +86,60 @@ const TariffComponentMobile: FunctionComponent<TariffComponentProps> = ({
         setEmailError("");
     };
 
-    const handlePaymentSubmit = async (providedEmail?: string) => {
+    const handlePaymentSubmit = async (providedEmail?: string, providedPhone?: string) => {
         // Используем предоставленный email, email из userInfo или из поля ввода
         const emailToUse = providedEmail || userInfo?.email || email;
+        const phoneToUse = providedPhone || userInfo?.phone;
 
-        if (!emailToUse.trim()) {
-            setEmailError("Введите email адрес");
-            return;
-        }
-
-        if (!validateEmail(emailToUse)) {
-            setEmailError("Введите корректный email адрес");
-            return;
-        }
-
-        try {
-            setPaymentLoading(true);
-            setIsDialogOpen(false);
-
-            const response = await api.post<PaymentResponse>('/payments/create', {
-                tariffName: title,
-                email: emailToUse
-            });
-
-            if (response.data.confirmation?.confirmation_url) {
-                console.log("payment url " + response.data.confirmation?.confirmation_url)
-                window.location.href = response.data.confirmation.confirmation_url;
+        // Если есть email, используем его
+        if (emailToUse && emailToUse.trim()) {
+            if (!validateEmail(emailToUse)) {
+                setEmailError("Введите корректный email адрес");
+                return;
             }
-        } catch (error) {
-            console.error('Failed to create payment:', error);
-        } finally {
-            setPaymentLoading(false);
-            setEmail("");
+
+            try {
+                setPaymentLoading(true);
+                setIsDialogOpen(false);
+
+                const response = await api.post<PaymentResponse>('/payments/create', {
+                    tariffName: title,
+                    email: emailToUse
+                });
+
+                if (response.data.confirmation?.confirmation_url) {
+                    console.log("payment url " + response.data.confirmation?.confirmation_url)
+                    window.location.href = response.data.confirmation.confirmation_url;
+                }
+            } catch (error) {
+                console.error('Failed to create payment:', error);
+            } finally {
+                setPaymentLoading(false);
+                setEmail("");
+            }
+        } else if (phoneToUse && phoneToUse.trim()) {
+            // Если нет email, но есть phone, используем phone
+            try {
+                setPaymentLoading(true);
+                setIsDialogOpen(false);
+
+                const response = await api.post<PaymentResponse>('/payments/create', {
+                    tariffName: title,
+                    phone: phoneToUse
+                });
+
+                if (response.data.confirmation?.confirmation_url) {
+                    console.log("payment url " + response.data.confirmation?.confirmation_url)
+                    window.location.href = response.data.confirmation.confirmation_url;
+                }
+            } catch (error) {
+                console.error('Failed to create payment:', error);
+            } finally {
+                setPaymentLoading(false);
+            }
+        } else {
+            // Если нет ни email, ни phone, показываем ошибку
+            setEmailError("Введите email адрес");
         }
     };
 
@@ -127,14 +156,30 @@ const TariffComponentMobile: FunctionComponent<TariffComponentProps> = ({
                     >
                         {title}
                     </Typography>
-                    <Typography
-                        className="!m-0 relative"
-                        variant="inherit"
-                        variantMapping={{inherit: "p"}}
-                        sx={{fontWeight: "400", letterSpacing: "0.3px", fontSize: "20px", color: "#000"}}
-                    >
-                        {price} ₽
-                    </Typography>
+                    <Box className="flex flex-col items-center gap-[3px]">
+                        <Typography
+                            className="!m-0 relative"
+                            variant="inherit"
+                            variantMapping={{inherit: "p"}}
+                            sx={{
+                                fontWeight: "400",
+                                letterSpacing: "0.3px",
+                                fontSize: "22px",
+                                color: "#555",
+                                textDecoration: "line-through"
+                            }}
+                        >
+                            {price} ₽
+                        </Typography>
+                        <Typography
+                            className="!m-0 relative"
+                            variant="inherit"
+                            variantMapping={{inherit: "p"}}
+                            sx={{fontWeight: "700", letterSpacing: "0.3px", fontSize: "24px", color: "#000"}}
+                        >
+                            {Math.round(price * 0.3)} ₽
+                        </Typography>
+                    </Box>
                 </Box>
             </Box>
             <Box className="w-full flex flex-col items-start gap-2">

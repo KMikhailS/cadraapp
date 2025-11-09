@@ -212,19 +212,36 @@ export const ResumeDashboard = ({
             const { status, message, appliedVacancies } = statusResponse.data;
 
             if (status === 'PROCESS') {
-                // Обновляем прогресс и количество откликов
-                setCurrentApplying(prev => Math.min(prev + 1, vacanciesCount));
-                setProgress(prev => Math.min(prev + (100 / vacanciesCount), 100));
+                // Обновляем прогресс на основе appliedVacancies
+                const applied = appliedVacancies || 0;
+                setCurrentApplying(applied);
+                const progressValue = vacanciesCount > 0 ? (applied / vacanciesCount) * 100 : 0;
+                setProgress(Math.min(progressValue, 100));
                 return true; // Продолжаем опрос
             } else if (status === 'COMPLETED') {
-                // Завершаем процесс успешно
-                setProgress(100);
-                setCurrentApplying(vacanciesCount);
-                setAppliedVacancies(appliedVacancies || 0);
-                setPhase('completed');
-                setIsApplying(false);
-                setCompletionCount(appliedVacancies || 0);
-                setShowCompletionDialog(true);
+                // Получаем финальный статус с точным количеством откликов
+                try {
+                    const finalStatusResponse = await api.get(`vacancies/final-status/${currentProcessId}`);
+                    const { appliedVacancies: finalAppliedVacancies } = finalStatusResponse.data;
+
+                    setProgress(100);
+                    setCurrentApplying(finalAppliedVacancies || vacanciesCount);
+                    setAppliedVacancies(finalAppliedVacancies || 0);
+                    setPhase('completed');
+                    setIsApplying(false);
+                    setCompletionCount(finalAppliedVacancies || 0);
+                    setShowCompletionDialog(true);
+                } catch (error) {
+                    console.error('Ошибка при получении финального статуса:', error);
+                    // В случае ошибки используем данные из текущего ответа
+                    setProgress(100);
+                    setCurrentApplying(appliedVacancies || vacanciesCount);
+                    setAppliedVacancies(appliedVacancies || 0);
+                    setPhase('completed');
+                    setIsApplying(false);
+                    setCompletionCount(appliedVacancies || 0);
+                    setShowCompletionDialog(true);
+                }
                 return false; // Прекращаем опрос
             } else if (status === 'ERROR') {
                 // Показываем ошибку
@@ -388,9 +405,6 @@ export const ResumeDashboard = ({
                 clearInterval(statusIntervalRef.current);
                 statusIntervalRef.current = null;
             }
-
-            // Ждем 3 секунды перед показом диалога
-            await new Promise(resolve => setTimeout(resolve, 3000));
 
             // Показать диалог завершения
             setCompletionCount(appliedVacancies || currentApplying);
@@ -699,7 +713,7 @@ export const ResumeDashboard = ({
 
                                 {phase === 'no_vacancies' && (
                                     <p className="w-full text-center text-[#262A41] text-[18px] font-semibold [font-family:'Poppins',sans-serif]">
-                                        Нет доступных вакансий
+                                        Нет доступных откликов сегодня
                                     </p>
                                 )}
 

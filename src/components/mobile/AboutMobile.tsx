@@ -22,7 +22,7 @@ const AboutMobile: FunctionComponent<FrameComponent5Type> = ({
                 >
                     Как это работает ?
                 </Typography>
-                <Box className="flex flex-col items-start gap-[43px]">
+                <Box className="flex flex-col items-stretch gap-[43px] w-full">
                     <AboutComponent
                         text={`Выберите\nподходящий тариф`}
                         imageSrc="/images/c1.svg"

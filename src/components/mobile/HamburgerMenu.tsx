@@ -39,7 +39,7 @@ const HamburgerMenu: FunctionComponent = () => {
     return (
         <>
             {/* Шапка с логотипом и кнопкой меню */}
-            <div className="fixed top-0 left-0 right-0 flex justify-between items-center px-4 py-4 border-b border-gray-200 bg-white z-40">
+            <div className="fixed top-0 left-0 right-0 flex justify-between items-center px-4 py-3 border-b border-gray-200 bg-white z-40">
                 <div className="text-gray-400 text-lg font-[Raleway] font-medium">CADRA</div>
                 <button
                     onClick={handleMenuClick}
@@ -54,7 +54,7 @@ const HamburgerMenu: FunctionComponent = () => {
             {isOpen && (
                 <div className="fixed inset-0 bg-white z-50 flex flex-col">
                     {/* Шапка меню */}
-                    <div className="flex justify-between items-center p-4 border-b border-gray-200">
+                    <div className="flex justify-between items-center p-3 border-b border-gray-200">
                         <div className="text-gray-400 text-lg font-[Raleway] font-medium">CADRA</div>
                         <button
                             onClick={handleMenuClose}

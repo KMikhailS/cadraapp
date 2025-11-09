@@ -150,8 +150,8 @@ const ResumeResponseMobile: FunctionComponent<ResumeResponseMobileProps> = ({
                 <HamburgerMenu />
             </Box>
 
-            <Box className="flex-1 flex flex-col items-center pt-20 pb-6">
-                <Box className="w-full px-4 mb-2">
+            <Box className="flex-1 flex flex-col items-center pt-[68px] pb-6 gap-3">
+                <Box className="w-full px-4">
                     <Box
                         className="flex items-center gap-2 cursor-pointer"
                         onClick={onBack}
@@ -182,7 +182,7 @@ const ResumeResponseMobile: FunctionComponent<ResumeResponseMobileProps> = ({
                     </Box>
                 </Box>
 
-                <Box className="w-full px-4 mb-3">
+                <Box className="w-full px-4">
                     <Box className="bg-white rounded-[20px] p-4">
                         <Typography
                             className="text-gray-500"
@@ -203,7 +203,7 @@ const ResumeResponseMobile: FunctionComponent<ResumeResponseMobileProps> = ({
                     </Box>
                 </Box>
 
-                <Box className="w-full px-4 mb-3">
+                <Box className="w-full px-4">
                     <Box className="bg-white rounded-[20px] p-4 flex flex-col gap-3">
                         <Box className="bg-[#fafafa] rounded-[12px] p-3">
                             <Typography
@@ -245,7 +245,7 @@ const ResumeResponseMobile: FunctionComponent<ResumeResponseMobileProps> = ({
                     </Box>
                 </Box>
 
-                <Box className="w-full px-4 mb-3">
+                <Box className="w-full px-4">
                     <Box
                         className={`rounded-[20px] p-4 flex items-center justify-center ${
                             isButtonDisabled

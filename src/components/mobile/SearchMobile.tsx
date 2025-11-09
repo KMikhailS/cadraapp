@@ -186,8 +186,8 @@ const SearchMobile: FunctionComponent<SearchType> = ({ className = "", userInfo 
                 <HamburgerMenu />
             </Box>
 
-            <Box className="flex-1 flex flex-col items-center pt-20 pb-6">
-                <Box className="w-full px-4 mb-3">
+            <Box className="flex-1 flex flex-col items-center pt-[68px] pb-6 gap-3">
+                <Box className="w-full px-4">
                     <Box className="bg-white rounded-[20px] p-4 flex items-center justify-between">
                         <Typography
                             className="text-black"
@@ -253,7 +253,7 @@ const SearchMobile: FunctionComponent<SearchType> = ({ className = "", userInfo 
                     )}
                 </Box>
 
-                <Box className="w-3/4 mx-auto mt-auto mb-6">
+                <Box className="w-3/4 mx-auto mt-30 mb-6">
                     <Box
                         ref={tariffButtonRef}
                         className="bg-[#fcc979] rounded-[20px] p-4 flex items-center justify-center cursor-pointer"

@@ -64,12 +64,12 @@ export const LayoutMobile = ({ children }: LayoutMobileProps): JSX.Element => {
     //             title: "Full Stack JavaScript Developer с непреазойденным опытом разработки программ",
     //             vacanciesToApply: 18
     //         },
-    //         {
-    //             id: "resume-3",
-    //             settings: null,
-    //             title: "Senior React Developer",
-    //             vacanciesToApply: 12
-    //         }
+    //         // {
+    //         //     id: "resume-3",
+    //         //     settings: null,
+    //         //     title: "Senior React Developer",
+    //         //     vacanciesToApply: 12
+    //         // }
     //     ]
     // };
 
