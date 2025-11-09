@@ -35,7 +35,7 @@ const Component1 = ({
                 className="w-[15px] h-[15px] absolute !!m-[0 important] top-[8px] right-[11px] z-[1]"
                 loading="lazy"
                 alt=""
-                src="/Polygon-8.svg"
+                src="/images/polygon.png"
             />
             <div className="relative font-semibold z-[1]">{prop}</div>
             <div className="relative font-light z-[1]">{hhru}</div>
