@@ -8,10 +8,10 @@ export type OfferBlockType = {
 const OfferBlock = ({ className = "" }: OfferBlockType) => {
     return (
         <section
-            className={`self-stretch flex items-start !pt-0 !pb-2.5 !pl-[35px] !pr-[35px] box-border max-w-full text-left text-xl text-[#000] font-[Raleway] ${className}`}
+            className={`self-stretch flex items-center justify-center !pt-0 !pb-2.5 !pl-[35px] !pr-[35px] box-border max-w-full text-left text-xl text-[#000] font-[Raleway] ${className}`}
         >
-            <Box className="flex-1 flex flex-col items-start gap-[42px] max-w-full">
-                <Box className="self-stretch flex items-start !pt-0 !pb-0 !pl-3.5 !pr-[19px]">
+            <Box className="flex-1 flex flex-col items-center gap-[42px] max-w-full">
+                <Box className="w-full flex items-center justify-center !pt-0 !pb-0 !pl-0 !pr-0">
                     <Typography
                         className="h-[46px] relative flex items-center"
                         variant="inherit"
@@ -23,7 +23,7 @@ const OfferBlock = ({ className = "" }: OfferBlockType) => {
                         оффер от компаний:
                     </Typography>
                 </Box>
-                <Box className="self-stretch grid grid-cols-2 gap-x-[51px] gap-y-[25px] !pl-3 !pr-0">
+                <Box className="self-stretch grid grid-cols-2 gap-x-[51px] gap-y-[25px] justify-items-center !pl-0 !pr-0">
                     <img
                         className="w-[125px] h-[50px] object-contain"
                         loading="lazy"

@@ -1,4 +1,5 @@
 import type { FunctionComponent } from "react";
+import { useEffect } from "react";
 import { Box, Typography } from "@mui/material";
 import { useNavigate } from "react-router";
 
@@ -8,6 +9,11 @@ export type OffertaType = {
 
 const Offerta: FunctionComponent<OffertaType> = ({ className = "" }) => {
     const navigate = useNavigate();
+
+    // Scroll to top when component mounts
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, []);
 
     return (
         <Box

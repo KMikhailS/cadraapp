@@ -8,12 +8,12 @@ export type FrameComponentType = {
 const FrameComponent = ({ className = "" }: FrameComponentType) => {
     return (
         <section
-            className={`self-stretch flex items-start !pt-0 !pb-[3px] !pl-[35px] !pr-[35px] box-border max-w-full text-left text-lg text-[#000] font-['Andada_Pro'] ${className}`}
+            className={`self-stretch flex items-center justify-center !pt-0 !pb-[3px] !pl-9 !pr-[21px] box-border max-w-full text-left text-lg text-[#000] font-['Andada_Pro'] ${className}`}
         >
-            <Box className="flex-1 flex flex-col items-start gap-[25px] max-w-full">
-                <Box className="self-stretch h-[21px] flex items-start !pt-0 !pb-0 !pl-[37px] !pr-[41px] box-border">
+            <Box className="flex-1 flex flex-col items-center gap-[25px] max-w-full">
+                <Box className="w-full flex items-center justify-center !pt-0 !pb-0 !pl-0 !pr-0 box-border">
                     <Typography
-                        className="self-stretch w-[245px] relative inline-block whitespace-nowrap"
+                        className="relative text-center whitespace-nowrap"
                         variant="inherit"
                         variantMapping={{ inherit: "b" }}
                         sx={{ fontWeight: "700" }}

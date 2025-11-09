@@ -1,6 +1,8 @@
 import type {FunctionComponent} from "react";
 import { Typography, Box, Button } from "@mui/material";
 import Component2 from "./Component2";
+import {useNavigate} from "react-router";
+import {AuthService} from "../../services/auth.service.ts";
 
 export type TestimonialsViewType = {
     className?: string;
@@ -35,12 +37,22 @@ const TestimonialsView = ({
                               cadraHeight,
                               cadraHeight1,
                           }: TestimonialsViewType) => {
+    const navigate = useNavigate();
+
+    const handleFindJobClick = () => {
+        const hhRedirectUrl = AuthService.loginWithHH()
+        if (hhRedirectUrl === "") {
+            navigate('/search');
+        } else {
+            window.location.href = hhRedirectUrl;
+        }
+    };
     return (
         <section
-            className={`self-stretch flex items-start !pt-0 !pb-[22px] !pl-[15px] !pr-3.5 box-border max-w-full text-left text-xl text-[#000] font-[Raleway] ${className}`}
+            className={`self-stretch flex items-center justify-center !pt-0 !pb-[22px] !pl-[15px] !pr-3.5 box-border max-w-full text-left text-xl text-[#000] font-[Raleway] ${className}`}
         >
-            <Box className="flex-1 flex flex-col items-start gap-6 max-w-full">
-                <Box className="self-stretch flex items-start !pt-0 !pb-0 !pl-[143px] !pr-36">
+            <Box className="flex-1 flex flex-col items-center gap-6 max-w-full">
+                <Box className="w-full flex items-center justify-center !pt-0 !pb-0 !pl-0 !pr-0">
                     <Typography
                         className="!m-0 relative"
                         variant="inherit"
@@ -129,6 +141,7 @@ const TestimonialsView = ({
                     {/*    Другие отзывы*/}
                     {/*</Button>*/}
                     <Button
+                        onClick={handleFindJobClick}
                         className="h-[34px] flex-1 !pt-2.5 !pb-2.5 !pl-[31px] !pr-[31px] box-border min-w-[100px] z-[1]"
                         disableElevation
                         variant="contained"

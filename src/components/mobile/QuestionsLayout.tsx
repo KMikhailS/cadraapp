@@ -59,9 +59,9 @@ const QuestionCard = ({ question, answer, isOpen, onToggle }: Question & { isOpe
 };
 
 const QuestionsLayout = ({ className = "" }: QuestionsLayoutType) => {
-    // Track which questions are open (by default all are open)
+    // Track which questions are open (by default all are collapsed)
     const [openQuestions, setOpenQuestions] = useState<Set<number>>(
-        new Set(questions.map((_, index) => index))
+        new Set()
     );
 
     const toggleQuestion = (index: number) => {
@@ -78,9 +78,9 @@ const QuestionsLayout = ({ className = "" }: QuestionsLayoutType) => {
 
     return (
         <section
-            className={`self-stretch flex items-start !pt-0 !pb-7 !pl-[18px] !pr-[11px] box-border max-w-full text-left text-[11px] text-[#000] font-[Raleway] ${className}`}
+            className={`self-stretch flex items-center justify-center !pt-0 !pb-7 !pl-[18px] !pr-[11px] box-border max-w-full text-left text-[11px] text-[#000] font-[Raleway] ${className}`}
         >
-            <Box className="flex-1 flex flex-col items-start gap-[15px] max-w-full">
+            <Box className="flex-1 flex flex-col items-center gap-[15px] max-w-full">
                 {questions.map((item, index) => (
                     <QuestionCard
                         key={index}

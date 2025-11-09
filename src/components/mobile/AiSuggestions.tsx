@@ -8,9 +8,9 @@ export type AiSuggestionsType = {
 const AiSuggestions = ({ className = "" }: AiSuggestionsType) => {
     return (
         <section
-            className={`flex items-start !pt-0 !pb-[23px] !pl-[35px] !pr-[35px] box-border max-w-full text-left text-xl text-[#000] font-[Raleway] ${className}`}
+            className={`self-stretch flex items-center justify-center !pt-0 !pb-[23px] !pl-[35px] !pr-[35px] box-border max-w-full text-left text-xl text-[#000] font-[Raleway] ${className}`}
         >
-            <Box className="flex flex-col items-start gap-11 max-w-full">
+            <Box className="flex flex-col items-center gap-11 max-w-full">
                 <Box className="w-[323px] h-[285px] shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] rounded-[15px] bg-gray-02-10 flex flex-col items-start !pt-[15px] !pb-0 !pl-[22px] !pr-[11px] box-border gap-[19px] max-w-full">
                     <Box className="w-[323px] h-[290px] relative shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] rounded-[15px] bg-gray-02-10 hidden max-w-full" />
                     {/*<Box className="w-[248px] h-[111px] relative shadow-[0px_0px_2px_rgba(0,_0,_0,_0.25)] rounded-t-[15px] rounded-b-none bg-gray-02-10 hidden" />*/}

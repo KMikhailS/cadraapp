@@ -26,44 +26,42 @@ const GeneralPage1 = () => {
         }
     };
     return (
-        <Box className="w-full relative bg-gray-02-10 overflow-hidden flex flex-col items-start !pt-[22px] !pb-0 !pl-0 !pr-0 box-border gap-[35px] leading-[normal] tracking-[normal] text-left text-[32px] text-[#000] font-[Raleway]">
-            <Box className="self-stretch flex items-start !pt-0 !pb-0 !pl-[26px] !pr-[25px] box-border max-w-full text-[#004dff] font-['Ralphi_Sans_Test']">
-                <Box className="self-stretch h-[49px] flex items-start justify-between gap-5">
-                    <Typography
-                        className="!m-0 self-stretch w-[109px] relative inline-block italic"
-                        variant="inherit"
-                        variantMapping={{ inherit: "h2" }}
-                        sx={{ fontWeight: "700" }}
+        <Box className="w-full relative bg-gray-02-10 overflow-hidden flex flex-col items-center !pt-[22px] !pb-0 !pl-0 !pr-0 box-border gap-[35px] leading-[normal] tracking-[normal] text-left text-[32px] text-[#000] font-[Raleway]">
+            <Box className="self-stretch flex items-start justify-between !pt-0 !pb-0 !pl-[26px] !pr-[8px] box-border max-w-full text-[#004dff] font-['Ralphi_Sans_Test']">
+                <Typography
+                    className="!m-0 self-stretch w-[109px] relative inline-block italic"
+                    variant="inherit"
+                    variantMapping={{ inherit: "h2" }}
+                    sx={{ fontWeight: "700" }}
+                >
+                    Cadra
+                </Typography>
+                <Box className="flex flex-col items-end !pt-2.5 !pb-0 !pl-0 !pr-0">
+                    <Button
+                        onClick={handleFindJobClick}
+                        className="h-[29px] !pt-[5px] !pb-[5px] !pl-[30px] !pr-[29px] box-border"
+                        disableElevation
+                        variant="contained"
+                        sx={{
+                            textTransform: "none",
+                            color: "#fff",
+                            fontSize: "16",
+                            background: "#004dff",
+                            borderRadius: "20px",
+                            "&:hover": { background: "#004dff" },
+                            height: 29,
+                        }}
                     >
-                        Cadra
-                    </Typography>
-                    <Box className="flex flex-col items-start !pt-2.5 !pb-0 !pl-0 !pr-0">
-                        <Button
-                            onClick={handleFindJobClick}
-                            className="self-stretch h-[29px] !pt-[5px] !pb-[5px] !pl-[30px] !pr-[29px] box-border"
-                            disableElevation
-                            variant="contained"
-                            sx={{
-                                textTransform: "none",
-                                color: "#fff",
-                                fontSize: "16",
-                                background: "#004dff",
-                                borderRadius: "20px",
-                                "&:hover": { background: "#004dff" },
-                                height: 29,
-                            }}
-                        >
-                            Вход
-                        </Button>
-                    </Box>
+                        Вход
+                    </Button>
                 </Box>
             </Box>
             <Component3 />
-            <section className="self-stretch flex items-start !pt-0 !pb-[23px] !pl-[42px] !pr-[41px] text-left text-xl text-[#000] font-[Raleway]">
-                <Box className="flex-1 flex flex-col items-start gap-[22px]">
-                    <Box className="self-stretch h-[23px] flex items-start !pt-0 !pb-0 !pl-[23px] !pr-6 box-border">
+            <section className="self-stretch flex items-start !pt-0 !pb-[23px] !pl-9 !pr-[21px] text-left text-xl text-[#000] font-[Raleway]">
+                <Box className="flex-1 flex flex-col items-center gap-[22px]">
+                    <Box className="w-full flex items-center justify-center !pt-0 !pb-0 !pl-0 !pr-0 box-border">
                         <Typography
-                            className="!m-0 self-stretch relative flex items-center"
+                            className="!m-0 relative text-center"
                             variant="inherit"
                             variantMapping={{ inherit: "h3" }}
                             sx={{ fontWeight: "700" }}
@@ -71,7 +69,7 @@ const GeneralPage1 = () => {
                             Работа найдётся быстрее.
                         </Typography>
                     </Box>
-                    <div className="w-[310px] h-[57px] relative text-base font-medium flex items-center">
+                    <div className="w-[310px] h-[57px] relative text-base font-medium flex items-center text-center">
                         Cadra отправляет отклики мгновенно
                         <br />и пишет письма, которые выделяют вас
                         <br />
@@ -80,8 +78,8 @@ const GeneralPage1 = () => {
                 </Box>
             </section>
             <FrameComponent />
-            <Box className="self-stretch h-[79px] flex items-start !pt-0 !pb-[3px] !pl-[50px] !pr-[33px] box-border text-base">
-                <div className="self-stretch w-[310px] relative font-medium flex items-center shrink-0">
+            <Box className="self-stretch h-[79px] flex items-center justify-center !pt-0 !pb-[3px] !pl-9 !pr-[21px] box-border text-base">
+                <div className="w-[310px] relative font-medium flex items-center text-center">
                     Без автоматического подбора уходит до 4 часов в день на бесполезные
                     отклики и мимо проходят лучшие вакансии.
                 </div>
@@ -111,9 +109,9 @@ const GeneralPage1 = () => {
                 ellipseBoxBackgroundColor1="#0088ff"
                 cadraHeight1="78px"
             />
-            <Box className="flex items-start !pt-0 !pb-5 !pl-[106px] !pr-[105px] text-xl">
+            <Box className="w-full flex items-center justify-center !pt-0 !pb-5 !pl-9 !pr-[21px] text-xl">
                 <Typography
-                    className="!m-0 relative"
+                    className="!m-0 relative text-center"
                     variant="inherit"
                     variantMapping={{ inherit: "h3" }}
                     sx={{ fontWeight: "700" }}
@@ -121,18 +119,9 @@ const GeneralPage1 = () => {
                     Вопросы и ответы
                 </Typography>
             </Box>
-            <QuestionsLayout
-                prop="Какие фильтры можно задать при создании поиска?"
-                prop1="В чём разница между автооткликами Cadra и hh.ru?"
-                hhru={`Сервис поддерживает фильтры hh.ru — регион, зарплату, ключевые слова и другие. Выдача совпадает с hh.ru. Можно задать разные сопроводительные письма и использовать ИИ-подбор вакансий.
-Резюме берутся с hh.ru.`}
-                hhru1="Cadra позволяет отправлять до 200 откликов в день вместо 10 на hh.ru. Отклики выглядят как ручные — без отметки «автоматический»."
-                boxPadding1="9px 18px 33px 20px"
-                boxGap1="26px"
-            />
+            <QuestionsLayout />
             <ActionZone />
             <PodvalMobile/>
-            {/*<Component4 />*/}
         </Box>
     );
 };

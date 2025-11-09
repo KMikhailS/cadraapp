@@ -159,27 +159,27 @@ const TariffComponent: FunctionComponent<TariffComponentProps> = ({
                         {title}
                     </Typography>
                     <Box className="flex flex-col items-center gap-[4px]">
-                        <Typography
-                            className="!m-0 relative"
-                            variant="inherit"
-                            variantMapping={{ inherit: "p" }}
-                            sx={{
-                                fontWeight: "500",
-                                letterSpacing: "0.3px",
-                                fontSize: "30px",
-                                color: "#555",
-                                textDecoration: "line-through"
-                            }}
-                        >
-                            {price} ₽
-                        </Typography>
+                        {/*<Typography*/}
+                        {/*    className="!m-0 relative"*/}
+                        {/*    variant="inherit"*/}
+                        {/*    variantMapping={{ inherit: "p" }}*/}
+                        {/*    sx={{*/}
+                        {/*        fontWeight: "500",*/}
+                        {/*        letterSpacing: "0.3px",*/}
+                        {/*        fontSize: "30px",*/}
+                        {/*        color: "#555",*/}
+                        {/*        textDecoration: "line-through"*/}
+                        {/*    }}*/}
+                        {/*>*/}
+                        {/*    {price} ₽*/}
+                        {/*</Typography>*/}
                         <Typography
                             className="!m-0 relative"
                             variant="inherit"
                             variantMapping={{ inherit: "p" }}
                             sx={{ fontWeight: "700", letterSpacing: "0.3px", fontSize: "32px", color: "#000" }}
                         >
-                            {Math.round(price * 0.3)} ₽
+                            {price} ₽
                         </Typography>
                     </Box>
                 </Box>

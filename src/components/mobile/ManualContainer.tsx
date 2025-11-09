@@ -27,10 +27,10 @@ const ManualContainer = ({
                          }: ManualContainerType) => {
     return (
         <section
-            className={`self-stretch h-[379px] flex items-start !pt-0 !pb-3 !pl-[35px] !pr-[35px] box-border max-w-full text-left text-2xl text-[#000] font-[Raleway] ${className}`}
+            className={`self-stretch h-[379px] flex items-center justify-center !pt-0 !pb-3 !pl-[35px] !pr-[35px] box-border max-w-full text-left text-2xl text-[#000] font-[Raleway] ${className}`}
         >
-            <Box className="flex flex-col items-start gap-[15px] max-w-full">
-                <Box className="flex items-start !pt-0 !pb-0 !pl-[47px] !pr-[47px]">
+            <Box className="flex flex-col items-center justify-center gap-[15px] max-w-full">
+                <Box className="flex items-center justify-center !pt-0 !pb-0 !pl-0 !pr-0">
                     <Box className="flex items-start gap-[9px]">
                         <Typography
                             className="relative inline-block min-w-[30px]"

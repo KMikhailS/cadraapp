@@ -59,6 +59,7 @@ const Component3 = ({ className = "" }: Component3Type) => {
     };
     return (
         <section
+            id="component3-mobile"
             className={`!mb-[23px] flex flex-col items-center !pt-0 !pb-0 !pl-[41px] !pr-[41px] box-border max-w-full text-left text-base text-white font-[Raleway] ${className}`}
         >
             <Box className="w-[393px] flex-1 rounded-tl-none rounded-tr-[120px] rounded-br-none rounded-bl-[120px] bg-[#004dff] flex flex-col items-start !pt-[18px] !pb-[161px] !pl-[38px] !pr-[38px] box-border relative gap-10">

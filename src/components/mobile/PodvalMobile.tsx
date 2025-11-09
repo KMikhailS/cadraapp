@@ -30,7 +30,7 @@ const PodvalMobile: FunctionComponent<FrameComponent7Type> = ({
                         <div
                             className="relative [text-decoration:underline] z-[1] cursor-pointer"
                             onClick={() => {
-                                document.getElementById('hero-mobile')?.scrollIntoView({ behavior: 'smooth' });
+                                document.getElementById('component3-mobile')?.scrollIntoView({ behavior: 'smooth' });
                             }}
                         >
                             Главная
@@ -38,7 +38,7 @@ const PodvalMobile: FunctionComponent<FrameComponent7Type> = ({
                         <div
                             className="relative [text-decoration:underline] z-[1] cursor-pointer"
                             onClick={() => {
-                                document.getElementById('about-mobile')?.scrollIntoView({ behavior: 'smooth' });
+                                document.getElementById('how-it-works-mobile')?.scrollIntoView({ behavior: 'smooth' });
                             }}
                         >
                             Как это работает
@@ -64,7 +64,9 @@ const PodvalMobile: FunctionComponent<FrameComponent7Type> = ({
                         >
                             Оферта на оказание услуг
                         </div>
-                        <div className="relative [text-decoration:underline] z-[1]">
+                        <div className="relative [text-decoration:underline] z-[1] cursor-pointer"
+                            onClick={() => navigate("/info/policy")}
+                        >
                             Политика конфидициальности
                         </div>
                     </Box>

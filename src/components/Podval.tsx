@@ -92,6 +92,7 @@ const Podval: FunctionComponent<PodvalType> = ({ className = "" }) => {
                         variant="inherit"
                         variantMapping={{ inherit: "h3" }}
                         sx={{ fontWeight: "400" }}
+                        onClick={() => navigate("/info/policy")}
                     >
                         Политика конфидициальности
                     </Typography>

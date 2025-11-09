@@ -66,27 +66,27 @@ const Tariffs: FunctionComponent<FrameComponentType> = ({
                     Тарифы
                 </Typography>
 
-                <Box
-                    className="w-full max-w-[1200px] flex items-center justify-center gap-3 px-8 py-6 rounded-[20px] z-[1]"
-                    sx={{
-                        background: "linear-gradient(135deg, #ff6b35 0%, #ff8c42 50%, #ffa600 100%)",
-                        border: "3px solid #000",
-                        boxShadow: "0 8px 16px rgba(0, 0, 0, 0.3)"
-                    }}
-                >
-                    <Typography
-                        className="!m-0"
-                        variant="inherit"
-                        sx={{
-                            fontWeight: "700",
-                            fontSize: "28px",
-                            color: "#000",
-                            textShadow: "2px 2px 4px rgba(255, 255, 255, 0.3)"
-                        }}
-                    >
-                        🎃 Страшные скидки -70% 🎃
-                    </Typography>
-                </Box>
+                {/*<Box*/}
+                {/*    className="w-full max-w-[1200px] flex items-center justify-center gap-3 px-8 py-6 rounded-[20px] z-[1]"*/}
+                {/*    sx={{*/}
+                {/*        background: "linear-gradient(135deg, #ff6b35 0%, #ff8c42 50%, #ffa600 100%)",*/}
+                {/*        border: "3px solid #000",*/}
+                {/*        boxShadow: "0 8px 16px rgba(0, 0, 0, 0.3)"*/}
+                {/*    }}*/}
+                {/*>*/}
+                {/*    <Typography*/}
+                {/*        className="!m-0"*/}
+                {/*        variant="inherit"*/}
+                {/*        sx={{*/}
+                {/*            fontWeight: "700",*/}
+                {/*            fontSize: "28px",*/}
+                {/*            color: "#000",*/}
+                {/*            textShadow: "2px 2px 4px rgba(255, 255, 255, 0.3)"*/}
+                {/*        }}*/}
+                {/*    >*/}
+                {/*        🎃 Страшные скидки -70% 🎃*/}
+                {/*    </Typography>*/}
+                {/*</Box>*/}
 
                 <Box className="w-full flex items-start justify-center gap-24 max-w-[1200px] mq750:gap-12 mq450:gap-6">
                     <TariffComponent

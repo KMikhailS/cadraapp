@@ -20,10 +20,10 @@ const HowItWorks = ({ className = "" }: HowItWorksType) => {
     };
     return (
         <section
-            className={`self-stretch h-[350px] flex items-start !pt-0 !pb-[9px] !pl-[35px] !pr-[35px] box-border max-w-full text-left text-xl text-[#000] font-[Raleway] ${className}`}
+            className={`self-stretch h-[350px] flex items-center justify-center !pt-0 !pb-[9px] !pl-[35px] !pr-[35px] box-border max-w-full text-left text-xl text-[#000] font-[Raleway] ${className}`}
         >
-            <Box className="flex-1 flex flex-col items-start gap-[43px] max-w-full">
-                <Box className="self-stretch flex items-start !pt-0 !pb-0 !pl-[52px] !pr-[52px]">
+            <Box className="flex-1 flex flex-col items-center gap-[43px] max-w-full">
+                <Box id="how-it-works-mobile" className="w-full flex items-center justify-center !pt-0 !pb-0 !pl-0 !pr-0">
                     <Typography
                         className="!m-0 relative"
                         variant="inherit"
