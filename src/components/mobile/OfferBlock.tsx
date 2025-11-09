@@ -23,73 +23,55 @@ const OfferBlock = ({ className = "" }: OfferBlockType) => {
                         оффер от компаний:
                     </Typography>
                 </Box>
-                <Box className="self-stretch flex items-start !pt-0 !pb-0 !pl-3 !pr-0">
-                    <Box className="flex-1 flex items-start gap-[51px]">
-                        <img
-                            className="w-[125px] relative max-h-full object-cover"
-                            loading="lazy"
-                            alt=""
-                            src="/T-Bank-RU-logo-svg-1-11@2x.png"
-                        />
-                        <img
-                            className="w-[135px] relative max-h-full object-cover"
-                            loading="lazy"
-                            alt=""
-                            src="/60b886fe249293897653361@2x.png"
-                        />
-                    </Box>
-                </Box>
-                <Box className="w-[323px] flex flex-col items-end gap-[29px] max-w-full">
-                    <Box className="self-stretch flex flex-col items-start gap-[25px]">
-                        <Box className="self-stretch flex items-start !pt-0 !pb-0 !pl-[9px] !pr-[19px]">
-                            <Box className="flex-1 flex items-start gap-10">
-                                <img
-                                    className="w-[135px] relative max-h-full object-cover"
-                                    loading="lazy"
-                                    alt=""
-                                    src="/x5group-11@2x.png"
-                                />
-                                <img
-                                    className="w-[120px] relative max-h-full object-cover"
-                                    loading="lazy"
-                                    alt=""
-                                    src="/2GIS-031@2x.png"
-                                />
-                            </Box>
-                        </Box>
-                        <Box className="self-stretch flex items-start flex-wrap content-start gap-10">
-                            <Box className="flex-1 flex flex-col items-start !pt-[5px] !pb-0 !pl-0 !pr-0 box-border min-w-[91px]">
-                                <img
-                                    className="self-stretch relative max-w-full overflow-hidden max-h-full object-cover"
-                                    loading="lazy"
-                                    alt=""
-                                    src="/11@2x.png"
-                                />
-                            </Box>
-                            <img
-                                className="w-[143px] relative max-h-full object-cover"
-                                loading="lazy"
-                                alt=""
-                                src="/alfa-bank-2-1@2x.png"
-                            />
-                        </Box>
-                    </Box>
-                    <Box className="w-[311px] flex items-start justify-between gap-5">
-                        <img
-                            className="w-[117px] relative max-h-full object-cover"
-                            loading="lazy"
-                            alt=""
-                            src="/bjyxbmp9o7o5knvhnrxinh1ownac9nfd-11@2x.png"
-                        />
-                        <Box className="flex flex-col items-start !pt-[11px] !pb-0 !pl-0 !pr-0">
-                            <img
-                                className="self-stretch relative max-w-full overflow-hidden max-h-full object-cover"
-                                loading="lazy"
-                                alt=""
-                                src="/i-1@2x.png"
-                            />
-                        </Box>
-                    </Box>
+                <Box className="self-stretch grid grid-cols-2 gap-x-[51px] gap-y-[25px] !pl-3 !pr-0">
+                    <img
+                        className="w-[125px] h-[50px] object-contain"
+                        loading="lazy"
+                        alt=""
+                        src="/images/t-bank.svg"
+                    />
+                    <img
+                        className="w-[125px] h-[50px] object-contain"
+                        loading="lazy"
+                        alt=""
+                        src="/images/sber.svg"
+                    />
+                    <img
+                        className="w-[125px] h-[50px] object-contain"
+                        loading="lazy"
+                        alt=""
+                        src="/images/x5group.svg"
+                    />
+                    <img
+                        className="w-[125px] h-[50px] object-contain"
+                        loading="lazy"
+                        alt=""
+                        src="/images/2gis.svg"
+                    />
+                    <img
+                        className="w-[125px] h-[50px] object-contain"
+                        loading="lazy"
+                        alt=""
+                        src="/images/mts.svg"
+                    />
+                    <img
+                        className="w-[125px] h-[50px] object-contain"
+                        loading="lazy"
+                        alt=""
+                        src="/images/alfa-bank.png"
+                    />
+                    <img
+                        className="w-[125px] h-[50px] object-contain"
+                        loading="lazy"
+                        alt=""
+                        src="/images/rzd.svg"
+                    />
+                    <img
+                        className="w-[125px] h-[50px] object-contain"
+                        loading="lazy"
+                        alt=""
+                        src="/images/rosseti.png"
+                    />
                 </Box>
             </Box>
         </section>
