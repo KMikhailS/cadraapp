@@ -13,7 +13,7 @@ const FrameComponent = ({ className = "" }: FrameComponentType) => {
             <Box className="flex-1 flex flex-col items-start gap-[25px] max-w-full">
                 <Box className="self-stretch h-[21px] flex items-start !pt-0 !pb-0 !pl-[37px] !pr-[41px] box-border">
                     <Typography
-                        className="self-stretch w-[245px] relative inline-block"
+                        className="self-stretch w-[245px] relative inline-block whitespace-nowrap"
                         variant="inherit"
                         variantMapping={{ inherit: "b" }}
                         sx={{ fontWeight: "700" }}
@@ -60,10 +60,17 @@ const FrameComponent = ({ className = "" }: FrameComponentType) => {
                                     Доступно откликов сегодня
                                 </div>
                                 <Typography
-                                    className="w-full [border:none] [outline:none] inline-block bg-[transparent] h-7 relative font-bold text-[#000] text-left !p-0 z-[2]"
-                                    variantMapping={{ inherit: "input" }}
-                                    sx={{ fontFamily: "Raleway", fontSize: "24px" }}
-                                />
+                                    className="!m-0 h-7 relative text-[#000] inline-block z-[2]"
+                                    variant="inherit"
+                                    variantMapping={{ inherit: "h3" }}
+                                    sx={{
+                                        fontFamily: "Raleway",
+                                        fontWeight: "700",
+                                        fontSize: "24px",
+                                    }}
+                                >
+                                    200
+                                </Typography>
                             </Box>
                         </Box>
                     </Box>

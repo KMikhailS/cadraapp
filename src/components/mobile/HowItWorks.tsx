@@ -1,11 +1,23 @@
 import type {FunctionComponent} from "react";
 import { Typography, Box, Button } from "@mui/material";
+import {useNavigate} from "react-router";
+import {AuthService} from "../../services/auth.service.ts";
 
 export type HowItWorksType = {
     className?: string;
 };
 
 const HowItWorks = ({ className = "" }: HowItWorksType) => {
+    const navigate = useNavigate();
+
+    const handleFindJobClick = () => {
+        const hhRedirectUrl = AuthService.loginWithHH()
+        if (hhRedirectUrl === "") {
+            navigate('/search');
+        } else {
+            window.location.href = hhRedirectUrl;
+        }
+    };
     return (
         <section
             className={`self-stretch h-[350px] flex items-start !pt-0 !pb-[9px] !pl-[35px] !pr-[35px] box-border max-w-full text-left text-xl text-[#000] font-[Raleway] ${className}`}
@@ -40,13 +52,14 @@ const HowItWorks = ({ className = "" }: HowItWorksType) => {
                         <Box className="h-[111px] w-[248px] relative shadow-[0px_0px_2px_rgba(0,_0,_0,_0.25)] rounded-t-[15px] rounded-b-none bg-gray-02-10 z-[1]">
                             <Box className="absolute top-[0px] left-[0px] shadow-[0px_0px_2px_rgba(0,_0,_0,_0.25)] rounded-t-[15px] rounded-b-none bg-gray-02-10 w-full h-full hidden" />
                             <Button
+                                onClick={handleFindJobClick}
                                 className="absolute top-[42px] left-[35px] !pt-[9px] !pb-2.5 !pl-[60px] !pr-[53px] z-[2]"
                                 disableElevation
                                 variant="contained"
                                 sx={{
                                     textTransform: "none",
                                     color: "#000",
-                                    fontSize: "20",
+                                    fontSize: "28",
                                     background: "#8ee800",
                                     borderRadius: "9px",
                                     "&:hover": { background: "#8ee800" },

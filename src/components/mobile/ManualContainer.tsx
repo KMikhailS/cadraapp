@@ -41,7 +41,7 @@ const ManualContainer = ({
                             ☹️
                         </Typography>
                         <Typography
-                            className="w-[141px] relative inline-block"
+                            className="relative inline-block whitespace-nowrap"
                             variant="inherit"
                             variantMapping={{ inherit: "b" }}
                             sx={{
@@ -101,7 +101,7 @@ const ManualContainer = ({
                         className="w-[339.4px] h-[339.4px] absolute !!m-[0 important] top-[-11px] left-[-13px] object-contain z-[4]"
                         loading="lazy"
                         alt=""
-                        src="/Line-9.svg"
+                        src="/images/line.png"
                     />
                 </Box>
             </Box>
