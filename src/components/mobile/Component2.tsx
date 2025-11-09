@@ -5,7 +5,6 @@ export type Component2Type = {
     className?: string;
     prop?: string;
     prop1?: string;
-    prop2?: string;
     cadra?: string;
 
     /** Style props */
@@ -22,7 +21,6 @@ const Component2 = ({
                         ellipseBoxBackgroundColor,
                         prop,
                         prop1,
-                        prop2,
                         cadra,
                         cadraHeight,
                     }: Component2Type) => {
@@ -73,12 +71,17 @@ const Component2 = ({
                         </Typography>
                     </Box>
                 </Box>
-                <img
-                    className="w-[138px] h-[26px] relative z-[1]"
-                    loading="lazy"
-                    alt=""
-                    src={prop2}
-                />
+                <Box className="flex items-center gap-1 z-[1]">
+                    {[...Array(5)].map((_, index) => (
+                        <img
+                            key={index}
+                            className="w-[26px] h-[26px]"
+                            loading="lazy"
+                            alt="star"
+                            src="/images/star-5.png"
+                        />
+                    ))}
+                </Box>
             </Box>
             <div
                 className="w-[303px] h-[52px] relative text-[11px] font-light text-[#000] flex items-center z-[1]"

@@ -7,7 +7,6 @@ export type TestimonialsViewType = {
     prop?: string;
     prop1?: string;
     prop12?: string;
-    prop21?: string;
     cadra?: string;
     cadra1?: string;
     boxPadding?: string;
@@ -25,7 +24,6 @@ const TestimonialsView = ({
                               prop,
                               prop1,
                               prop12,
-                              prop21,
                               cadra,
                               cadra1,
                               boxPadding,
@@ -73,12 +71,17 @@ const TestimonialsView = ({
                                 </Typography>
                             </Box>
                         </Box>
-                        <img
-                            className="w-[138px] h-[26px] relative z-[1]"
-                            loading="lazy"
-                            alt=""
-                            src="/51.svg"
-                        />
+                        <Box className="flex items-center gap-1 z-[1]">
+                            {[...Array(5)].map((_, index) => (
+                                <img
+                                    key={index}
+                                    className="w-[26px] h-[26px]"
+                                    loading="lazy"
+                                    alt="star"
+                                    src="/images/star-5.png"
+                                />
+                            ))}
+                        </Box>
                     </Box>
                     <Box className="self-stretch h-[65px] flex items-start !pt-0 !pb-0 !pl-[5px] !pr-1.5 box-border text-[11px] text-[#000]">
                         <div className="self-stretch flex-1 relative font-light whitespace-pre-wrap flex items-center z-[1]">
@@ -95,7 +98,6 @@ const TestimonialsView = ({
                     ellipseBoxBackgroundColor={ellipseBoxBackgroundColor}
                     prop={prop}
                     prop1=" Елена Соколова"
-                    prop2="/51.svg"
                     cadra={cadra}
                     cadraHeight={cadraHeight}
                 />
@@ -105,28 +107,27 @@ const TestimonialsView = ({
                     ellipseBoxBackgroundColor={ellipseBoxBackgroundColor1}
                     prop={prop1}
                     prop1={prop12}
-                    prop2={prop21}
                     cadra={cadra1}
                     cadraHeight={cadraHeight1}
                 />
                 <Box className="w-[364px] rounded-[10px] bg-[#fafafa] flex items-start flex-wrap content-start !pt-3.5 !pb-[13px] !pl-3.5 !pr-3.5 box-border gap-[21px] max-w-full">
                     <Box className="h-[61px] w-[364px] relative rounded-[10px] bg-[#fafafa] hidden max-w-full" />
-                    <Button
-                        className="h-[34px] flex-1 !pt-2.5 !pb-2.5 !pl-[38px] !pr-6 box-border min-w-[100px] z-[1]"
-                        disableElevation
-                        variant="contained"
-                        sx={{
-                            textTransform: "none",
-                            color: "#fff",
-                            fontSize: "12",
-                            background: "#004dff",
-                            borderRadius: "10px",
-                            "&:hover": { background: "#004dff" },
-                            height: 34,
-                        }}
-                    >
-                        Другие отзывы
-                    </Button>
+                    {/*<Button*/}
+                    {/*    className="h-[34px] flex-1 !pt-2.5 !pb-2.5 !pl-[38px] !pr-6 box-border min-w-[100px] z-[1]"*/}
+                    {/*    disableElevation*/}
+                    {/*    variant="contained"*/}
+                    {/*    sx={{*/}
+                    {/*        textTransform: "none",*/}
+                    {/*        color: "#fff",*/}
+                    {/*        fontSize: "12",*/}
+                    {/*        background: "#004dff",*/}
+                    {/*        borderRadius: "10px",*/}
+                    {/*        "&:hover": { background: "#004dff" },*/}
+                    {/*        height: 34,*/}
+                    {/*    }}*/}
+                    {/*>*/}
+                    {/*    Другие отзывы*/}
+                    {/*</Button>*/}
                     <Button
                         className="h-[34px] flex-1 !pt-2.5 !pb-2.5 !pl-[31px] !pr-[31px] box-border min-w-[100px] z-[1]"
                         disableElevation
