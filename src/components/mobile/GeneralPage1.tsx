@@ -4,7 +4,6 @@ import Component3 from "./Component3.tsx";
 import FrameComponent from "./FrameComponent.tsx";
 import ManualContainer from "./ManualContainer.tsx";
 import HowItWorks from "./HowItWorks.tsx";
-import AiSuggestions from "./AiSuggestions.tsx";
 import OfferBlock from "./OfferBlock.tsx";
 import QuestionsLayout from "./QuestionsLayout.tsx";
 import ActionZone from "./ActionZone.tsx";
@@ -57,7 +56,7 @@ const GeneralPage1 = () => {
                 </Box>
             </Box>
             <Component3 />
-            <section className="self-stretch flex items-start !pt-0 !pb-[23px] !pl-9 !pr-[21px] text-left text-xl text-[#000] font-[Raleway]">
+            <section className="self-stretch flex items-start justify-center !pt-0 !pb-[23px] !pl-0 !pr-0 text-left text-xl text-[#000] font-[Raleway]">
                 <Box className="flex-1 flex flex-col items-center gap-[22px]">
                     <Box className="w-full flex items-center justify-center !pt-0 !pb-0 !pl-0 !pr-0 box-border">
                         <Typography
@@ -69,11 +68,8 @@ const GeneralPage1 = () => {
                             Работа найдётся быстрее.
                         </Typography>
                     </Box>
-                    <div className="w-[310px] h-[57px] relative text-base font-medium flex items-center text-center">
-                        Cadra отправляет отклики мгновенно
-                        <br />и пишет письма, которые выделяют вас
-                        <br />
-                        среди других.
+                    <div className="w-[310px] h-[57px] relative text-base font-medium flex items-center justify-center text-center">
+                        Cadra отправляет отклики мгновенно и пишет письма, которые выделяют вас среди других.
                     </div>
                 </Box>
             </section>
@@ -93,7 +89,6 @@ const GeneralPage1 = () => {
                 statsValuesGap1="1px"
             />
             <HowItWorks />
-            <AiSuggestions />
             <OfferBlock />
             <section id="tarifs-mobile"  className="self-stretch">
                 <TarifsMobile/>

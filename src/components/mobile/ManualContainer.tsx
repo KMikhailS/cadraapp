@@ -63,8 +63,7 @@ const ManualContainer = ({
                             variantMapping={{ inherit: "b" }}
                             sx={{ fontWeight: "700" }}
                         >
-                            Руководитель отдела по работе с <br />
-                            клиентами
+                            Руководитель отдела по работе с клиентами
                         </Typography>
                     </Box>
                     <Box className="self-stretch flex flex-col items-start gap-1.5 text-[10px] text-[#677283]">
@@ -98,7 +97,7 @@ const ManualContainer = ({
                         />
                     </Box>
                     <img
-                        className="w-[339.4px] h-[339.4px] absolute !!m-[0 important] top-[-11px] left-[-13px] object-contain z-[4]"
+                        className="w-[339.4px] h-[339.4px] absolute !!m-[0 important] top-[-5px] left-[-25px] object-contain z-[4]"
                         loading="lazy"
                         alt=""
                         src="/images/line.png"

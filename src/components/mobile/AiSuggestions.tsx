@@ -1,3 +1,7 @@
+// DEPRECATED: This component has been merged into HowItWorks.tsx
+// All functionality from AiSuggestions is now part of the unified HowItWorks component
+
+/*
 import type {FunctionComponent} from "react";
 import { Box, Typography } from "@mui/material";
 
@@ -8,12 +12,11 @@ export type AiSuggestionsType = {
 const AiSuggestions = ({ className = "" }: AiSuggestionsType) => {
     return (
         <section
-            className={`self-stretch flex items-center justify-center !pt-0 !pb-[23px] !pl-[35px] !pr-[35px] box-border max-w-full text-left text-xl text-[#000] font-[Raleway] ${className}`}
+            className={`self-stretch flex items-center justify-center !pt-10 !pb-[23px] !pl-[35px] !pr-[35px] box-border max-w-full text-left text-xl text-[#000] font-[Raleway] ${className}`}
         >
-            <Box className="flex flex-col items-center gap-11 max-w-full">
-                <Box className="w-[323px] h-[285px] shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] rounded-[15px] bg-gray-02-10 flex flex-col items-start !pt-[15px] !pb-0 !pl-[22px] !pr-[11px] box-border gap-[19px] max-w-full">
+            <Box className="flex flex-col items-center gap-8 max-w-full">
+                <Box className="w-[323px] shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] rounded-[15px] bg-gray-02-10 flex flex-col items-start !pt-[15px] !pb-3 !pl-[22px] !pr-[11px] box-border gap-[19px] max-w-full">
                     <Box className="w-[323px] h-[290px] relative shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] rounded-[15px] bg-gray-02-10 hidden max-w-full" />
-                    {/*<Box className="w-[248px] h-[111px] relative shadow-[0px_0px_2px_rgba(0,_0,_0,_0.25)] rounded-t-[15px] rounded-b-none bg-gray-02-10 hidden" />*/}
                     <Box className="self-stretch flex flex-col items-start gap-3">
                         <Typography
                             className="!m-0 relative z-[1]"
@@ -22,7 +25,7 @@ const AiSuggestions = ({ className = "" }: AiSuggestionsType) => {
                             sx={{ fontWeight: "700" }}
                         >{`ИИ подберет вакансии `}</Typography>
                         <Box className="self-stretch flex items-start !pt-0 !pb-0 !pl-px !pr-0 text-sm">
-                            <div className="h-[95px] flex-1 relative font-light whitespace-pre-wrap inline-block z-[1]">
+                            <div className="flex-1 relative font-light whitespace-pre-wrap inline-block z-[1] mb-2">
                                 ИИ проанализирует ваше резюме и подберёт релевантные вакансии.
                                 <br />
                                 Можно всё настроить самому по зарплате, опыту, графику, формату
@@ -30,7 +33,7 @@ const AiSuggestions = ({ className = "" }: AiSuggestionsType) => {
                             </div>
                         </Box>
                     </Box>
-                    <Box className="self-stretch h-[111px] flex items-start !pt-0 !pb-0 !pl-5 !pr-[22px] box-border">
+                    <Box className="self-stretch h-[111px] flex justify-center !pt-0 !pb-0 !pl-0 !pr-0 box-border">
                         <Box className="w-[248px] shadow-[0px_0px_2px_rgba(0,_0,_0,_0.25)] rounded-t-[15px] rounded-b-none bg-gray-02-10 flex flex-col items-start !pt-[7px] !pb-1.5 !pl-2 !pr-1.5 box-border relative gap-1.5 z-[2]">
                             <Box className="w-[248px] h-[111px] relative shadow-[0px_0px_2px_rgba(0,_0,_0,_0.25)] rounded-t-[15px] rounded-b-none bg-gray-02-10 hidden z-[0]" />
                             <Box className="w-32 h-[7px] absolute !!m-[0 important] top-[33px] right-[17px] rounded-[10px] bg-[#efefef] z-[3]" />
@@ -94,7 +97,7 @@ const AiSuggestions = ({ className = "" }: AiSuggestionsType) => {
                         </Box>
                     </Box>
                 </Box>
-                <Box className="w-[323px] h-[262px] shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] rounded-[15px] bg-gray-02-10 flex flex-col items-end !pt-[21px] !pb-0 !pl-[18px] !pr-[22px] box-border gap-2 max-w-full">
+                <Box className="w-[323px] shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] rounded-[15px] bg-gray-02-10 flex flex-col items-end !pt-[21px] !pb-3 !pl-[18px] !pr-[22px] box-border gap-2 max-w-full">
                     <Box className="w-[323px] h-[280px] relative shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] rounded-[15px] bg-gray-02-10 hidden max-w-full" />
                     <Box className="self-stretch flex flex-col items-start gap-[15px]">
                         <Typography
@@ -106,7 +109,7 @@ const AiSuggestions = ({ className = "" }: AiSuggestionsType) => {
                             Отправим отклики за вас
                         </Typography>
                         <Box className="self-stretch flex items-start !pt-0 !pb-0 !pl-[7px] !pr-0 text-sm">
-                            <div className="h-[95px] flex-1 relative font-light inline-block z-[1]">
+                            <div className="flex-1 relative font-light inline-block z-[1] mb-2">
                                 Вы больше не тратите время на отклики. Cadra отправляет до 200
                                 заявок в день, адаптирует резюме, пишет письма и показывает
                                 результат
@@ -144,3 +147,4 @@ const AiSuggestions = ({ className = "" }: AiSuggestionsType) => {
 };
 
 export default AiSuggestions as FunctionComponent<AiSuggestionsType>;
+*/

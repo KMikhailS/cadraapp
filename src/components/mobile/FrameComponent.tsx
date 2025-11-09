@@ -24,15 +24,14 @@ const FrameComponent = ({ className = "" }: FrameComponentType) => {
                 <Box className="w-[323px] shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] rounded-[15px] bg-gray-02-10 flex flex-col items-start !pt-[31px] !pb-[27px] !pl-5 !pr-3.5 box-border gap-[37px] max-w-full text-base">
                     <Box className="w-[323px] h-[340px] relative shadow-[0px_0px_4px_rgba(0,_0,_0,_0.25)] rounded-[15px] bg-gray-02-10 hidden max-w-full" />
                     <Box className="self-stretch flex flex-col items-start gap-[17px]">
-                        <Box className="self-stretch h-[38px] flex items-start !pt-0 !pb-0 !pl-[5px] !pr-0 box-border">
+                        <Box className="self-stretch flex items-start !pt-0 !pb-0 !pl-[5px] !pr-0 box-border">
                             <Typography
                                 className="self-stretch flex-1 relative z-[1]"
                                 variant="inherit"
                                 variantMapping={{ inherit: "b" }}
                                 sx={{ fontWeight: "700" }}
                             >
-                                Руководитель отдела по работе с <br />
-                                клиентами
+                                Руководитель отдела по работе с клиентами
                             </Typography>
                         </Box>
                         <Box className="self-stretch flex flex-col items-start gap-1.5 text-[10px] text-[#677283]">

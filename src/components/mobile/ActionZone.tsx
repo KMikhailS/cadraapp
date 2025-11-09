@@ -45,7 +45,7 @@ const ActionZone = ({ className = "" }: ActionZoneType) => {
                 <Box className="self-stretch flex items-start !pt-0 !pb-0 !pl-2 !pr-0.5">
                     <Button
                         onClick={handleFindJobClick}
-                        className="h-[50px] flex-1 !pt-4 !pb-[15px] !pl-[100px] !pr-[82px] box-border z-[1]"
+                        className="h-[50px] flex-1 !pt-4 !pb-[15px] box-border z-[1]"
                         disableElevation
                         variant="contained"
                         sx={{
@@ -56,6 +56,7 @@ const ActionZone = ({ className = "" }: ActionZoneType) => {
                             borderRadius: "9px",
                             "&:hover": { background: "#8ee800" },
                             height: 50,
+                            whiteSpace: "nowrap",
                         }}
                     >
                         Найти работу
