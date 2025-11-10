@@ -38,16 +38,19 @@ const QuestionCard = ({ question, answer, isOpen, onToggle }: Question & { isOpe
     return (
         <Box className="w-[364px] rounded-[10px] bg-[#fafafa] flex flex-col items-start !pt-[19px] !pb-[22px] !pl-5 !pr-[18px] box-border relative gap-[15px] max-w-full">
             <Box className="w-[364px] h-[120px] relative rounded-[10px] bg-[#fafafa] hidden max-w-full z-[0]" />
-            <div className="relative font-semibold z-[1] pr-6">
+            {/* Clickable question header - click anywhere to toggle */}
+            <div
+                className="relative font-semibold z-[1] pr-6 cursor-pointer w-full"
+                onClick={onToggle}
+            >
                 {question}
             </div>
             <img
-                className="w-[12px] h-[12px] absolute !!m-[0 important] top-[17px] right-[11px] z-[1] cursor-pointer"
+                className="w-[12px] h-[12px] absolute !!m-[0 important] top-[17px] right-[11px] z-[2] cursor-pointer pointer-events-none"
                 style={{ transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}
                 loading="lazy"
                 alt={isOpen ? "Свернуть" : "Развернуть"}
                 src="/images/polygon.png"
-                onClick={onToggle}
             />
             {isOpen && (
                 <div className="relative font-light z-[1]">
