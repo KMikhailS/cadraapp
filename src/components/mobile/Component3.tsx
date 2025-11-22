@@ -161,7 +161,7 @@ const Component3 = ({ className = "" }: Component3Type) => {
                 <img
                     className="w-[200px] absolute !!m-[0 important] right-[-20px] bottom-0 max-h-full object-cover z-[2] shrink-0"
                     alt=""
-                    src="/images/girl-2.png"
+                    src="/images/business-woman.png"
                 />
                 {/* Carousel Container */}
                 <div className="w-full absolute bottom-[16px] left-0 right-0 overflow-hidden carousel-container z-[3]">

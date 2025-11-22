@@ -5,6 +5,7 @@ import { Card, CardContent } from "./ui/card.tsx";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select.tsx";
 import { Dialog, DialogContent, DialogTitle } from "./ui/dialog.tsx";
 import api from "../services/api.ts";
+import { vacancyProcessingService } from "../services/vacancyProcessingService.ts";
 
 const EXPERIENCE_OPTIONS = [
     { id: "noExperience", name: "Нет опыта" },
@@ -76,7 +77,6 @@ export const ResumeDashboard = ({
     const [processId, setProcessId] = useState<string | null>(null);
     const [vacancyIds, setVacancyIds] = useState<number[]>([]);
     const [isPaused, setIsPaused] = useState(false);
-    const statusIntervalRef = useRef<number | null>(null);
 
     // Получение количества вакансий
     useEffect(() => {
@@ -199,222 +199,126 @@ export const ResumeDashboard = ({
     // Cleanup при размонтировании
     useEffect(() => {
         return () => {
-            if (statusIntervalRef.current) {
-                clearInterval(statusIntervalRef.current);
-            }
+            vacancyProcessingService.cleanup();
         };
     }, []);
-
-    // Функция для проверки статуса процесса
-    const checkStatus = async (currentProcessId: string, vacanciesCount: number) => {
-        try {
-            const statusResponse = await api.get(`vacancies/apply-status/${currentProcessId}`);
-            const { status, message, appliedVacancies } = statusResponse.data;
-
-            if (status === 'PROCESS') {
-                // Обновляем прогресс на основе appliedVacancies
-                const applied = appliedVacancies || 0;
-                setCurrentApplying(applied);
-                const progressValue = vacanciesCount > 0 ? (applied / vacanciesCount) * 100 : 0;
-                setProgress(Math.min(progressValue, 100));
-                return true; // Продолжаем опрос
-            } else if (status === 'COMPLETED') {
-                // Получаем финальный статус с точным количеством откликов
-                try {
-                    const finalStatusResponse = await api.get(`vacancies/final-status/${currentProcessId}`);
-                    const { appliedVacancies: finalAppliedVacancies } = finalStatusResponse.data;
-
-                    setProgress(100);
-                    setCurrentApplying(finalAppliedVacancies || vacanciesCount);
-                    setAppliedVacancies(finalAppliedVacancies || 0);
-                    setPhase('completed');
-                    setIsApplying(false);
-                    setCompletionCount(finalAppliedVacancies || 0);
-                    setShowCompletionDialog(true);
-                } catch (error) {
-                    console.error('Ошибка при получении финального статуса:', error);
-                    // В случае ошибки используем данные из текущего ответа
-                    setProgress(100);
-                    setCurrentApplying(appliedVacancies || vacanciesCount);
-                    setAppliedVacancies(appliedVacancies || 0);
-                    setPhase('completed');
-                    setIsApplying(false);
-                    setCompletionCount(appliedVacancies || 0);
-                    setShowCompletionDialog(true);
-                }
-                return false; // Прекращаем опрос
-            } else if (status === 'ERROR') {
-                // Показываем ошибку
-                setPhase('error');
-                setErrorMessage(message || 'Произошла ошибка при отправке откликов');
-                setDialogMessage('Произошла ошибка при отправке откликов');
-                setIsError(true);
-                setShowDialog(true);
-                setIsApplying(false);
-                return false; // Прекращаем опрос
-            }
-        } catch (error) {
-            console.error('Ошибка при проверке статуса:', error);
-            setPhase('error');
-            setErrorMessage('Произошла ошибка при проверке статуса');
-            setDialogMessage('Произошла ошибка при отправке откликов');
-            setIsError(true);
-            setShowDialog(true);
-            setIsApplying(false);
-            return false; // Прекращаем опрос
-        }
-        return false;
-    };
 
     const handleApply = async () => {
         if (isApplying || availableResponses === 0 || resume.vacanciesToApply === 0) return;
 
         setIsApplying(true);
-        setProgress(0);
-        setPhase('searching');
         setErrorMessage('');
 
-        try {
-            // Первый запрос - получение списка вакансий
-            const availableResponse = await api.get(`vacancies/available/${resume.id}`);
-            const { vacancyIds: fetchedVacancyIds, vacanciesCount } = availableResponse.data;
-
-            setFoundVacancies(vacanciesCount);
-            setVacancyIds(fetchedVacancyIds);
-
-            // Проверка на отсутствие вакансий
-            if (vacanciesCount === 0) {
-                setPhase('no_vacancies');
-                setIsApplying(false);
-                return;
-            }
-
-            setPhase('applying');
-            setProgress(0);
-            setCurrentApplying(0);
-
-            // Второй запрос - отправка откликов
-            const applyResponse = await api.post(`vacancies/apply/all/${resume.id}`, { vacancyIds: fetchedVacancyIds });
-            const { processId: newProcessId } = applyResponse.data;
-
-            setProcessId(newProcessId);
-
-            // Запускаем опрос статуса каждые 4 секунды
-            const statusInterval = setInterval(async () => {
-                const shouldContinue = await checkStatus(newProcessId, vacanciesCount);
-                if (!shouldContinue && statusIntervalRef.current) {
-                    clearInterval(statusIntervalRef.current);
-                    statusIntervalRef.current = null;
+        await vacancyProcessingService.handleApply(resume.id, {
+            onSearchStart: () => {
+                setProgress(0);
+            },
+            onProgressUpdate: (progress, currentApplying) => {
+                setProgress(progress);
+                setCurrentApplying(currentApplying);
+            },
+            onPhaseChange: (phase) => {
+                setPhase(phase);
+                if (phase === 'no_vacancies' || phase === 'completed') {
+                    setIsApplying(false);
                 }
-            }, 4000);
-
-            statusIntervalRef.current = statusInterval;
-
-            // Первая проверка статуса сразу после отправки
-            const shouldContinue = await checkStatus(newProcessId, vacanciesCount);
-            if (!shouldContinue && statusIntervalRef.current) {
-                clearInterval(statusIntervalRef.current);
-                statusIntervalRef.current = null;
+            },
+            onError: (message) => {
+                setErrorMessage(message);
+                setDialogMessage('Произошла ошибка при отправке откликов');
+                setIsError(true);
+                setShowDialog(true);
+                setIsApplying(false);
+            },
+            onCompletion: (count) => {
+                setCompletionCount(count);
+                setShowCompletionDialog(true);
+                setIsApplying(false);
+            },
+            onAppliedVacanciesUpdate: (count) => {
+                setAppliedVacancies(count);
+            },
+            onVacanciesFound: (ids, count) => {
+                setFoundVacancies(count);
+                setVacancyIds(ids);
+            },
+            onApplyingStart: (id) => {
+                setProcessId(id);
             }
-        } catch (error) {
-            console.error('Ошибка при получении списка вакансий или отправке откликов:', error);
-            setPhase('error');
-            setErrorMessage('Произошла ошибка при обработке запроса');
-            setDialogMessage('Произошла ошибка при отправке откликов');
-            setIsError(true);
-            setShowDialog(true);
-            setIsApplying(false);
-        }
+        });
     };
 
     const handleStop = async () => {
         if (!processId) return;
 
-        try {
-            await api.post(`vacancies/apply-status/${processId}`, {
-                status: "STOPPED",
-                vacancyIds: vacancyIds,
-                resumeId: resume.id
-            });
-
-            // Остановить интервал опроса
-            if (statusIntervalRef.current) {
-                clearInterval(statusIntervalRef.current);
-                statusIntervalRef.current = null;
+        await vacancyProcessingService.handleStop(processId, vacancyIds, resume.id, {
+            onPaused: () => {
+                setIsPaused(true);
+                setIsApplying(false);
+            },
+            onError: (message) => {
+                setDialogMessage(message);
+                setIsError(true);
+                setShowDialog(true);
             }
-
-            setIsPaused(true);
-            setIsApplying(false);
-        } catch (error) {
-            console.error('Ошибка при остановке отправки:', error);
-            setDialogMessage('Ошибка при остановке отправки');
-            setIsError(true);
-            setShowDialog(true);
-        }
+        });
     };
 
     const handleContinue = async () => {
         if (!processId) return;
 
-        try {
-            await api.post(`vacancies/apply-status/${processId}`, {
-                status: "PROCESS",
-                vacancyIds: vacancyIds,
-                resumeId: resume.id
-            });
-
-            setIsPaused(false);
-            setIsApplying(true);
-
-            // Возобновить опрос статуса
-            const interval = setInterval(async () => {
-                const shouldContinue = await checkStatus(processId, foundVacancies);
-                if (!shouldContinue && statusIntervalRef.current) {
-                    clearInterval(statusIntervalRef.current);
-                    statusIntervalRef.current = null;
+        await vacancyProcessingService.handleContinue(processId, vacancyIds, resume.id, foundVacancies, {
+            onProgressUpdate: (progress, currentApplying) => {
+                setProgress(progress);
+                setCurrentApplying(currentApplying);
+            },
+            onPhaseChange: (phase) => {
+                setPhase(phase);
+                if (phase === 'completed') {
+                    setIsApplying(false);
                 }
-            }, 4000);
-
-            statusIntervalRef.current = interval;
-
-            // Первая проверка сразу
-            const shouldContinue = await checkStatus(processId, foundVacancies);
-            if (!shouldContinue && statusIntervalRef.current) {
-                clearInterval(statusIntervalRef.current);
-                statusIntervalRef.current = null;
+            },
+            onError: (message) => {
+                setErrorMessage(message);
+                setDialogMessage('Произошла ошибка при отправке откликов');
+                setIsError(true);
+                setShowDialog(true);
+            },
+            onCompletion: (count) => {
+                setCompletionCount(count);
+                setShowCompletionDialog(true);
+                setIsApplying(false);
+            },
+            onAppliedVacanciesUpdate: (count) => {
+                setAppliedVacancies(count);
+            },
+            onResumed: () => {
+                setIsPaused(false);
+                setIsApplying(true);
             }
-        } catch (error) {
-            console.error('Ошибка при продолжении отправки:', error);
-            setDialogMessage('Ошибка при продолжении отправки');
-            setIsError(true);
-            setShowDialog(true);
-        }
+        });
     };
 
     const handleComplete = async () => {
         if (!processId) return;
 
-        try {
-            await api.post(`vacancies/apply-status/${processId}`, {
-                status: "COMPLETED",
-                resumeId: resume.id
-            });
-
-            // Остановить интервал
-            if (statusIntervalRef.current) {
-                clearInterval(statusIntervalRef.current);
-                statusIntervalRef.current = null;
+        await vacancyProcessingService.handleComplete(
+            processId,
+            resume.id,
+            appliedVacancies,
+            currentApplying,
+            {
+                onCompletion: (count) => {
+                    setCompletionCount(count);
+                    setShowCompletionDialog(true);
+                },
+                onError: (message) => {
+                    setDialogMessage(message);
+                    setIsError(true);
+                    setShowDialog(true);
+                }
             }
-
-            // Показать диалог завершения
-            setCompletionCount(appliedVacancies || currentApplying);
-            setShowCompletionDialog(true);
-        } catch (error) {
-            console.error('Ошибка при завершении отправки:', error);
-            setDialogMessage('Ошибка при завершении отправки');
-            setIsError(true);
-            setShowDialog(true);
-        }
+        );
     };
 
     return (

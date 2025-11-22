@@ -49,7 +49,7 @@ body {
 }
 
 .carousel-track {
-    animation: scroll-left 100s linear infinite;
+    animation: scroll-left 40s linear infinite;
 }
 
 .carousel-container:hover .carousel-track {

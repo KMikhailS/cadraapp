@@ -96,12 +96,12 @@ const ManualContainer = ({
                             statDivider={statsValuesStatDivider1}
                         />
                     </Box>
-                    <img
-                        className="w-[339.4px] h-[339.4px] absolute !!m-[0 important] top-[-5px] left-[-25px] object-contain z-[4]"
-                        loading="lazy"
-                        alt=""
-                        src="/images/line.png"
-                    />
+                    {/*<img*/}
+                    {/*    className="w-[339.4px] h-[339.4px] absolute !!m-[0 important] top-[-5px] left-[-25px] object-contain z-[4]"*/}
+                    {/*    loading="lazy"*/}
+                    {/*    alt=""*/}
+                    {/*    src="/images/line.png"*/}
+                    {/*/>*/}
                 </Box>
             </Box>
         </section>

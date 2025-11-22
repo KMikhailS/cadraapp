@@ -218,7 +218,7 @@ const TariffComponentMobile: FunctionComponent<TariffComponentProps> = ({
                     variant="contained"
                     className="z-[1]"
                     sx={{
-                        backgroundColor: "#fcc979",
+                        backgroundColor: "#8ee800",
                         color: "#000",
                         fontWeight: "700",
                         fontSize: "15px",
@@ -226,7 +226,7 @@ const TariffComponentMobile: FunctionComponent<TariffComponentProps> = ({
                         borderRadius: "20px",
                         textTransform: "none",
                         "&:hover": {
-                            backgroundColor: "#fbb860"
+                            backgroundColor: "#8ee800"
                         }
                     }}
                 >
