@@ -13,30 +13,69 @@ export type LkType = {
 
 const ProfileMobile: FunctionComponent<LkType> = ({className = ""}) => {
     const navigate = useNavigate();
-    const { data: userInfo, loading, error } = useApi<UserInfo>('/me');
-
-    if (loading) {
-        return (
-            <div className="min-h-screen flex items-center justify-center bg-gray-50">
-                <div className="text-center">
-                    <LoadingSpinner size="lg" />
-                    <p className="mt-4 text-gray-600">Загрузка профиля...</p>
-                </div>
-            </div>
-        );
-    }
-    if (error) {
-        return (
-            <div className="min-h-screen flex items-center justify-center bg-gray-50">
-                <div className="text-center">
-                    <p className="text-red-600 mb-4">Ошибка загрузки профиля: {error}</p>
-                    <Button onClick={() => window.location.reload()}>
-                        Повторить попытку
-                    </Button>
-                </div>
-            </div>
-        );
-    }
+    // const { data: userInfo, loading, error } = useApi<UserInfo>('/me');
+    //
+    // if (loading) {
+    //     return (
+    //         <div className="min-h-screen flex items-center justify-center bg-gray-50">
+    //             <div className="text-center">
+    //                 <LoadingSpinner size="lg" />
+    //                 <p className="mt-4 text-gray-600">Загрузка профиля...</p>
+    //             </div>
+    //         </div>
+    //     );
+    // }
+    // if (error) {
+    //     return (
+    //         <div className="min-h-screen flex items-center justify-center bg-gray-50">
+    //             <div className="text-center">
+    //                 <p className="text-red-600 mb-4">Ошибка загрузки профиля: {error}</p>
+    //                 <Button onClick={() => window.location.reload()}>
+    //                     Повторить попытку
+    //                 </Button>
+    //             </div>
+    //         </div>
+    //     );
+    // }
+    // Заглушка для userInfo
+    const userInfo: UserInfo = {
+        id: "12345",
+        phone: "+79991234567",
+        email: "test.user@example.com",
+        firstName: "Иван",
+        lastName: "Петров",
+        middleName: "Сергеевич",
+        showOnboarding: false,
+        isAnyTariffSelected: false,
+        message: null,
+        selectedTariff: {
+            isActive: true,
+            title: "Профессионал",
+            maxResponses: 100,
+            spentResponses: 35,
+            availableVacanciesForToday: 200
+        },
+        resumes: [
+            {
+                id: "resume-1",
+                title: "Frontend Developer (React/TypeScript)",
+                settings: null,
+                vacanciesToApply: 445
+            },
+            {
+                id: "resume-2",
+                settings: null,
+                title: "Full Stack JavaScript Developer с непреазойденным опытом разработки программ",
+                vacanciesToApply: 18
+            },
+            // {
+            //     id: "resume-3",
+            //     settings: null,
+            //     title: "Senior React Developer",
+            //     vacanciesToApply: 12
+            // }
+        ]
+    };
 
     return (
         <Box
@@ -63,15 +102,15 @@ const ProfileMobile: FunctionComponent<LkType> = ({className = ""}) => {
             >
                 {userInfo?.firstName} {userInfo?.lastName}
             </Typography>
-            <Box className="flex items-start !pt-0 !pb-0 !pl-px !pr-px text-[#979797] font-['Nunito_Sans']">
-                <Box className="flex flex-col items-start">
+            <Box className="w-full flex flex-col items-start text-[#979797] font-['Nunito_Sans']">
+                <Box className="flex flex-col items-start w-full">
                     <Typography
                         className="relative"
                         variant="inherit"
                         variantMapping={{inherit: "b"}}
                         sx={{letterSpacing: "0.3px", fontWeight: "700"}}
                     >
-                        ID пользователя
+                        Текущий тариф
                     </Typography>
                     <Typography
                         className="!m-0 relative text-[#000] !mt-2"
@@ -79,50 +118,90 @@ const ProfileMobile: FunctionComponent<LkType> = ({className = ""}) => {
                         variantMapping={{inherit: "h3"}}
                         sx={{fontWeight: "700", fontSize: "24px", letterSpacing: "0.3px"}}
                     >
-                        #{userInfo?.id || "Профиль не найден"}
+                        {userInfo?.selectedTariff?.title || "Подписка отсутствует"}
                     </Typography>
                 </Box>
+                <Button
+                    variant="contained"
+                    onClick={() => navigate('/subscription')}
+                    sx={{
+                        marginTop: "16px",
+                        backgroundColor: "#8ee800",
+                        color: "#000",
+                        borderRadius: "30px",
+                        padding: "10px 24px",
+                        textTransform: "none",
+                        fontFamily: "Inter, Helvetica",
+                        fontWeight: 500,
+                        fontSize: "16px",
+                        "&:hover": {
+                            backgroundColor: "#8ee800"
+                        }
+                    }}
+                >
+                    Изменить тариф
+                </Button>
             </Box>
-            <Box className="flex items-start !pt-0 !pb-0 !pl-px !pr-px text-[#979797] font-['Nunito_Sans']">
-                <Box className="flex flex-col items-start">
-                    <Typography
-                        className="relative"
-                        variant="inherit"
-                        variantMapping={{inherit: "b"}}
-                        sx={{letterSpacing: "0.3px", fontWeight: "700"}}
-                    >
-                        E-mail
-                    </Typography>
-                    <Typography
-                        className="!m-0 relative text-[#000] !mt-2"
-                        variant="inherit"
-                        variantMapping={{inherit: "h3"}}
-                        sx={{fontWeight: "700", fontSize: "24px", letterSpacing: "0.3px"}}
-                    >
-                        {userInfo?.email || "Email не добавлен"}
-                    </Typography>
-                </Box>
-            </Box>
-            <Box className="flex items-start !pt-0 !pb-0 !pl-px !pr-px text-[#979797] font-['Nunito_Sans']">
-                <Box className="flex flex-col items-start">
-                    <Typography
-                        className="relative"
-                        variant="inherit"
-                        variantMapping={{inherit: "b"}}
-                        sx={{letterSpacing: "0.3px", fontWeight: "700"}}
-                    >
-                        Номер телефона
-                    </Typography>
-                    <Typography
-                        className="!m-0 relative text-[#000] !mt-2"
-                        variant="inherit"
-                        variantMapping={{inherit: "h3"}}
-                        sx={{fontWeight: "700", fontSize: "24px", letterSpacing: "0.3px"}}
-                    >
-                        {userInfo?.phone || "Номер телефона не добавлен"}
-                    </Typography>
-                </Box>
-            </Box>
+            {/*<Box className="flex items-start !pt-0 !pb-0 !pl-px !pr-px text-[#979797] font-['Nunito_Sans']">*/}
+            {/*    <Box className="flex flex-col items-start">*/}
+            {/*        <Typography*/}
+            {/*            className="relative"*/}
+            {/*            variant="inherit"*/}
+            {/*            variantMapping={{inherit: "b"}}*/}
+            {/*            sx={{letterSpacing: "0.3px", fontWeight: "700"}}*/}
+            {/*        >*/}
+            {/*            ID пользователя*/}
+            {/*        </Typography>*/}
+            {/*        <Typography*/}
+            {/*            className="!m-0 relative text-[#000] !mt-2"*/}
+            {/*            variant="inherit"*/}
+            {/*            variantMapping={{inherit: "h3"}}*/}
+            {/*            sx={{fontWeight: "700", fontSize: "24px", letterSpacing: "0.3px"}}*/}
+            {/*        >*/}
+            {/*            #{userInfo?.id || "Профиль не найден"}*/}
+            {/*        </Typography>*/}
+            {/*    </Box>*/}
+            {/*</Box>*/}
+            {/*<Box className="flex items-start !pt-0 !pb-0 !pl-px !pr-px text-[#979797] font-['Nunito_Sans']">*/}
+            {/*    <Box className="flex flex-col items-start">*/}
+            {/*        <Typography*/}
+            {/*            className="relative"*/}
+            {/*            variant="inherit"*/}
+            {/*            variantMapping={{inherit: "b"}}*/}
+            {/*            sx={{letterSpacing: "0.3px", fontWeight: "700"}}*/}
+            {/*        >*/}
+            {/*            E-mail*/}
+            {/*        </Typography>*/}
+            {/*        <Typography*/}
+            {/*            className="!m-0 relative text-[#000] !mt-2"*/}
+            {/*            variant="inherit"*/}
+            {/*            variantMapping={{inherit: "h3"}}*/}
+            {/*            sx={{fontWeight: "700", fontSize: "24px", letterSpacing: "0.3px"}}*/}
+            {/*        >*/}
+            {/*            {userInfo?.email || "Email не добавлен"}*/}
+            {/*        </Typography>*/}
+            {/*    </Box>*/}
+            {/*</Box>*/}
+            {/*<Box className="flex items-start !pt-0 !pb-0 !pl-px !pr-px text-[#979797] font-['Nunito_Sans']">*/}
+            {/*    <Box className="flex flex-col items-start">*/}
+            {/*        <Typography*/}
+            {/*            className="relative"*/}
+            {/*            variant="inherit"*/}
+            {/*            variantMapping={{inherit: "b"}}*/}
+            {/*            sx={{letterSpacing: "0.3px", fontWeight: "700"}}*/}
+            {/*        >*/}
+            {/*            Номер телефона*/}
+            {/*        </Typography>*/}
+            {/*        <Typography*/}
+            {/*            className="!m-0 relative text-[#000] !mt-2"*/}
+            {/*            variant="inherit"*/}
+            {/*            variantMapping={{inherit: "h3"}}*/}
+            {/*            sx={{fontWeight: "700", fontSize: "24px", letterSpacing: "0.3px"}}*/}
+            {/*        >*/}
+            {/*            {userInfo?.phone || "Номер телефона не добавлен"}*/}
+            {/*        </Typography>*/}
+            {/*    </Box>*/}
+            {/*</Box>*/}
             <Box className="flex items-start !pt-0 !pb-0 !pl-px !pr-px text-[#979797] font-['Nunito_Sans']">
                 <Box className="flex flex-col items-start">
                     <Typography
@@ -166,45 +245,6 @@ const ProfileMobile: FunctionComponent<LkType> = ({className = ""}) => {
                             : (userInfo.selectedTariff.maxResponses - (userInfo.selectedTariff.spentResponses || 0))}
                     </Typography>
                 </Box>
-            </Box>
-            <Box className="w-full flex flex-col items-start text-[#979797] font-['Nunito_Sans']">
-                <Box className="flex flex-col items-start w-full">
-                    <Typography
-                        className="relative"
-                        variant="inherit"
-                        variantMapping={{inherit: "b"}}
-                        sx={{letterSpacing: "0.3px", fontWeight: "700"}}
-                    >
-                        Текущий тариф
-                    </Typography>
-                    <Typography
-                        className="!m-0 relative text-[#000] !mt-2"
-                        variant="inherit"
-                        variantMapping={{inherit: "h3"}}
-                        sx={{fontWeight: "700", fontSize: "24px", letterSpacing: "0.3px"}}
-                    >
-                        {userInfo?.selectedTariff?.title || "Подписка отсутствует"}
-                    </Typography>
-                </Box>
-                <Button
-                    variant="contained"
-                    onClick={() => navigate('/subscription')}
-                    sx={{
-                        marginTop: "16px",
-                        backgroundColor: "#5e47d2",
-                        borderRadius: "30px",
-                        padding: "10px 24px",
-                        textTransform: "none",
-                        fontFamily: "Inter, Helvetica",
-                        fontWeight: 500,
-                        fontSize: "16px",
-                        "&:hover": {
-                            backgroundColor: "#4d38b8"
-                        }
-                    }}
-                >
-                    Изменить подписку
-                </Button>
             </Box>
         </Box>
     );

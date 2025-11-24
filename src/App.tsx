@@ -27,20 +27,20 @@ const AppContent: React.FC = () => {
             <Route
                 path="/search"
                 element={
-                    // <LayoutMobile>
-                    //     <SearchMobile/>
-                    // </LayoutMobile>
-                    <ProtectedRoute>
-                        {isMobile ? (
-                            <LayoutMobile>
-                                <SearchMobile/>
-                            </LayoutMobile>
-                        ) : (
-                            <Layout>
-                                <Search/>
-                            </Layout>
-                        )}
-                    </ProtectedRoute>
+                    <LayoutMobile>
+                        <SearchMobile/>
+                    </LayoutMobile>
+                    // <ProtectedRoute>
+                    //     {isMobile ? (
+                    //         <LayoutMobile>
+                    //             <SearchMobile/>
+                    //         </LayoutMobile>
+                    //     ) : (
+                    //         <Layout>
+                    //             <Search/>
+                    //         </Layout>
+                    //     )}
+                    // </ProtectedRoute>
                 }
             />
             <Route
@@ -62,17 +62,20 @@ const AppContent: React.FC = () => {
             <Route
                 path="/profile"
                 element={
-                    <ProtectedRoute>
-                        {isMobile ? (
-                            <LayoutMobile>
-                                <ProfileMobile/>
-                            </LayoutMobile>
-                        ) : (
-                            <Layout>
-                                <Profile/>
-                            </Layout>
-                        )}
-                    </ProtectedRoute>
+                    <LayoutMobile>
+                        <ProfileMobile/>
+                    </LayoutMobile>
+                    // <ProtectedRoute>
+                    //     {isMobile ? (
+                    //         <LayoutMobile>
+                    //             <ProfileMobile/>
+                    //         </LayoutMobile>
+                    //     ) : (
+                    //         <Layout>
+                    //             <Profile/>
+                    //         </Layout>
+                    //     )}
+                    // </ProtectedRoute>
                 }
             />
             <Route
@@ -91,17 +94,20 @@ const AppContent: React.FC = () => {
             <Route
                 path="/subscription"
                 element={
-                    <ProtectedRoute>
-                        {isMobile ? (
-                            <LayoutMobile>
-                                <TarifsMobile inside={true}/>
-                            </LayoutMobile>
-                        ) : (
-                            <Layout>
-                                <Tariffs inside={true}/>
-                            </Layout>
-                        )}
-                    </ProtectedRoute>
+                    <LayoutMobile>
+                        <TarifsMobile inside={true}/>
+                    </LayoutMobile>
+                    // <ProtectedRoute>
+                    //     {isMobile ? (
+                    //         <LayoutMobile>
+                    //             <TarifsMobile inside={true}/>
+                    //         </LayoutMobile>
+                    //     ) : (
+                    //         <Layout>
+                    //             <Tariffs inside={true}/>
+                    //         </Layout>
+                    //     )}
+                    // </ProtectedRoute>
                 }
             />
             <Route path="/oauth-callback" element={<OAuthCallback/>}/>

@@ -224,22 +224,65 @@ const SearchMobile: FunctionComponent<SearchType> = ({ className = "", userInfo 
                             </Typography>
                         </Box>
                     ) : userInfo?.resumes && userInfo.resumes.length > 0 ? (
-                        userInfo.resumes.map((resume, index) => (
-                            <ResumeCardMobile
-                                key={resume.id}
-                                ref={index === 0 ? firstResumeCardRef : null}
-                                resume={resume}
-                                // selectedTariff={userInfo?.selectedTariff ?? null}
-                                onResponses={() => {
-                                    setSelectedResume(resume);
-                                    setViewMode('responses');
-                                }}
-                                onConfigure={() => {
-                                    setSelectedResume(resume);
-                                    setViewMode('settings');
-                                }}
-                            />
-                        ))
+                        <>
+                            {userInfo.resumes.map((resume, index) => (
+                                <ResumeCardMobile
+                                    key={resume.id}
+                                    ref={index === 0 ? firstResumeCardRef : null}
+                                    resume={resume}
+                                    // selectedTariff={userInfo?.selectedTariff ?? null}
+                                    onResponses={() => {
+                                        setSelectedResume(resume);
+                                        setViewMode('responses');
+                                    }}
+                                    onConfigure={() => {
+                                        setSelectedResume(resume);
+                                        setViewMode('settings');
+                                    }}
+                                />
+                            ))}
+                            <Box className="bg-white rounded-[20px] p-4">
+                                {userInfo?.selectedTariff && userInfo.selectedTariff.isActive && (
+                                    <Typography
+                                        className="text-center text-gray-700 mb-3"
+                                        variant="inherit"
+                                        variantMapping={{ inherit: "p" }}
+                                        sx={{ fontFamily: "Raleway", fontWeight: "600", fontSize: "16px", margin: 0, marginBottom: "12px" }}
+                                    >
+                                        Текущий тариф
+                                    </Typography>
+                                )}
+                                <Box
+                                    ref={tariffButtonRef}
+                                    className={`w-3/4 mx-auto bg-[#8ee800] rounded-[20px] p-4 flex items-center justify-center ${
+                                        userInfo?.selectedTariff && userInfo.selectedTariff.isActive ? '' : 'cursor-pointer'
+                                    }`}
+                                    onClick={userInfo?.selectedTariff && userInfo.selectedTariff.isActive ? undefined : () => navigate('/subscription')}
+                                >
+                                    <Typography
+                                        className="text-black"
+                                        variant="inherit"
+                                        variantMapping={{ inherit: "h2" }}
+                                        sx={{ fontFamily: "Raleway", fontWeight: "700", fontSize: "20px", margin: 0 }}
+                                    >
+                                        {userInfo?.selectedTariff && userInfo.selectedTariff.isActive
+                                            ? userInfo.selectedTariff.title
+                                            : "Оформить тариф"}
+                                    </Typography>
+                                </Box>
+                                {userInfo?.selectedTariff && userInfo.selectedTariff.isActive && (
+                                    <Typography
+                                        className="text-center text-gray-700 mt-3 cursor-pointer"
+                                        variant="inherit"
+                                        variantMapping={{ inherit: "p" }}
+                                        sx={{ fontFamily: "Raleway", fontWeight: "600", fontSize: "16px", margin: 0, marginTop: "12px" }}
+                                        onClick={() => navigate('/subscription')}
+                                    >
+                                        Изменить тариф
+                                    </Typography>
+                                )}
+                            </Box>
+                        </>
                     ) : (
                         <Box className="w-3/4 mx-auto mt-auto mb-6">
                             <Typography
@@ -251,25 +294,6 @@ const SearchMobile: FunctionComponent<SearchType> = ({ className = "", userInfo 
                             </Typography>
                         </Box>
                     )}
-                </Box>
-
-                <Box className="w-3/4 mx-auto mt-30 mb-6">
-                    <Box
-                        ref={tariffButtonRef}
-                        className="bg-[#fcc979] rounded-[20px] p-4 flex items-center justify-center cursor-pointer"
-                        onClick={() => navigate('/subscription')}
-                    >
-                        <Typography
-                            className="text-black"
-                            variant="inherit"
-                            variantMapping={{ inherit: "h2" }}
-                            sx={{ fontFamily: "Raleway", fontWeight: "700", fontSize: "20px", margin: 0 }}
-                        >
-                            {userInfo?.selectedTariff && userInfo.selectedTariff.isActive
-                                ? "Изменить тариф"
-                                : "Оформить тариф"}
-                        </Typography>
-                    </Box>
                 </Box>
             </Box>
 

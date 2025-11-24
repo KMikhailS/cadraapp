@@ -1,10 +1,11 @@
 import type { FunctionComponent } from "react";
 import { useState } from "react";
-import { useNavigate } from "react-router";
+import { useNavigate, useLocation } from "react-router";
 
 const HamburgerMenu: FunctionComponent = () => {
     const [isOpen, setIsOpen] = useState(false);
     const navigate = useNavigate();
+    const location = useLocation();
 
     const handleMenuClick = () => {
         setIsOpen(true);
@@ -35,6 +36,11 @@ const HamburgerMenu: FunctionComponent = () => {
                 break;
         }
     };
+
+    // Не показываем меню на главной странице
+    if (location.pathname === '/') {
+        return null;
+    }
 
     return (
         <>
