@@ -66,12 +66,11 @@ export class ProcessTariffService {
                 setErrorDialogMessage(response.data);
                 setIsErrorDialogOpen(true);
             } else {
-                // Успешная активация - перенаправляем на /search
+                // Успешная активация - перенаправляем на /search с перезагрузкой
                 if (navigate) {
                     navigate('/search', { replace: true });
-                } else {
-                    window.location.reload();
                 }
+                window.location.reload();
             }
         } catch (error) {
             console.error('Failed to activate promo tariff:', error);
