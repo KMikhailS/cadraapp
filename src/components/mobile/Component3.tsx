@@ -69,7 +69,7 @@ const Component3 = ({ className = "" }: Component3Type) => {
                         <Box className="w-[278px] flex items-start !pt-0 !pb-0 !pl-0.5 !pr-0.5 box-border">
                             <Box className="flex-1 flex items-start">
                                 <Box className="h-[76px] flex-1 relative">
-                                    <Box className="absolute top-[37px] left-[164px] rounded-[10px] bg-[#a5ff05] w-[88px] h-[39px] z-[1]" />
+                                    <Box className="absolute top-[42px] left-[164px] rounded-[9px] bg-[#a5ff05] w-[95px] h-[40px] z-[1]" />
                                     <Typography
                                         className="!m-0 absolute top-[0px] left-[0px] flex items-center w-full h-full z-[2]"
                                         variant="inherit"

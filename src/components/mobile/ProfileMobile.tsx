@@ -40,7 +40,7 @@ const ProfileMobile: FunctionComponent<LkType> = ({className = ""}) => {
 
     return (
         <Box
-            className={`bg-[#fff] max-w-full overflow-hidden flex flex-col items-start !pt-[131px] !pb-[100px] !pl-[33px] !pr-[33px] box-border gap-[23px] leading-[normal] tracking-[normal] text-left text-base text-[#000] font-[Raleway] ${className}`}
+            className={`bg-[#fff] max-w-full overflow-hidden flex flex-col items-start !pt-[88px] !pb-[100px] !pl-[33px] !pr-[33px] box-border gap-[23px] leading-[normal] tracking-[normal] text-left text-base text-[#000] font-[Raleway] ${className}`}
         >
             <Box className="absolute top-[20px] left-[20px]">
                 <HamburgerMenu/>

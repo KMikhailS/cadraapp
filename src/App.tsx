@@ -9,16 +9,15 @@ import {Layout} from "./components/Layout.tsx";
 import {LayoutMobile} from "./components/mobile/LayoutMobile.tsx";
 import {Profile} from "./components/Profile.tsx";
 import CadraGeneralPage from "./components/CadraGeneralPage.tsx";
-// import MobileGeneralPage from "./components/mobile/MobileGeneralPage.tsx";
 import {useMediaQuery} from 'react-responsive';
 import SearchMobile from "./components/mobile/SearchMobile.tsx";
 import StatisticMobile from "./components/mobile/StatisticMobile.tsx";
-import TarifsDashboardMobile from "./components/mobile/TarifsDashboardMobile.tsx";
 import ProfileMobile from "./components/mobile/ProfileMobile.tsx";
 import Tariffs from "./components/Tariffs.tsx";
 import Offerta from "./components/Offerta.tsx";
 import GeneralPage1 from "./components/mobile/GeneralPage1.tsx";
 import Policy from './components/Policy.tsx';
+import TarifsMobile from "./components/mobile/TarifsMobile.tsx";
 
 const AppContent: React.FC = () => {
     const isMobile = useMediaQuery({maxWidth: 1350});
@@ -95,11 +94,11 @@ const AppContent: React.FC = () => {
                     <ProtectedRoute>
                         {isMobile ? (
                             <LayoutMobile>
-                                <TarifsDashboardMobile/>
+                                <TarifsMobile inside={true}/>
                             </LayoutMobile>
                         ) : (
                             <Layout>
-                                <Tariffs/>
+                                <Tariffs inside={true}/>
                             </Layout>
                         )}
                     </ProtectedRoute>

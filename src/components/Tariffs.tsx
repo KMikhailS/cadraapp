@@ -1,20 +1,31 @@
-import {type FunctionComponent, useEffect} from "react";
+import {type FunctionComponent, useEffect, useState, useRef} from "react";
 import { Box, Typography } from "@mui/material";
 import TariffComponent from "./TariffComponent.tsx";
+import PromoTariffBanner from "./PromoTariffBanner.tsx";
 import { useSearchParams } from 'react-router';
 import { AuthService } from '../services/auth.service';
+import api from '../services/api';
+import { useAuth } from '../contexts/AuthContext';
 import type { UserInfo } from '../types/auth.types';
 
 export type FrameComponentType = {
     className?: string;
     userInfo?: UserInfo;
+    inside?: boolean;
 };
 
 const Tariffs: FunctionComponent<FrameComponentType> = ({
     className = "",
     userInfo,
+    inside = false,
 }) => {
     const [searchParams, setSearchParams] = useSearchParams();
+    const { isAuthenticated } = useAuth();
+    const [showPromoTariff, setShowPromoTariff] = useState(true);
+
+    // Ref для секции тарифов
+    const tariffsRef = useRef<HTMLDivElement>(null);
+    const [isInView, setIsInView] = useState(false);
 
     // Обработка токенов после возврата с оплаты
     useEffect(() => {
@@ -51,11 +62,54 @@ const Tariffs: FunctionComponent<FrameComponentType> = ({
         handlePaymentCallback();
     }, [searchParams, setSearchParams]);
 
+    // Проверяем, нужно ли показывать пробный тариф
+    useEffect(() => {
+        const checkTariffAvailability = async () => {
+            if (isAuthenticated) {
+                try {
+                    const response = await api.get<boolean>('/users/has-selected-tariffs');
+                    // Если у пользователя есть выбранные тарифы, скрываем пробный
+                    setShowPromoTariff(!response.data);
+                } catch (error) {
+                    console.error('Failed to check tariff availability:', error);
+                    // В случае ошибки показываем пробный тариф
+                    setShowPromoTariff(true);
+                }
+            } else {
+                // Для неавторизованных пользователей показываем пробный тариф
+                setShowPromoTariff(true);
+            }
+        };
+
+        checkTariffAvailability();
+    }, [isAuthenticated]);
+
+    // IntersectionObserver для отслеживания видимости
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                setIsInView(entry.isIntersecting);
+            },
+            {
+                threshold: 0.1, // Показывать баннер, когда 10% секции видимо
+                rootMargin: '0px 0px -100px 0px', // Показывать раньше, когда до края 100px
+            }
+        );
+
+        if (tariffsRef.current) {
+            observer.observe(tariffsRef.current);
+        }
+
+        return () => observer.disconnect();
+    }, []);
+
     return (
-        <main
-            id="tariffs"
-            className={`self-stretch h-[1164px] flex items-start justify-center !pt-0 !pb-[234px] !pl-0 !pr-0 box-border max-w-full mq750:!pb-[99px] mq750:box-border mq1225:!pb-[152px] mq1225:box-border ${className}`}
-        >
+        <>
+            <main
+                ref={tariffsRef}
+                id="tariffs"
+                className={`self-stretch h-[1164px] flex items-start justify-center !pt-0 !pb-[234px] !pl-0 !pr-0 box-border max-w-full mq750:!pb-[99px] mq750:box-border mq1225:!pb-[152px] mq1225:box-border ${className}`}
+            >
             <Box className="w-full max-w-[1440px] flex flex-col items-center !pt-[79px] !pb-[82px] !pl-24 !pr-24 box-border gap-[93px] mq750:!pl-12 mq750:!pr-12 mq450:!pl-5 mq450:!pr-5 mq450:!pt-[33px] mq450:!pb-[34px] mq450:gap-[46px] mq1050:!pt-[51px] mq1050:!pb-[53px]">
                 <Typography
                     className="!m-0 relative flex items-center justify-center text-center z-[1] mq750:text-[51px] mq450:text-[38px]"
@@ -66,29 +120,8 @@ const Tariffs: FunctionComponent<FrameComponentType> = ({
                     Тарифы
                 </Typography>
 
-                {/*<Box*/}
-                {/*    className="w-full max-w-[1200px] flex items-center justify-center gap-3 px-8 py-6 rounded-[20px] z-[1]"*/}
-                {/*    sx={{*/}
-                {/*        background: "linear-gradient(135deg, #ff6b35 0%, #ff8c42 50%, #ffa600 100%)",*/}
-                {/*        border: "3px solid #000",*/}
-                {/*        boxShadow: "0 8px 16px rgba(0, 0, 0, 0.3)"*/}
-                {/*    }}*/}
-                {/*>*/}
-                {/*    <Typography*/}
-                {/*        className="!m-0"*/}
-                {/*        variant="inherit"*/}
-                {/*        sx={{*/}
-                {/*            fontWeight: "700",*/}
-                {/*            fontSize: "28px",*/}
-                {/*            color: "#000",*/}
-                {/*            textShadow: "2px 2px 4px rgba(255, 255, 255, 0.3)"*/}
-                {/*        }}*/}
-                {/*    >*/}
-                {/*        🎃 Страшные скидки -70% 🎃*/}
-                {/*    </Typography>*/}
-                {/*</Box>*/}
-
                 <Box className="w-full flex items-start justify-center gap-24 max-w-[1200px] mq750:gap-12 mq450:gap-6">
+
                     <TariffComponent
                         title="Старт"
                         price={750}
@@ -132,6 +165,14 @@ const Tariffs: FunctionComponent<FrameComponentType> = ({
                 </Box>
             </Box>
         </main>
+
+        {/* Фиксированный баннер пробного тарифа */}
+        <PromoTariffBanner
+            userInfo={userInfo}
+            isVisible={inside ? showPromoTariff : (showPromoTariff && isInView)}
+            inside={inside}
+        />
+        </>
     );
 };
 

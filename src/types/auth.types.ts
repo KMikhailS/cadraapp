@@ -44,6 +44,7 @@ export interface UserInfo {
     selectedTariff: SelectedTariff | null;
     resumes: Resume[];
     showOnboarding: boolean | null;
+    isAnyTariffSelected: boolean | null;
     message: string | null | undefined;
 }
 

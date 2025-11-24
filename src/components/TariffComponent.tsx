@@ -8,8 +8,8 @@ import {
     DialogHeader,
     DialogTitle,
 } from "./ui/dialog";
-import {useAuth} from "../contexts/AuthContext.tsx";
-import {AuthService} from "../services/auth.service.ts";
+import {useNavigate} from "react-router";
+import {ProcessTariffService} from "../services/processTariffService";
 
 type TariffComponentProps = {
     title: string;
@@ -29,13 +29,14 @@ const TariffComponent: FunctionComponent<TariffComponentProps> = ({
                                                                       totalResponses,
                                                                       userInfo,
                                                                   }) => {
-    const { isAuthenticated } = useAuth();
     const [paymentLoading, setPaymentLoading] = useState(false);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
     const [isAuthDialogOpen, setIsAuthDialogOpen] = useState(false);
     const [isErrorDialogOpen, setIsErrorDialogOpen] = useState(false);
+    const [errorDialogMessage, setErrorDialogMessage] = useState("Произошла ошибка запроса профиля пользователя");
     const [email, setEmail] = useState("");
     const [emailError, setEmailError] = useState("");
+    const navigate = useNavigate();
 
     const validateEmail = (email: string): boolean => {
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -43,42 +44,16 @@ const TariffComponent: FunctionComponent<TariffComponentProps> = ({
     };
 
     const handleOpenDialog = async () => {
-        // Если есть email в userInfo, сразу создаем платеж
-        if (userInfo?.email) {
-            handlePaymentSubmit(userInfo.email);
-            return;
-        }
-
-        // Проверяем авторизован ли пользователь
-        if (!isAuthenticated) {
-            // Перенаправляем на страницу авторизации HH
-            const hhRedirectUrl = AuthService.loginWithHH();
-            if (hhRedirectUrl !== "") {
-                window.location.href = hhRedirectUrl;
-            }
-            return;
-        }
-
-        // Если авторизован, но нет email в userInfo, получаем данные через /me
-        try {
-            const response = await api.get<UserInfo>('/me');
-            if (response.data.email) {
-                // Если получили email, создаем платеж
-                handlePaymentSubmit(response.data.email);
-            } else if (userInfo?.phone) {
-                // Если нет email, но есть phone, создаем платеж с phone
-                handlePaymentSubmit(undefined, userInfo.phone);
-            } else {
-                // Если нет ни email, ни phone, показываем диалог для ввода
-                setIsDialogOpen(true);
-                setEmail("");
-                setEmailError("");
-            }
-        } catch (error) {
-            console.error('Failed to fetch user info:', error);
-            // В случае ошибки показываем диалог с ошибкой
-            setIsErrorDialogOpen(true);
-        }
+        await ProcessTariffService.handleOpenDialog(price, userInfo, {
+            setPaymentLoading,
+            setErrorDialogMessage,
+            setIsErrorDialogOpen,
+            setIsDialogOpen,
+            setEmail,
+            setEmailError,
+            handlePaymentSubmit,
+            navigate
+        });
     };
 
     const handleCloseDialog = () => {
@@ -159,20 +134,6 @@ const TariffComponent: FunctionComponent<TariffComponentProps> = ({
                         {title}
                     </Typography>
                     <Box className="flex flex-col items-center gap-[4px]">
-                        {/*<Typography*/}
-                        {/*    className="!m-0 relative"*/}
-                        {/*    variant="inherit"*/}
-                        {/*    variantMapping={{ inherit: "p" }}*/}
-                        {/*    sx={{*/}
-                        {/*        fontWeight: "500",*/}
-                        {/*        letterSpacing: "0.3px",*/}
-                        {/*        fontSize: "30px",*/}
-                        {/*        color: "#555",*/}
-                        {/*        textDecoration: "line-through"*/}
-                        {/*    }}*/}
-                        {/*>*/}
-                        {/*    {price} ₽*/}
-                        {/*</Typography>*/}
                         <Typography
                             className="!m-0 relative"
                             variant="inherit"
@@ -234,7 +195,7 @@ const TariffComponent: FunctionComponent<TariffComponentProps> = ({
                         }
                     }}
                 >
-                    Оформить тариф
+                    {price === 0 ? "Попробовать бесплатно" : "Оформить тариф"}
                 </Button>
                 {paymentLoading && (
                     <div
@@ -355,7 +316,7 @@ const TariffComponent: FunctionComponent<TariffComponentProps> = ({
                 <DialogContent className="sm:max-w-[425px] mx-4">
                     <DialogHeader>
                         <DialogTitle className="text-center text-lg font-semibold">
-                            Произошла ошибка запроса профиля пользователя
+                            {errorDialogMessage}
                         </DialogTitle>
                     </DialogHeader>
                     <div className="flex justify-center py-4">
