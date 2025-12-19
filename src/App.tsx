@@ -1,6 +1,7 @@
 import React from 'react';
 import {BrowserRouter as Router, Routes, Route} from 'react-router';
 import {AuthProvider} from './contexts/AuthContext';
+import {VacancyProcessProvider} from './contexts/VacancyProcessContext';
 import {ProtectedRoute} from './components/ProtectedRoute';
 import {OAuthCallback} from './components/OAuthCallback';
 import {Search} from "./components/Search.tsx";
@@ -140,7 +141,9 @@ function App() {
     return (
         <Router>
             <AuthProvider>
-                <AppContent/>
+                <VacancyProcessProvider>
+                    <AppContent/>
+                </VacancyProcessProvider>
             </AuthProvider>
         </Router>
     );

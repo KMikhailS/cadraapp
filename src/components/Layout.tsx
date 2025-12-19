@@ -168,7 +168,7 @@ export const Layout = ({ children }: LayoutProps): JSX.Element => {
                                 style={{ fontFamily: 'Raleway', fontWeight: 700 }}
                                 onClick={() => navigate('/subscription')}
                             >
-                                Пополнить
+                                Изменить тариф
                             </button>
                         </div>
                     </div>

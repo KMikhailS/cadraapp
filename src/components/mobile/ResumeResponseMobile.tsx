@@ -4,6 +4,7 @@ import HamburgerMenu from "./HamburgerMenu";
 import type { Resume, SelectedTariff } from "../../types/auth.types";
 import api from "../../services/api.ts";
 import { vacancyProcessingService } from "../../services/vacancyProcessingService.ts";
+import { useVacancyProcess } from "../../contexts/VacancyProcessContext";
 
 export type ResumeResponseMobileProps = {
     className?: string;
@@ -19,22 +20,67 @@ const ResumeResponseMobile: FunctionComponent<ResumeResponseMobileProps> = ({
     onBack
 }) => {
     const [resume, setResume] = useState<Resume>(initialResume);
-    const [isApplying, setIsApplying] = useState(false);
     const [showDialog, setShowDialog] = useState(false);
-    const [progress, setProgress] = useState(0);
-    const [phase, setPhase] = useState<'idle' | 'searching' | 'applying' | 'error' | 'no_vacancies' | 'completed'>('idle');
-    const [foundVacancies, setFoundVacancies] = useState(0);
-    const [currentApplying, setCurrentApplying] = useState(0);
-    const [errorMessage, setErrorMessage] = useState('');
-    const [appliedVacancies, setAppliedVacancies] = useState(0);
     const [isLoadingVacancies, setIsLoadingVacancies] = useState(false);
-
-    // Process control states
-    const [processId, setProcessId] = useState<string | null>(null);
-    const [vacancyIds, setVacancyIds] = useState<number[]>([]);
-    const [isPaused, setIsPaused] = useState(false);
     const [showCompletionDialog, setShowCompletionDialog] = useState(false);
     const [completionCount, setCompletionCount] = useState(0);
+    const [showMessageDialog, setShowMessageDialog] = useState(false);
+    const [apiMessage, setApiMessage] = useState("");
+
+    // Use context for persistent state
+    const { state, updateState, clearState, hasActiveProcess } = useVacancyProcess(resume.id);
+
+    // Destructure state for easier access
+    const {
+        isApplying,
+        isPaused,
+        progress,
+        phase,
+        foundVacancies,
+        currentApplying,
+        appliedVacancies,
+        processId,
+        vacancyIds,
+        errorMessage
+    } = state;
+
+    // Restore polling if there's an active process
+    useEffect(() => {
+        if (hasActiveProcess && processId && isApplying && !isPaused) {
+            // Resume status polling for active process
+            vacancyProcessingService.resumeStatusPolling(
+                processId,
+                foundVacancies,
+                {
+                    onProgressUpdate: (progress, currentApplying) => {
+                        updateState({ progress, currentApplying });
+                    },
+                    onPhaseChange: (phase) => {
+                        updateState({ phase });
+                        if (phase === 'no_vacancies') {
+                            updateState({ isApplying: false });
+                            setShowDialog(true);
+                        } else if (phase === 'completed') {
+                            updateState({ isApplying: false });
+                        }
+                    },
+                    onError: (message) => {
+                        updateState({ errorMessage: message, phase: 'error', isApplying: false });
+                        setShowDialog(true);
+                    },
+                    onCompletion: (count) => {
+                        setCompletionCount(count);
+                        setShowCompletionDialog(true);
+                        setShowDialog(false);
+                        updateState({ isApplying: false });
+                    },
+                    onAppliedVacanciesUpdate: (count) => {
+                        updateState({ appliedVacancies: count });
+                    }
+                }
+            );
+        }
+    }, [resume.id, hasActiveProcess]);
 
     // Cleanup при размонтировании
     useEffect(() => {
@@ -75,48 +121,47 @@ const ResumeResponseMobile: FunctionComponent<ResumeResponseMobileProps> = ({
         if (isApplying || availableResponses === 0 || resume.vacanciesToApply === 0) return;
 
         triggerHaptic();
-        setIsApplying(true);
-        setErrorMessage('');
+        updateState({ isApplying: true, errorMessage: '' });
 
         await vacancyProcessingService.handleApply(resume.id, {
             onSearchStart: () => {
-                setProgress(0);
-                setPhase('searching');
+                updateState({ progress: 0, phase: 'searching' });
             },
             onProgressUpdate: (progress, currentApplying) => {
-                setProgress(progress);
-                setCurrentApplying(currentApplying);
+                updateState({ progress, currentApplying });
             },
             onPhaseChange: (phase) => {
-                setPhase(phase);
+                updateState({ phase });
                 if (phase === 'no_vacancies') {
-                    setIsApplying(false);
+                    updateState({ isApplying: false });
                     setShowDialog(true);
                 } else if (phase === 'completed') {
-                    setIsApplying(false);
+                    updateState({ isApplying: false });
                 }
             },
             onError: (message) => {
-                setErrorMessage(message);
-                setPhase('error');
+                updateState({ errorMessage: message, phase: 'error', isApplying: false });
                 setShowDialog(true);
-                setIsApplying(false);
             },
             onCompletion: (count) => {
                 setCompletionCount(count);
                 setShowCompletionDialog(true);
                 setShowDialog(false);
-                setIsApplying(false);
+                updateState({ isApplying: false });
             },
             onAppliedVacanciesUpdate: (count) => {
-                setAppliedVacancies(count);
+                updateState({ appliedVacancies: count });
             },
             onVacanciesFound: (ids, count) => {
-                setFoundVacancies(count);
-                setVacancyIds(ids);
+                updateState({ foundVacancies: count, vacancyIds: ids });
             },
             onApplyingStart: (id) => {
-                setProcessId(id);
+                updateState({ processId: id });
+            },
+            onApplyMessage: (message) => {
+                setApiMessage(message);
+                setShowMessageDialog(true);
+                updateState({ isApplying: false, phase: 'idle' });
             }
         });
     };
@@ -127,12 +172,10 @@ const ResumeResponseMobile: FunctionComponent<ResumeResponseMobileProps> = ({
         triggerHaptic();
         await vacancyProcessingService.handleStop(processId, vacancyIds, resume.id, {
             onPaused: () => {
-                setIsPaused(true);
-                setIsApplying(false);
+                updateState({ isPaused: true, isApplying: false });
             },
             onError: (message) => {
-                setErrorMessage(message);
-                setPhase('error');
+                updateState({ errorMessage: message, phase: 'error' });
             }
         });
     };
@@ -143,32 +186,29 @@ const ResumeResponseMobile: FunctionComponent<ResumeResponseMobileProps> = ({
         triggerHaptic();
         await vacancyProcessingService.handleContinue(processId, vacancyIds, resume.id, foundVacancies, {
             onProgressUpdate: (progress, currentApplying) => {
-                setProgress(progress);
-                setCurrentApplying(currentApplying);
+                updateState({ progress, currentApplying });
             },
             onPhaseChange: (phase) => {
-                setPhase(phase);
+                updateState({ phase });
                 if (phase === 'completed') {
-                    setIsApplying(false);
+                    updateState({ isApplying: false });
                 }
             },
             onError: (message) => {
-                setErrorMessage(message);
-                setPhase('error');
+                updateState({ errorMessage: message, phase: 'error' });
                 setShowDialog(true);
             },
             onCompletion: (count) => {
                 setCompletionCount(count);
                 setShowCompletionDialog(true);
                 setShowDialog(false);
-                setIsApplying(false);
+                updateState({ isApplying: false });
             },
             onAppliedVacanciesUpdate: (count) => {
-                setAppliedVacancies(count);
+                updateState({ appliedVacancies: count });
             },
             onResumed: () => {
-                setIsPaused(false);
-                setIsApplying(true);
+                updateState({ isPaused: false, isApplying: true });
             }
         });
     };
@@ -187,10 +227,10 @@ const ResumeResponseMobile: FunctionComponent<ResumeResponseMobileProps> = ({
                     setCompletionCount(count);
                     setShowCompletionDialog(true);
                     setShowDialog(false);
+                    updateState({ isApplying: false, phase: 'completed' });
                 },
                 onError: (message) => {
-                    setErrorMessage(message);
-                    setPhase('error');
+                    updateState({ errorMessage: message, phase: 'error' });
                 }
             }
         );
@@ -561,7 +601,7 @@ const ResumeResponseMobile: FunctionComponent<ResumeResponseMobileProps> = ({
                         }
                         if (phase === 'error') {
                             setShowDialog(false);
-                            setPhase('idle');
+                            updateState({ phase: 'idle' });
                         }
                     }}
                     disableEscapeKeyDown
@@ -586,7 +626,7 @@ const ResumeResponseMobile: FunctionComponent<ResumeResponseMobileProps> = ({
                                     variant="contained"
                                     onClick={() => {
                                         setShowDialog(false);
-                                        setPhase('idle');
+                                        updateState({ phase: 'idle' });
                                     }}
                                     sx={{
                                         textTransform: "none",
@@ -612,7 +652,7 @@ const ResumeResponseMobile: FunctionComponent<ResumeResponseMobileProps> = ({
                                     variant="contained"
                                     onClick={() => {
                                         setShowDialog(false);
-                                        setPhase('idle');
+                                        updateState({ phase: 'idle' });
                                     }}
                                     sx={{
                                         textTransform: "none",
@@ -660,8 +700,53 @@ const ResumeResponseMobile: FunctionComponent<ResumeResponseMobileProps> = ({
                             variant="contained"
                             onClick={() => {
                                 setShowCompletionDialog(false);
+                                clearState();
                                 window.location.reload();
                             }}
+                            sx={{
+                                textTransform: "none",
+                                color: "#fff",
+                                fontSize: "16px",
+                                fontFamily: "Raleway",
+                                fontWeight: "500",
+                                background: "#4169E1",
+                                borderRadius: "10px",
+                                "&:hover": { background: "#3557C1" },
+                                px: 4,
+                                py: 1
+                            }}
+                        >
+                            OK
+                        </Button>
+                    </Box>
+                </DialogContent>
+            </Dialog>
+
+            {/* Диалог сообщения от сервера */}
+            <Dialog
+                open={showMessageDialog}
+                onClose={() => setShowMessageDialog(false)}
+                maxWidth="sm"
+                fullWidth
+                sx={{
+                    '& .MuiDialog-paper': {
+                        width: { xs: '90%', sm: '500px' },
+                        maxWidth: '90vw',
+                        margin: { xs: 2, sm: 4 }
+                    }
+                }}
+            >
+                <DialogTitle sx={{ textAlign: 'center', fontSize: '20px', fontWeight: '600', fontFamily: 'Raleway' }}>
+                    Уведомление
+                </DialogTitle>
+                <DialogContent>
+                    <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2, py: 2 }}>
+                        <Typography variant="body1" sx={{ textAlign: 'center', fontFamily: 'Raleway' }}>
+                            {apiMessage}
+                        </Typography>
+                        <Button
+                            variant="contained"
+                            onClick={() => setShowMessageDialog(false)}
                             sx={{
                                 textTransform: "none",
                                 color: "#fff",

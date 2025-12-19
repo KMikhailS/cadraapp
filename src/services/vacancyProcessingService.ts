@@ -6,6 +6,7 @@ export interface VacancyProcessingCallbacks {
     onError: (message: string) => void;
     onCompletion: (appliedVacancies: number) => void;
     onAppliedVacanciesUpdate: (count: number) => void;
+    onApplyMessage?: (message: string) => void;
 }
 
 export class VacancyProcessingService {
@@ -98,7 +99,24 @@ export class VacancyProcessingService {
             const applyResponse = await api.post(`vacancies/apply/all/${resumeId}`, {
                 vacancyIds: fetchedVacancyIds
             });
-            const { processId: newProcessId } = applyResponse.data;
+            const { processId: newProcessId, message } = applyResponse.data;
+
+            // Проверяем наличие сообщения из бэкенда
+            if (message && message.trim() !== '') {
+                // Если есть сообщение, останавливаем процесс и не продолжаем опрос
+                callbacks.onPhaseChange('idle');
+                if (callbacks.onApplyMessage) {
+                    callbacks.onApplyMessage(message);
+                }
+                return;
+            }
+
+            // Проверяем наличие processId перед продолжением
+            if (!newProcessId) {
+                callbacks.onPhaseChange('error');
+                callbacks.onError('Не удалось запустить процесс отправки откликов');
+                return;
+            }
 
             callbacks.onApplyingStart(newProcessId);
 
@@ -171,9 +189,38 @@ export class VacancyProcessingService {
         }
     ): Promise<void> {
         try {
+            // Получить текущий статус для определения уже обработанных вакансий
+            const statusResponse = await api.get(`vacancies/apply-status/${processId}`);
+            const { appliedVacancies, processedVacancyIds: processedIdsStr } = statusResponse.data;
+            const processedCount = appliedVacancies || 0;
+
+            // Парсим строку с обработанными ID в Set для быстрой проверки
+            const processedIdsSet = new Set<number>();
+            if (processedIdsStr && processedIdsStr.trim() !== '') {
+                processedIdsStr.split(',').forEach((id: string) => {
+                    const numId = parseInt(id.trim(), 10);
+                    if (!isNaN(numId)) {
+                        processedIdsSet.add(numId);
+                    }
+                });
+            }
+
+            // Фильтруем только необработанные вакансии по их ID
+            const remainingVacancyIds = vacancyIds.filter(id => !processedIdsSet.has(id));
+
+            console.log(`Продолжение отправки: всего вакансий ${vacancyIds.length}, обработано ${processedCount} (IDs: ${processedIdsStr}), осталось ${remainingVacancyIds.length}`);
+
+            // Если все вакансии уже обработаны, завершить процесс
+            if (remainingVacancyIds.length === 0) {
+                console.log('Все вакансии уже обработаны');
+                callbacks.onPhaseChange('completed');
+                callbacks.onCompletion(processedCount);
+                return;
+            }
+
             await api.post(`vacancies/apply-status/${processId}`, {
                 status: "PROCESS",
-                vacancyIds: vacancyIds,
+                vacancyIds: remainingVacancyIds,  // Отправляем только необработанные
                 resumeId: resumeId
             });
 
@@ -233,6 +280,40 @@ export class VacancyProcessingService {
             console.error('Ошибка при завершении отправки:', error);
             callbacks.onError('Ошибка при завершении отправки');
         }
+    }
+
+    /**
+     * Восстановление опроса статуса для существующего процесса
+     * (используется при возврате на страницу с активным процессом)
+     */
+    resumeStatusPolling(
+        processId: string,
+        foundVacancies: number,
+        callbacks: VacancyProcessingCallbacks
+    ): void {
+        // Очищаем любой существующий интервал
+        if (this.statusIntervalRef) {
+            clearInterval(this.statusIntervalRef);
+        }
+
+        // Запускаем опрос статуса
+        const interval = setInterval(async () => {
+            const shouldContinue = await this.checkStatus(processId, foundVacancies, callbacks);
+            if (!shouldContinue && this.statusIntervalRef) {
+                clearInterval(this.statusIntervalRef);
+                this.statusIntervalRef = null;
+            }
+        }, 1000);
+
+        this.statusIntervalRef = interval;
+
+        // Первая проверка сразу
+        this.checkStatus(processId, foundVacancies, callbacks).then(shouldContinue => {
+            if (!shouldContinue && this.statusIntervalRef) {
+                clearInterval(this.statusIntervalRef);
+                this.statusIntervalRef = null;
+            }
+        });
     }
 
     /**

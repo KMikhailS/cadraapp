@@ -9,6 +9,7 @@ import OnboardingTooltip from "./OnboardingTooltip";
 import OnboardingOverlay from "./OnboardingOverlay";
 import type { UserInfo, Resume } from "../../types/auth.types";
 import api from "../../services/api";
+import { Progress } from "../ui/progress";
 
 export type SearchType = {
     className?: string;
@@ -242,44 +243,69 @@ const SearchMobile: FunctionComponent<SearchType> = ({ className = "", userInfo 
                                 />
                             ))}
                             <Box className="bg-white rounded-[20px] p-4">
-                                {userInfo?.selectedTariff && userInfo.selectedTariff.isActive && (
-                                    <Typography
-                                        className="text-center text-gray-700 mb-3"
-                                        variant="inherit"
-                                        variantMapping={{ inherit: "p" }}
-                                        sx={{ fontFamily: "Raleway", fontWeight: "600", fontSize: "16px", margin: 0, marginBottom: "12px" }}
-                                    >
-                                        Текущий тариф
-                                    </Typography>
-                                )}
-                                <Box
-                                    ref={tariffButtonRef}
-                                    className={`w-3/4 mx-auto bg-[#8ee800] rounded-[20px] p-4 flex items-center justify-center ${
-                                        userInfo?.selectedTariff && userInfo.selectedTariff.isActive ? '' : 'cursor-pointer'
-                                    }`}
-                                    onClick={userInfo?.selectedTariff && userInfo.selectedTariff.isActive ? undefined : () => navigate('/subscription')}
-                                >
-                                    <Typography
-                                        className="text-black"
-                                        variant="inherit"
-                                        variantMapping={{ inherit: "h2" }}
-                                        sx={{ fontFamily: "Raleway", fontWeight: "700", fontSize: "20px", margin: 0 }}
-                                    >
-                                        {userInfo?.selectedTariff && userInfo.selectedTariff.isActive
-                                            ? userInfo.selectedTariff.title
-                                            : "Оформить тариф"}
-                                    </Typography>
-                                </Box>
-                                {userInfo?.selectedTariff && userInfo.selectedTariff.isActive && (
-                                    <Typography
-                                        className="text-center text-gray-700 mt-3 cursor-pointer"
-                                        variant="inherit"
-                                        variantMapping={{ inherit: "p" }}
-                                        sx={{ fontFamily: "Raleway", fontWeight: "600", fontSize: "16px", margin: 0, marginTop: "12px" }}
+                                {userInfo?.selectedTariff && userInfo.selectedTariff.isActive ? (
+                                    <>
+                                        <Typography
+                                            className="text-center text-gray-700 mb-3"
+                                            variant="inherit"
+                                            variantMapping={{ inherit: "p" }}
+                                            sx={{ fontFamily: "Raleway", fontWeight: "600", fontSize: "16px", margin: 0, marginBottom: "12px" }}
+                                        >
+                                            Текущий тариф
+                                        </Typography>
+                                        <Box className="w-3/4 mx-auto mb-3 px-2">
+                                            <Progress
+                                                value={((userInfo.selectedTariff.spentResponses ?? 0) / userInfo.selectedTariff.maxResponses) * 100}
+                                                className="h-2 bg-[#E6F0FF]"
+                                                indicatorClassName="bg-[#4169E1]"
+                                            />
+                                        </Box>
+                                        <Typography
+                                            className="text-center text-gray-700 mt-2 mb-2"
+                                            variant="inherit"
+                                            variantMapping={{ inherit: "p" }}
+                                            sx={{ fontFamily: "Raleway", fontWeight: "400", fontSize: "14px", margin: 0, marginTop: "8px", marginBottom: "8px" }}
+                                        >
+                                            {userInfo.selectedTariff.spentResponses ?? 0} из {userInfo.selectedTariff.maxResponses} откликов
+                                        </Typography>
+                                        <Box
+                                            ref={tariffButtonRef}
+                                            className="w-3/4 mx-auto bg-[#8ee800] rounded-[20px] p-4 flex items-center justify-center"
+                                        >
+                                            <Typography
+                                                className="text-black"
+                                                variant="inherit"
+                                                variantMapping={{ inherit: "h2" }}
+                                                sx={{ fontFamily: "Raleway", fontWeight: "700", fontSize: "20px", margin: 0 }}
+                                            >
+                                                {userInfo.selectedTariff.title}
+                                            </Typography>
+                                        </Box>
+                                        <Typography
+                                            className="text-center text-gray-700 cursor-pointer"
+                                            variant="inherit"
+                                            variantMapping={{ inherit: "p" }}
+                                            sx={{ fontFamily: "Raleway", fontWeight: "600", fontSize: "16px", margin: 0, marginTop: "16px" }}
+                                            onClick={() => navigate('/subscription')}
+                                        >
+                                            Изменить тариф
+                                        </Typography>
+                                    </>
+                                ) : (
+                                    <Box
+                                        ref={tariffButtonRef}
+                                        className="w-3/4 mx-auto bg-[#8ee800] rounded-[20px] p-4 flex items-center justify-center cursor-pointer"
                                         onClick={() => navigate('/subscription')}
                                     >
-                                        Изменить тариф
-                                    </Typography>
+                                        <Typography
+                                            className="text-black"
+                                            variant="inherit"
+                                            variantMapping={{ inherit: "h2" }}
+                                            sx={{ fontFamily: "Raleway", fontWeight: "700", fontSize: "20px", margin: 0 }}
+                                        >
+                                            Оформить тариф
+                                        </Typography>
+                                    </Box>
                                 )}
                             </Box>
                         </>

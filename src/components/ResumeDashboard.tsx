@@ -6,6 +6,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from ".
 import { Dialog, DialogContent, DialogTitle } from "./ui/dialog.tsx";
 import api from "../services/api.ts";
 import { vacancyProcessingService } from "../services/vacancyProcessingService.ts";
+import { useVacancyProcess } from "../contexts/VacancyProcessContext";
 
 const EXPERIENCE_OPTIONS = [
     { id: "noExperience", name: "Нет опыта" },
@@ -63,20 +64,25 @@ export const ResumeDashboard = ({
     const [isLoadingVacancies, setIsLoadingVacancies] = useState(false);
     const [showCompletionDialog, setShowCompletionDialog] = useState(false);
     const [completionCount, setCompletionCount] = useState(0);
+    const [showMessageDialog, setShowMessageDialog] = useState(false);
+    const [apiMessage, setApiMessage] = useState("");
 
-    // Application sending states
-    const [isApplying, setIsApplying] = useState(false);
-    const [progress, setProgress] = useState(0);
-    const [phase, setPhase] = useState<'idle' | 'searching' | 'applying' | 'error' | 'no_vacancies' | 'completed'>('idle');
-    const [foundVacancies, setFoundVacancies] = useState(0);
-    const [currentApplying, setCurrentApplying] = useState(0);
-    const [errorMessage, setErrorMessage] = useState('');
-    const [appliedVacancies, setAppliedVacancies] = useState(0);
+    // Use context for persistent state
+    const { state, updateState, clearState, hasActiveProcess } = useVacancyProcess(resume.id);
 
-    // Process control states
-    const [processId, setProcessId] = useState<string | null>(null);
-    const [vacancyIds, setVacancyIds] = useState<number[]>([]);
-    const [isPaused, setIsPaused] = useState(false);
+    // Destructure state for easier access
+    const {
+        isApplying,
+        isPaused,
+        progress,
+        phase,
+        foundVacancies,
+        currentApplying,
+        appliedVacancies,
+        processId,
+        vacancyIds,
+        errorMessage
+    } = state;
 
     // Получение количества вакансий
     useEffect(() => {
@@ -196,6 +202,42 @@ export const ResumeDashboard = ({
 
     const availableResponses = selectedTariff?.availableVacanciesForToday ?? 0;
 
+    // Restore polling if there's an active process
+    useEffect(() => {
+        if (hasActiveProcess && processId && isApplying && !isPaused) {
+            // Resume status polling for active process
+            vacancyProcessingService.resumeStatusPolling(
+                processId,
+                foundVacancies,
+                {
+                    onProgressUpdate: (progress, currentApplying) => {
+                        updateState({ progress, currentApplying });
+                    },
+                    onPhaseChange: (phase) => {
+                        updateState({ phase });
+                        if (phase === 'no_vacancies' || phase === 'completed') {
+                            updateState({ isApplying: false });
+                        }
+                    },
+                    onError: (message) => {
+                        updateState({ errorMessage: message, isApplying: false });
+                        setDialogMessage('Произошла ошибка при отправке откликов');
+                        setIsError(true);
+                        setShowDialog(true);
+                    },
+                    onCompletion: (count) => {
+                        setCompletionCount(count);
+                        setShowCompletionDialog(true);
+                        updateState({ isApplying: false });
+                    },
+                    onAppliedVacanciesUpdate: (count) => {
+                        updateState({ appliedVacancies: count });
+                    }
+                }
+            );
+        }
+    }, [resume.id, hasActiveProcess]);
+
     // Cleanup при размонтировании
     useEffect(() => {
         return () => {
@@ -206,44 +248,45 @@ export const ResumeDashboard = ({
     const handleApply = async () => {
         if (isApplying || availableResponses === 0 || resume.vacanciesToApply === 0) return;
 
-        setIsApplying(true);
-        setErrorMessage('');
+        updateState({ isApplying: true, errorMessage: '' });
 
         await vacancyProcessingService.handleApply(resume.id, {
             onSearchStart: () => {
-                setProgress(0);
+                updateState({ progress: 0, phase: 'searching' });
             },
             onProgressUpdate: (progress, currentApplying) => {
-                setProgress(progress);
-                setCurrentApplying(currentApplying);
+                updateState({ progress, currentApplying });
             },
             onPhaseChange: (phase) => {
-                setPhase(phase);
-                if (phase === 'no_vacancies' || phase === 'completed') {
-                    setIsApplying(false);
+                updateState({ phase });
+                if (phase === 'no_vacancies' || phase === 'completed' || phase === 'idle') {
+                    updateState({ isApplying: false });
                 }
             },
             onError: (message) => {
-                setErrorMessage(message);
+                updateState({ errorMessage: message, isApplying: false });
                 setDialogMessage('Произошла ошибка при отправке откликов');
                 setIsError(true);
                 setShowDialog(true);
-                setIsApplying(false);
             },
             onCompletion: (count) => {
                 setCompletionCount(count);
                 setShowCompletionDialog(true);
-                setIsApplying(false);
+                updateState({ isApplying: false });
             },
             onAppliedVacanciesUpdate: (count) => {
-                setAppliedVacancies(count);
+                updateState({ appliedVacancies: count });
             },
             onVacanciesFound: (ids, count) => {
-                setFoundVacancies(count);
-                setVacancyIds(ids);
+                updateState({ foundVacancies: count, vacancyIds: ids });
             },
             onApplyingStart: (id) => {
-                setProcessId(id);
+                updateState({ processId: id });
+            },
+            onApplyMessage: (message) => {
+                setApiMessage(message);
+                setShowMessageDialog(true);
+                updateState({ isApplying: false, phase: 'idle' });
             }
         });
     };
@@ -253,8 +296,7 @@ export const ResumeDashboard = ({
 
         await vacancyProcessingService.handleStop(processId, vacancyIds, resume.id, {
             onPaused: () => {
-                setIsPaused(true);
-                setIsApplying(false);
+                updateState({ isPaused: true, isApplying: false });
             },
             onError: (message) => {
                 setDialogMessage(message);
@@ -269,17 +311,16 @@ export const ResumeDashboard = ({
 
         await vacancyProcessingService.handleContinue(processId, vacancyIds, resume.id, foundVacancies, {
             onProgressUpdate: (progress, currentApplying) => {
-                setProgress(progress);
-                setCurrentApplying(currentApplying);
+                updateState({ progress, currentApplying });
             },
             onPhaseChange: (phase) => {
-                setPhase(phase);
+                updateState({ phase });
                 if (phase === 'completed') {
-                    setIsApplying(false);
+                    updateState({ isApplying: false });
                 }
             },
             onError: (message) => {
-                setErrorMessage(message);
+                updateState({ errorMessage: message });
                 setDialogMessage('Произошла ошибка при отправке откликов');
                 setIsError(true);
                 setShowDialog(true);
@@ -287,14 +328,13 @@ export const ResumeDashboard = ({
             onCompletion: (count) => {
                 setCompletionCount(count);
                 setShowCompletionDialog(true);
-                setIsApplying(false);
+                updateState({ isApplying: false });
             },
             onAppliedVacanciesUpdate: (count) => {
-                setAppliedVacancies(count);
+                updateState({ appliedVacancies: count });
             },
             onResumed: () => {
-                setIsPaused(false);
-                setIsApplying(true);
+                updateState({ isPaused: false, isApplying: true });
             }
         });
     };
@@ -311,6 +351,7 @@ export const ResumeDashboard = ({
                 onCompletion: (count) => {
                     setCompletionCount(count);
                     setShowCompletionDialog(true);
+                    updateState({ isApplying: false, phase: 'completed' });
                 },
                 onError: (message) => {
                     setDialogMessage(message);
@@ -682,7 +723,7 @@ export const ResumeDashboard = ({
                 if (!open) {
                     setShowDialog(false);
                     if (phase === 'error') {
-                        setPhase('idle');
+                        updateState({ phase: 'idle' });
                     }
                 }
             }}>
@@ -698,7 +739,7 @@ export const ResumeDashboard = ({
                             onClick={() => {
                                 setShowDialog(false);
                                 if (phase === 'error') {
-                                    setPhase('idle');
+                                    updateState({ phase: 'idle' });
                                 }
                             }}
                             className="bg-[#4169E1] hover:bg-[#3557C1] text-white px-8 py-2 rounded-lg text-base font-medium [font-family:'Poppins',sans-serif]"
@@ -721,8 +762,28 @@ export const ResumeDashboard = ({
                         <Button
                             onClick={() => {
                                 setShowCompletionDialog(false);
+                                clearState();
                                 window.location.reload();
                             }}
+                            className="bg-[#4169E1] hover:bg-[#3557C1] text-white px-8 py-2 rounded-lg text-base font-medium [font-family:'Poppins',sans-serif]"
+                        >
+                            OK
+                        </Button>
+                    </div>
+                </DialogContent>
+            </Dialog>
+
+            <Dialog open={showMessageDialog} onOpenChange={setShowMessageDialog}>
+                <DialogContent className="sm:max-w-[500px]">
+                    <DialogTitle className="text-center text-xl font-semibold [font-family:'Poppins',sans-serif]">
+                        Уведомление
+                    </DialogTitle>
+                    <div className="flex flex-col items-center gap-4 py-4">
+                        <p className="text-center text-base [font-family:'Poppins',sans-serif] text-gray-700">
+                            {apiMessage}
+                        </p>
+                        <Button
+                            onClick={() => setShowMessageDialog(false)}
                             className="bg-[#4169E1] hover:bg-[#3557C1] text-white px-8 py-2 rounded-lg text-base font-medium [font-family:'Poppins',sans-serif]"
                         >
                             OK
